@@ -11,10 +11,13 @@ part of 'totp_code.dto.dart';
 /// The checks, the converter and the JSON Schema of [TotpCode].
 const DtoSchema<TotpCode> $TotpCodeDto = _$TotpCodeDto();
 
-class _$TotpCodeDto extends DtoSchema<TotpCode> {
+class _$TotpCodeDto extends DtoSchema<TotpCode> implements JsonObjectWriter {
   const _$TotpCodeDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _codeKey = JsonRun('{"code":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => TotpCode;
@@ -26,44 +29,53 @@ class _$TotpCodeDto extends DtoSchema<TotpCode> {
   bool get usesRequiredWhen => false;
 
   @override
-  TotpCode? convert(Object? input, DtoState s, List<Object> p) {
+  TotpCode? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // code: String
-    Object? c0;
-    c0 = s.string(s.read(input, 'code'), p, 'code', _m, trim: true);
-    if (c0 == null || c0 is Undefined) s.required(p, 'code', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is String) {
-      if (!(c0.runes.length == 6)) {
-        s.fail(
-          p,
+    Object? code = state.string(
+      state.read(input, 'code'),
+      path,
+      'code',
+      _messages,
+      trim: true,
+    );
+    if (code == null || code is Undefined)
+      state.required(path, 'code', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (code is String) {
+      if (!(code.runes.length == 6)) {
+        state.fail(
+          path,
           'code',
           IssueCodes.length,
           DefaultMessages.length,
-          c0,
+          code,
           params: const <String, Object?>{'length': 6},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
-    return TotpCode(code: c0 as String);
+    if (state.issues.length != issuesBefore) return null;
+    return TotpCode(code: code as String);
   }
 
   @override
-  TotpCode fromMap(Map<String, dynamic> m) {
-    return TotpCode(code: m['code'] as String);
+  TotpCode fromMap(Map<String, dynamic> map) {
+    return TotpCode(code: map['code'] as String);
   }
 
   @override
-  Map<String, dynamic> toMap(TotpCode o) {
-    String f0 = o.code;
-    return <String, dynamic>{'code': f0};
+  Map<String, dynamic> toMap(TotpCode dto) {
+    return <String, dynamic>{'code': dto.code};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeTotpCode(object as TotpCode, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -80,4 +92,11 @@ class _$TotpCodeDto extends DtoSchema<TotpCode> {
       'required': <dynamic>['code'],
     };
   }
+}
+
+/// Writes the JSON of [TotpCode], as `toMap()` gives it.
+void $writeTotpCode(TotpCode dto, JsonWriter writer) {
+  writer.run(_$TotpCodeDto._codeKey);
+  writer.string(dto.code);
+  writer.run(_$TotpCodeDto._end);
 }

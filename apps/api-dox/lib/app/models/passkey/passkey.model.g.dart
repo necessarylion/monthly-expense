@@ -8,7 +8,7 @@ part of 'passkey.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class PasskeyGenerator extends Model<Passkey> {
+class PasskeyGenerator extends Model<Passkey> implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -178,5 +178,55 @@ class PasskeyGenerator extends Model<Passkey> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Passkey) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    Passkey instance = this as Passkey;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('user_id')) {
+      w.key('user_id');
+      w.integer(instance.userId);
+    }
+    if (all || !hide.contains('credential_id')) {
+      w.key('credential_id');
+      w.string(instance.credentialId);
+    }
+    if (all || !hide.contains('public_key')) {
+      w.key('public_key');
+      w.string(instance.publicKey);
+    }
+    if (all || !hide.contains('sign_count')) {
+      w.key('sign_count');
+      w.integer(instance.signCount);
+    }
+    if (all || !hide.contains('name')) {
+      w.key('name');
+      w.string(instance.name);
+    }
+    if (all || !hide.contains('last_used_at')) {
+      w.key('last_used_at');
+      w.value(_lastUsedAtCast.set(instance.lastUsedAt));
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }

@@ -12,10 +12,15 @@ part of 'oauth.dto.dart';
 const DtoSchema<OauthClientQuery> $OauthClientQueryDto =
     _$OauthClientQueryDto();
 
-class _$OauthClientQueryDto extends DtoSchema<OauthClientQuery> {
+class _$OauthClientQueryDto extends DtoSchema<OauthClientQuery>
+    implements JsonObjectWriter {
   const _$OauthClientQueryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _clientIdKey = JsonRun('{"client_id":');
+  static final JsonRun _redirectUriKey = JsonRun(',"redirect_uri":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => OauthClientQuery;
@@ -30,65 +35,84 @@ class _$OauthClientQueryDto extends DtoSchema<OauthClientQuery> {
   bool get usesRequiredWhen => false;
 
   @override
-  OauthClientQuery? convert(Object? input, DtoState s, List<Object> p) {
+  OauthClientQuery? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // clientId: String
-    Object? c0;
-    c0 = s.string(s.read(input, 'client_id'), p, 'client_id', _m);
-    if (c0 == null || c0 is Undefined) s.required(p, 'client_id', _m);
+    Object? clientId = state.string(
+      state.read(input, 'client_id'),
+      path,
+      'client_id',
+      _messages,
+    );
+    if (clientId == null || clientId is Undefined)
+      state.required(path, 'client_id', _messages);
     // redirectUri: String
-    Object? c1;
-    c1 = s.string(s.read(input, 'redirect_uri'), p, 'redirect_uri', _m);
-    if (c1 == null || c1 is Undefined) s.required(p, 'redirect_uri', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is String) {
-      if (!(c0.runes.length >= 1 && c0.runes.length <= 2000)) {
-        s.fail(
-          p,
+    Object? redirectUri = state.string(
+      state.read(input, 'redirect_uri'),
+      path,
+      'redirect_uri',
+      _messages,
+    );
+    if (redirectUri == null || redirectUri is Undefined)
+      state.required(path, 'redirect_uri', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (clientId is String) {
+      if (!(clientId.runes.length >= 1 && clientId.runes.length <= 2000)) {
+        state.fail(
+          path,
           'client_id',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c0,
+          clientId,
           params: const <String, Object?>{'min': 1, 'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(c1.runes.length >= 1 && c1.runes.length <= 2000)) {
-        s.fail(
-          p,
+    if (redirectUri is String) {
+      if (!(redirectUri.runes.length >= 1 &&
+          redirectUri.runes.length <= 2000)) {
+        state.fail(
+          path,
           'redirect_uri',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c1,
+          redirectUri,
           params: const <String, Object?>{'min': 1, 'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
-    return OauthClientQuery(clientId: c0 as String, redirectUri: c1 as String);
-  }
-
-  @override
-  OauthClientQuery fromMap(Map<String, dynamic> m) {
+    if (state.issues.length != issuesBefore) return null;
     return OauthClientQuery(
-      clientId: m['client_id'] as String,
-      redirectUri: m['redirect_uri'] as String,
+      clientId: clientId as String,
+      redirectUri: redirectUri as String,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(OauthClientQuery o) {
-    String f0 = o.clientId;
-    String f1 = o.redirectUri;
-    return <String, dynamic>{'client_id': f0, 'redirect_uri': f1};
+  OauthClientQuery fromMap(Map<String, dynamic> map) {
+    return OauthClientQuery(
+      clientId: map['client_id'] as String,
+      redirectUri: map['redirect_uri'] as String,
+    );
   }
+
+  @override
+  Map<String, dynamic> toMap(OauthClientQuery dto) {
+    return <String, dynamic>{
+      'client_id': dto.clientId,
+      'redirect_uri': dto.redirectUri,
+    };
+  }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeOauthClientQuery(object as OauthClientQuery, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -112,13 +136,33 @@ class _$OauthClientQueryDto extends DtoSchema<OauthClientQuery> {
   }
 }
 
+/// Writes the JSON of [OauthClientQuery], as `toMap()` gives it.
+void $writeOauthClientQuery(OauthClientQuery dto, JsonWriter writer) {
+  writer.run(_$OauthClientQueryDto._clientIdKey);
+  writer.string(dto.clientId);
+  writer.run(_$OauthClientQueryDto._redirectUriKey);
+  writer.string(dto.redirectUri);
+  writer.run(_$OauthClientQueryDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [ApproveOauth].
 const DtoSchema<ApproveOauth> $ApproveOauthDto = _$ApproveOauthDto();
 
-class _$ApproveOauthDto extends DtoSchema<ApproveOauth> {
+class _$ApproveOauthDto extends DtoSchema<ApproveOauth>
+    implements JsonObjectWriter {
   const _$ApproveOauthDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _clientIdKey = JsonRun('{"clientId":');
+  static final JsonRun _redirectUriKey = JsonRun(',"redirectUri":');
+  static final JsonRun _codeChallengeKey = JsonRun(',"codeChallenge":');
+  static final JsonRun _codeChallengeMethodKey = JsonRun(
+    ',"codeChallengeMethod":',
+  );
+  static final JsonRun _stateKey = JsonRun(',"state":');
+  static final JsonRun _resourceKey = JsonRun(',"resource":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => ApproveOauth;
@@ -130,178 +174,182 @@ class _$ApproveOauthDto extends DtoSchema<ApproveOauth> {
   bool get usesRequiredWhen => false;
 
   @override
-  ApproveOauth? convert(Object? input, DtoState s, List<Object> p) {
+  ApproveOauth? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // clientId: String
-    Object? c0;
-    c0 = s.string(
-      s.read(input, 'clientId', emptyToNull: true),
-      p,
+    Object? clientId = state.string(
+      state.read(input, 'clientId', emptyToNull: true),
+      path,
       'clientId',
-      _m,
+      _messages,
     );
-    if (c0 == null || c0 is Undefined) s.required(p, 'clientId', _m);
+    if (clientId == null || clientId is Undefined)
+      state.required(path, 'clientId', _messages);
     // redirectUri: String
-    Object? c1;
-    c1 = s.string(
-      s.read(input, 'redirectUri', emptyToNull: true),
-      p,
+    Object? redirectUri = state.string(
+      state.read(input, 'redirectUri', emptyToNull: true),
+      path,
       'redirectUri',
-      _m,
+      _messages,
     );
-    if (c1 == null || c1 is Undefined) s.required(p, 'redirectUri', _m);
+    if (redirectUri == null || redirectUri is Undefined)
+      state.required(path, 'redirectUri', _messages);
     // codeChallenge: String
-    Object? c2;
-    c2 = s.string(
-      s.read(input, 'codeChallenge', emptyToNull: true),
-      p,
+    Object? codeChallenge = state.string(
+      state.read(input, 'codeChallenge', emptyToNull: true),
+      path,
       'codeChallenge',
-      _m,
+      _messages,
     );
-    if (c2 == null || c2 is Undefined) s.required(p, 'codeChallenge', _m);
+    if (codeChallenge == null || codeChallenge is Undefined)
+      state.required(path, 'codeChallenge', _messages);
     // codeChallengeMethod: String
-    Object? c3;
-    c3 = s.string(
-      s.read(input, 'codeChallengeMethod', emptyToNull: true),
-      p,
+    Object? codeChallengeMethod = state.string(
+      state.read(input, 'codeChallengeMethod', emptyToNull: true),
+      path,
       'codeChallengeMethod',
-      _m,
+      _messages,
     );
-    if (c3 == null || c3 is Undefined) s.required(p, 'codeChallengeMethod', _m);
+    if (codeChallengeMethod == null || codeChallengeMethod is Undefined)
+      state.required(path, 'codeChallengeMethod', _messages);
     // state: String?
-    Object? c4;
-    c4 = s.string(s.read(input, 'state', emptyToNull: true), p, 'state', _m);
-    // resource: String?
-    Object? c5;
-    c5 = s.string(
-      s.read(input, 'resource', emptyToNull: true),
-      p,
-      'resource',
-      _m,
+    Object? stateValue = state.string(
+      state.read(input, 'state', emptyToNull: true),
+      path,
+      'state',
+      _messages,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is String) {
-      if (!(c0.runes.length >= 1 && c0.runes.length <= 2000)) {
-        s.fail(
-          p,
+    // resource: String?
+    Object? resource = state.string(
+      state.read(input, 'resource', emptyToNull: true),
+      path,
+      'resource',
+      _messages,
+    );
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (clientId is String) {
+      if (!(clientId.runes.length >= 1 && clientId.runes.length <= 2000)) {
+        state.fail(
+          path,
           'clientId',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c0,
+          clientId,
           params: const <String, Object?>{'min': 1, 'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(c1.runes.length >= 1 && c1.runes.length <= 2000)) {
-        s.fail(
-          p,
+    if (redirectUri is String) {
+      if (!(redirectUri.runes.length >= 1 &&
+          redirectUri.runes.length <= 2000)) {
+        state.fail(
+          path,
           'redirectUri',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c1,
+          redirectUri,
           params: const <String, Object?>{'min': 1, 'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
-      if (!(c2.runes.length >= 1 && c2.runes.length <= 2000)) {
-        s.fail(
-          p,
+    if (codeChallenge is String) {
+      if (!(codeChallenge.runes.length >= 1 &&
+          codeChallenge.runes.length <= 2000)) {
+        state.fail(
+          path,
           'codeChallenge',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c2,
+          codeChallenge,
           params: const <String, Object?>{'min': 1, 'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is String) {
-      if (!(c3.runes.length >= 1 && c3.runes.length <= 20)) {
-        s.fail(
-          p,
+    if (codeChallengeMethod is String) {
+      if (!(codeChallengeMethod.runes.length >= 1 &&
+          codeChallengeMethod.runes.length <= 20)) {
+        state.fail(
+          path,
           'codeChallengeMethod',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c3,
+          codeChallengeMethod,
           params: const <String, Object?>{'min': 1, 'max': 20},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c4 is String) {
-      if (!(c4.runes.length <= 2000)) {
-        s.fail(
-          p,
+    if (stateValue is String) {
+      if (!(stateValue.runes.length <= 2000)) {
+        state.fail(
+          path,
           'state',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c4,
+          stateValue,
           params: const <String, Object?>{'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c5 is String) {
-      if (!(c5.runes.length <= 2000)) {
-        s.fail(
-          p,
+    if (resource is String) {
+      if (!(resource.runes.length <= 2000)) {
+        state.fail(
+          path,
           'resource',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c5,
+          resource,
           params: const <String, Object?>{'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return ApproveOauth(
-      clientId: c0 as String,
-      redirectUri: c1 as String,
-      codeChallenge: c2 as String,
-      codeChallengeMethod: c3 as String,
-      state: c4 is Undefined ? null : c4 as String?,
-      resource: c5 is Undefined ? null : c5 as String?,
+      clientId: clientId as String,
+      redirectUri: redirectUri as String,
+      codeChallenge: codeChallenge as String,
+      codeChallengeMethod: codeChallengeMethod as String,
+      state: stateValue is Undefined ? null : stateValue as String?,
+      resource: resource is Undefined ? null : resource as String?,
     );
   }
 
   @override
-  ApproveOauth fromMap(Map<String, dynamic> m) {
+  ApproveOauth fromMap(Map<String, dynamic> map) {
     return ApproveOauth(
-      clientId: m['clientId'] as String,
-      redirectUri: m['redirectUri'] as String,
-      codeChallenge: m['codeChallenge'] as String,
-      codeChallengeMethod: m['codeChallengeMethod'] as String,
-      state: m['state'] == null ? null : (m['state'] as String),
-      resource: m['resource'] == null ? null : (m['resource'] as String),
+      clientId: map['clientId'] as String,
+      redirectUri: map['redirectUri'] as String,
+      codeChallenge: map['codeChallenge'] as String,
+      codeChallengeMethod: map['codeChallengeMethod'] as String,
+      state: map['state'] == null ? null : (map['state'] as String),
+      resource: map['resource'] == null ? null : (map['resource'] as String),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(ApproveOauth o) {
-    String f0 = o.clientId;
-    String f1 = o.redirectUri;
-    String f2 = o.codeChallenge;
-    String f3 = o.codeChallengeMethod;
-    String? f4 = o.state;
-    String? f5 = o.resource;
+  Map<String, dynamic> toMap(ApproveOauth dto) {
     return <String, dynamic>{
-      'clientId': f0,
-      'redirectUri': f1,
-      'codeChallenge': f2,
-      'codeChallengeMethod': f3,
-      'state': f4,
-      'resource': f5,
+      'clientId': dto.clientId,
+      'redirectUri': dto.redirectUri,
+      'codeChallenge': dto.codeChallenge,
+      'codeChallengeMethod': dto.codeChallengeMethod,
+      'state': dto.state,
+      'resource': dto.resource,
     };
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeApproveOauth(object as ApproveOauth, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -348,13 +396,35 @@ class _$ApproveOauthDto extends DtoSchema<ApproveOauth> {
   }
 }
 
+/// Writes the JSON of [ApproveOauth], as `toMap()` gives it.
+void $writeApproveOauth(ApproveOauth dto, JsonWriter writer) {
+  writer.run(_$ApproveOauthDto._clientIdKey);
+  writer.string(dto.clientId);
+  writer.run(_$ApproveOauthDto._redirectUriKey);
+  writer.string(dto.redirectUri);
+  writer.run(_$ApproveOauthDto._codeChallengeKey);
+  writer.string(dto.codeChallenge);
+  writer.run(_$ApproveOauthDto._codeChallengeMethodKey);
+  writer.string(dto.codeChallengeMethod);
+  writer.run(_$ApproveOauthDto._stateKey);
+  writer.string(dto.state);
+  writer.run(_$ApproveOauthDto._resourceKey);
+  writer.string(dto.resource);
+  writer.run(_$ApproveOauthDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [DenyOauth].
 const DtoSchema<DenyOauth> $DenyOauthDto = _$DenyOauthDto();
 
-class _$DenyOauthDto extends DtoSchema<DenyOauth> {
+class _$DenyOauthDto extends DtoSchema<DenyOauth> implements JsonObjectWriter {
   const _$DenyOauthDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _clientIdKey = JsonRun('{"clientId":');
+  static final JsonRun _redirectUriKey = JsonRun(',"redirectUri":');
+  static final JsonRun _stateKey = JsonRun(',"state":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => DenyOauth;
@@ -366,97 +436,107 @@ class _$DenyOauthDto extends DtoSchema<DenyOauth> {
   bool get usesRequiredWhen => false;
 
   @override
-  DenyOauth? convert(Object? input, DtoState s, List<Object> p) {
+  DenyOauth? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // clientId: String
-    Object? c0;
-    c0 = s.string(
-      s.read(input, 'clientId', emptyToNull: true),
-      p,
+    Object? clientId = state.string(
+      state.read(input, 'clientId', emptyToNull: true),
+      path,
       'clientId',
-      _m,
+      _messages,
     );
-    if (c0 == null || c0 is Undefined) s.required(p, 'clientId', _m);
+    if (clientId == null || clientId is Undefined)
+      state.required(path, 'clientId', _messages);
     // redirectUri: String
-    Object? c1;
-    c1 = s.string(
-      s.read(input, 'redirectUri', emptyToNull: true),
-      p,
+    Object? redirectUri = state.string(
+      state.read(input, 'redirectUri', emptyToNull: true),
+      path,
       'redirectUri',
-      _m,
+      _messages,
     );
-    if (c1 == null || c1 is Undefined) s.required(p, 'redirectUri', _m);
+    if (redirectUri == null || redirectUri is Undefined)
+      state.required(path, 'redirectUri', _messages);
     // state: String?
-    Object? c2;
-    c2 = s.string(s.read(input, 'state', emptyToNull: true), p, 'state', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is String) {
-      if (!(c0.runes.length >= 1 && c0.runes.length <= 2000)) {
-        s.fail(
-          p,
+    Object? stateValue = state.string(
+      state.read(input, 'state', emptyToNull: true),
+      path,
+      'state',
+      _messages,
+    );
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (clientId is String) {
+      if (!(clientId.runes.length >= 1 && clientId.runes.length <= 2000)) {
+        state.fail(
+          path,
           'clientId',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c0,
+          clientId,
           params: const <String, Object?>{'min': 1, 'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(c1.runes.length >= 1 && c1.runes.length <= 2000)) {
-        s.fail(
-          p,
+    if (redirectUri is String) {
+      if (!(redirectUri.runes.length >= 1 &&
+          redirectUri.runes.length <= 2000)) {
+        state.fail(
+          path,
           'redirectUri',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c1,
+          redirectUri,
           params: const <String, Object?>{'min': 1, 'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
-      if (!(c2.runes.length <= 2000)) {
-        s.fail(
-          p,
+    if (stateValue is String) {
+      if (!(stateValue.runes.length <= 2000)) {
+        state.fail(
+          path,
           'state',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c2,
+          stateValue,
           params: const <String, Object?>{'max': 2000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return DenyOauth(
-      clientId: c0 as String,
-      redirectUri: c1 as String,
-      state: c2 is Undefined ? null : c2 as String?,
+      clientId: clientId as String,
+      redirectUri: redirectUri as String,
+      state: stateValue is Undefined ? null : stateValue as String?,
     );
   }
 
   @override
-  DenyOauth fromMap(Map<String, dynamic> m) {
+  DenyOauth fromMap(Map<String, dynamic> map) {
     return DenyOauth(
-      clientId: m['clientId'] as String,
-      redirectUri: m['redirectUri'] as String,
-      state: m['state'] == null ? null : (m['state'] as String),
+      clientId: map['clientId'] as String,
+      redirectUri: map['redirectUri'] as String,
+      state: map['state'] == null ? null : (map['state'] as String),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(DenyOauth o) {
-    String f0 = o.clientId;
-    String f1 = o.redirectUri;
-    String? f2 = o.state;
-    return <String, dynamic>{'clientId': f0, 'redirectUri': f1, 'state': f2};
+  Map<String, dynamic> toMap(DenyOauth dto) {
+    return <String, dynamic>{
+      'clientId': dto.clientId,
+      'redirectUri': dto.redirectUri,
+      'state': dto.state,
+    };
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeDenyOauth(object as DenyOauth, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -482,4 +562,15 @@ class _$DenyOauthDto extends DtoSchema<DenyOauth> {
       'required': <dynamic>['clientId', 'redirectUri'],
     };
   }
+}
+
+/// Writes the JSON of [DenyOauth], as `toMap()` gives it.
+void $writeDenyOauth(DenyOauth dto, JsonWriter writer) {
+  writer.run(_$DenyOauthDto._clientIdKey);
+  writer.string(dto.clientId);
+  writer.run(_$DenyOauthDto._redirectUriKey);
+  writer.string(dto.redirectUri);
+  writer.run(_$DenyOauthDto._stateKey);
+  writer.string(dto.state);
+  writer.run(_$DenyOauthDto._end);
 }

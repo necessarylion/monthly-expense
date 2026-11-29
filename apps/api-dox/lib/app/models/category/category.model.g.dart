@@ -8,7 +8,7 @@ part of 'category.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class CategoryGenerator extends Model<Category> {
+class CategoryGenerator extends Model<Category> implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -166,5 +166,51 @@ class CategoryGenerator extends Model<Category> {
       ..budgetCents = o.budgetCents
       ..createdAtText = o.createdAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Category) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    Category instance = this as Category;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('group_id')) {
+      w.key('group_id');
+      w.integer(instance.groupId);
+    }
+    if (all || !hide.contains('name')) {
+      w.key('name');
+      w.string(instance.name);
+    }
+    if (all || !hide.contains('slug')) {
+      w.key('slug');
+      w.string(instance.slug);
+    }
+    if (all || !hide.contains('icon_key')) {
+      w.key('icon_key');
+      w.string(instance.iconKey);
+    }
+    if (all || !hide.contains('color')) {
+      w.key('color');
+      w.string(instance.color);
+    }
+    if (all || !hide.contains('budget_cents')) {
+      w.key('budget_cents');
+      w.integer(instance.budgetCents);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    w.endObject();
   }
 }

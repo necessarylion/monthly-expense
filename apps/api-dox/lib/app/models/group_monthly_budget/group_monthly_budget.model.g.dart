@@ -8,7 +8,8 @@ part of 'group_monthly_budget.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class GroupMonthlyBudgetGenerator extends Model<GroupMonthlyBudget> {
+class GroupMonthlyBudgetGenerator extends Model<GroupMonthlyBudget>
+    implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -147,5 +148,43 @@ class GroupMonthlyBudgetGenerator extends Model<GroupMonthlyBudget> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != GroupMonthlyBudget) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    GroupMonthlyBudget instance = this as GroupMonthlyBudget;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('group_id')) {
+      w.key('group_id');
+      w.integer(instance.groupId);
+    }
+    if (all || !hide.contains('month_key')) {
+      w.key('month_key');
+      w.string(instance.monthKey);
+    }
+    if (all || !hide.contains('budget_cents')) {
+      w.key('budget_cents');
+      w.integer(instance.budgetCents);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }

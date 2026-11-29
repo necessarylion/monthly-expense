@@ -4,11 +4,14 @@ import 'package:api_dox/app/services/expense.service.dart';
 import 'package:api_dox/utils/date_util.dart';
 import 'package:dox_core/dox_core.dart';
 
+part 'expense.serializer.g.dart';
+
 /// JSON the web app reads. Do not rename fields;
 /// `test/serializer_test.dart` fails when one changes.
 ///
 /// An expense with its category inside (`category` is `null` when it has
 /// none).
+@Serialize()
 class ExpenseSerializer extends Serializer<ExpenseWithCategory> {
   ExpenseSerializer(super.data);
 

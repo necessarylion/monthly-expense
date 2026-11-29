@@ -8,7 +8,7 @@ part of 'user.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class UserGenerator extends Model<User> {
+class UserGenerator extends Model<User> implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -178,5 +178,55 @@ class UserGenerator extends Model<User> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != User) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    User instance = this as User;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('firebase_uid')) {
+      w.key('firebase_uid');
+      w.string(instance.firebaseUid);
+    }
+    if (all || !hide.contains('email')) {
+      w.key('email');
+      w.string(instance.email);
+    }
+    if (all || !hide.contains('display_name')) {
+      w.key('display_name');
+      w.string(instance.displayName);
+    }
+    if (all || !hide.contains('photo_url')) {
+      w.key('photo_url');
+      w.string(instance.photoUrl);
+    }
+    if (all || !hide.contains('totp_secret')) {
+      w.key('totp_secret');
+      w.string(instance.totpSecret);
+    }
+    if (all || !hide.contains('totp_enabled')) {
+      w.key('totp_enabled');
+      w.value(_totpEnabledCast.set(instance.totpEnabled));
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }

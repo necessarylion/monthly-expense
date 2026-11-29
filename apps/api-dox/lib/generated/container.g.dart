@@ -96,9 +96,22 @@ import 'package:api_dox/app/models/recurring_expense/recurring_expense.model.dar
 import 'package:api_dox/app/models/shopping_item/shopping_item.model.dart'
     as i85;
 import 'package:api_dox/app/models/user/user.model.dart' as i86;
+import 'package:api_dox/app/serializers/account.serializer.dart' as i87;
+import 'package:api_dox/app/serializers/account_entry.serializer.dart' as i88;
+import 'package:api_dox/app/serializers/category.serializer.dart' as i89;
+import 'package:api_dox/app/serializers/expense.serializer.dart' as i90;
+import 'package:api_dox/app/serializers/group.serializer.dart' as i91;
+import 'package:api_dox/app/serializers/group_member.serializer.dart' as i92;
+import 'package:api_dox/app/serializers/mcp_token.serializer.dart' as i93;
+import 'package:api_dox/app/serializers/passkey.serializer.dart' as i94;
+import 'package:api_dox/app/serializers/recurring_expense.serializer.dart'
+    as i95;
+import 'package:api_dox/app/serializers/shopping_item.serializer.dart' as i96;
+import 'package:api_dox/app/serializers/user.serializer.dart' as i97;
 
 /// Puts every class of the app into the container: the
-/// `@Inject()` classes, routers, providers and model binders.
+/// `@Inject()` classes, routers, providers, model binders and the
+/// JSON writers of the `@Serialize()` classes.
 /// Use it in `AppConfig(container: registerContainer)`.
 void registerContainer(IocContainer c) {
   c.singleton<i1.AccountController>(
@@ -758,4 +771,15 @@ void registerContainer(IocContainer c) {
     if (key == null) return null;
     return i86.User().find(key);
   });
+  c.jsonWriter(i87.$AccountSerializerWriter);
+  c.jsonWriter(i88.$AccountEntrySerializerWriter);
+  c.jsonWriter(i89.$CategorySerializerWriter);
+  c.jsonWriter(i90.$ExpenseSerializerWriter);
+  c.jsonWriter(i91.$GroupSerializerWriter);
+  c.jsonWriter(i92.$GroupMemberSerializerWriter);
+  c.jsonWriter(i93.$McpTokenSerializerWriter);
+  c.jsonWriter(i94.$PasskeySerializerWriter);
+  c.jsonWriter(i95.$RecurringExpenseSerializerWriter);
+  c.jsonWriter(i96.$ShoppingItemSerializerWriter);
+  c.jsonWriter(i97.$UserSerializerWriter);
 }

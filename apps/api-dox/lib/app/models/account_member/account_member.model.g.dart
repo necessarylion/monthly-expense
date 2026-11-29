@@ -8,7 +8,8 @@ part of 'account_member.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class AccountMemberGenerator extends Model<AccountMember> {
+class AccountMemberGenerator extends Model<AccountMember>
+    implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -168,5 +169,51 @@ class AccountMemberGenerator extends Model<AccountMember> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != AccountMember) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    AccountMember instance = this as AccountMember;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('account_id')) {
+      w.key('account_id');
+      w.integer(instance.accountId);
+    }
+    if (all || !hide.contains('user_id')) {
+      w.key('user_id');
+      w.integer(instance.userId);
+    }
+    if (all || !hide.contains('email')) {
+      w.key('email');
+      w.string(instance.email);
+    }
+    if (all || !hide.contains('invited_by_user_id')) {
+      w.key('invited_by_user_id');
+      w.integer(instance.invitedByUserId);
+    }
+    if (all || !hide.contains('joined_at')) {
+      w.key('joined_at');
+      w.value(_joinedAtCast.set(instance.joinedAt));
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }

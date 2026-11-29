@@ -37,10 +37,10 @@ packages:
     dependency: transitive
     description:
       name: asn1lib
-      sha256: cfb3cf6a53158918d52dda61bc26f0cc8612a0d3b9dc29e87eaa3423902ca636
+      sha256: ee77cac69a65f809e24c902f68c0e7c733312d301b367cc698cc3aed8b6c884a
       url: "https://pub.dev"
     source: hosted
-    version: "1.6.8"
+    version: "1.6.9"
   async:
     dependency: transitive
     description:
@@ -101,18 +101,18 @@ packages:
     dependency: transitive
     description:
       name: built_collection
-      sha256: "44922ecebd8e3d0cef743dadd3b54df4e87e2a4c52a29465a1872aa9e192caa8"
+      sha256: "68c430bce63c47a00d7c978545777d2f6315bb1dbbb098d4f60cfd3148b8bc61"
       url: "https://pub.dev"
     source: hosted
-    version: "5.1.2"
+    version: "6.0.0"
   built_value:
     dependency: transitive
     description:
       name: built_value
-      sha256: f87ea98192116f7093cb214551ce1929caae0681fdba282b3d8b4462adee7bb7
+      sha256: c909bcf7b192256e8dc710efb11df369fdf069aa4f0615f49371d00eb0d7679f
       url: "https://pub.dev"
     source: hosted
-    version: "8.13.0"
+    version: "8.13.1"
   checked_yaml:
     dependency: transitive
     description:
@@ -205,10 +205,10 @@ packages:
     dependency: transitive
     description:
       name: dox_annotation
-      sha256: f27bcab2c6540a945f7a7259ce371dae87f4f8e650e06a8bdfd59e4bc5f8561b
+      sha256: f4561e39a1e2e61341fef02bd3f6760db41d2c686e1e0b5a637008be6062bccd
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.0"
+    version: "3.2.1"
   dox_auth:
     dependency: "direct main"
     description:
@@ -221,10 +221,10 @@ packages:
     dependency: "direct dev"
     description:
       name: dox_builder
-      sha256: "3cbf714babba9df45d695ff8a3970b5563361b56a9d5144e281c0eb1af86aed7"
+      sha256: "846d89588e382882deff8d970155f31566397acaa9351902b2210642bff8f89b"
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.2"
+    version: "3.2.3"
   dox_cache:
     dependency: "direct main"
     description:
@@ -237,26 +237,26 @@ packages:
     dependency: "direct main"
     description:
       name: dox_core
-      sha256: bb8dd2e8728da8e05cc49783bd19dfafb682a6bdfd51808c00390410f66e3ac7
+      sha256: "78b8b8e1d48f524f727afa090e6c727c8910deecd91fd03c0bd0601e9ec883ab"
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.5"
+    version: "3.2.7"
   dox_http_client:
     dependency: "direct main"
     description:
       name: dox_http_client
-      sha256: b0e3a8c5f0717009f7c3eed491031796374b7de354a671dfc3838c18a8e18fc4
+      sha256: "2b1c0c41164bf5f3d75663f30414138aa6ccd092cae80d05e8b9fdfc31ff5d5d"
       url: "https://pub.dev"
     source: hosted
-    version: "0.0.4"
+    version: "0.0.6"
   dox_http_native:
     dependency: transitive
     description:
       name: dox_http_native
-      sha256: a20810faf6b5809c95385b39b0062dddb6afcaf46acc507666ae67f3216847d8
+      sha256: b030f23a595caa96f867c3662be917e6abccf65ea63f708e36cbea3e51c9944a
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.4"
+    version: "3.2.7"
   dox_mcp:
     dependency: "direct main"
     description:
@@ -269,10 +269,10 @@ packages:
     dependency: "direct main"
     description:
       name: dox_migration
-      sha256: "8b5473bec38f1fa00f214857be51e865d30e5e05f6086e383fe895ca8a35e808"
+      sha256: "8552338df739d89d57b4df4a1b44f5a973ec31f20e38b48ff6d27b4e4421a5ec"
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.3"
+    version: "3.2.5"
   dox_mysql_native:
     dependency: transitive
     description:
@@ -293,10 +293,10 @@ packages:
     dependency: "direct main"
     description:
       name: dox_orm
-      sha256: "0ef70c62d336cbea6e9bdfa8d14cb49da5def99d9defa8471c8166cc34a95e97"
+      sha256: eb9bc6440441c4de06a14ba22febed38f99a3670f968318fe196cffb9beadf81
       url: "https://pub.dev"
     source: hosted
-    version: "3.2.3"
+    version: "3.2.5"
   dox_postgres_native:
     dependency: transitive
     description:

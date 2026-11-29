@@ -8,7 +8,7 @@ part of 'expense.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class ExpenseGenerator extends Model<Expense> {
+class ExpenseGenerator extends Model<Expense> implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -178,5 +178,55 @@ class ExpenseGenerator extends Model<Expense> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Expense) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    Expense instance = this as Expense;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('group_id')) {
+      w.key('group_id');
+      w.integer(instance.groupId);
+    }
+    if (all || !hide.contains('created_by_user_id')) {
+      w.key('created_by_user_id');
+      w.integer(instance.createdByUserId);
+    }
+    if (all || !hide.contains('category_id')) {
+      w.key('category_id');
+      w.integer(instance.categoryId);
+    }
+    if (all || !hide.contains('amount_cents')) {
+      w.key('amount_cents');
+      w.integer(instance.amountCents);
+    }
+    if (all || !hide.contains('occurred_on')) {
+      w.key('occurred_on');
+      w.value(_occurredOnCast.set(instance.occurredOn));
+    }
+    if (all || !hide.contains('note')) {
+      w.key('note');
+      w.string(instance.note);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }

@@ -8,7 +8,7 @@ part of 'group.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class GroupGenerator extends Model<Group> {
+class GroupGenerator extends Model<Group> implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -188,5 +188,59 @@ class GroupGenerator extends Model<Group> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Group) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    Group instance = this as Group;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('name')) {
+      w.key('name');
+      w.string(instance.name);
+    }
+    if (all || !hide.contains('currency')) {
+      w.key('currency');
+      w.string(instance.currency);
+    }
+    if (all || !hide.contains('created_by_user_id')) {
+      w.key('created_by_user_id');
+      w.integer(instance.createdByUserId);
+    }
+    if (all || !hide.contains('split_enabled')) {
+      w.key('split_enabled');
+      w.value(_splitEnabledCast.set(instance.splitEnabled));
+    }
+    if (all || !hide.contains('kind')) {
+      w.key('kind');
+      w.string(instance.kind);
+    }
+    if (all || !hide.contains('trip_start')) {
+      w.key('trip_start');
+      w.string(instance.tripStart);
+    }
+    if (all || !hide.contains('trip_days')) {
+      w.key('trip_days');
+      w.integer(instance.tripDays);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }
