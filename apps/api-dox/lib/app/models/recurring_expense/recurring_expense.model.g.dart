@@ -8,7 +8,8 @@ part of 'recurring_expense.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class RecurringExpenseGenerator extends Model<RecurringExpense> {
+class RecurringExpenseGenerator extends Model<RecurringExpense>
+    implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -198,5 +199,63 @@ class RecurringExpenseGenerator extends Model<RecurringExpense> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != RecurringExpense) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    RecurringExpense instance = this as RecurringExpense;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('group_id')) {
+      w.key('group_id');
+      w.integer(instance.groupId);
+    }
+    if (all || !hide.contains('created_by_user_id')) {
+      w.key('created_by_user_id');
+      w.integer(instance.createdByUserId);
+    }
+    if (all || !hide.contains('category_id')) {
+      w.key('category_id');
+      w.integer(instance.categoryId);
+    }
+    if (all || !hide.contains('account_id')) {
+      w.key('account_id');
+      w.integer(instance.accountId);
+    }
+    if (all || !hide.contains('amount_cents')) {
+      w.key('amount_cents');
+      w.integer(instance.amountCents);
+    }
+    if (all || !hide.contains('note')) {
+      w.key('note');
+      w.string(instance.note);
+    }
+    if (all || !hide.contains('day_of_month')) {
+      w.key('day_of_month');
+      w.integer(instance.dayOfMonth);
+    }
+    if (all || !hide.contains('next_on')) {
+      w.key('next_on');
+      w.value(_nextOnCast.set(instance.nextOn));
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }

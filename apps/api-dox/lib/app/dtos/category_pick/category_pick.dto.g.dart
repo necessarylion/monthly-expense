@@ -11,12 +11,15 @@ part of 'category_pick.dto.dart';
 /// The checks, the converter and the JSON Schema of [CategoryPick].
 const DtoSchema<CategoryPick> $CategoryPickDto = _$CategoryPickDto();
 
-class _$CategoryPickDto extends DtoSchema<CategoryPick> {
+class _$CategoryPickDto extends DtoSchema<CategoryPick>
+    implements JsonObjectWriter {
   const _$CategoryPickDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   static const Set<String> _keys = <String>{'categoryId'};
+  static final JsonRun _categoryIdKey = JsonRun('{"categoryId":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => CategoryPick;
@@ -28,43 +31,51 @@ class _$CategoryPickDto extends DtoSchema<CategoryPick> {
   bool get usesRequiredWhen => false;
 
   @override
-  CategoryPick? convert(Object? input, DtoState s, List<Object> p) {
+  CategoryPick? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     for (Object? k in input.keys) {
       if (!_keys.contains(k)) {
-        s.fail(
-          p,
+        state.fail(
+          path,
           '$k',
           IssueCodes.unrecognizedKeys,
           DefaultMessages.notAllowed,
           input[k],
-          messages: _m,
+          messages: _messages,
         );
       }
     }
     // categoryId: int
-    Object? c0;
-    c0 = s.integer(s.read(input, 'categoryId'), p, 'categoryId', _m);
-    if (c0 == null || c0 is Undefined) s.required(p, 'categoryId', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (s.issues.length != e) return null;
-    return CategoryPick(categoryId: c0 as int);
+    Object? categoryId = state.integer(
+      state.read(input, 'categoryId'),
+      path,
+      'categoryId',
+      _messages,
+    );
+    if (categoryId == null || categoryId is Undefined)
+      state.required(path, 'categoryId', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (state.issues.length != issuesBefore) return null;
+    return CategoryPick(categoryId: categoryId as int);
   }
 
   @override
-  CategoryPick fromMap(Map<String, dynamic> m) {
-    return CategoryPick(categoryId: (m['categoryId'] as num).toInt());
+  CategoryPick fromMap(Map<String, dynamic> map) {
+    return CategoryPick(categoryId: (map['categoryId'] as num).toInt());
   }
 
   @override
-  Map<String, dynamic> toMap(CategoryPick o) {
-    int f0 = o.categoryId;
-    return <String, dynamic>{'categoryId': f0};
+  Map<String, dynamic> toMap(CategoryPick dto) {
+    return <String, dynamic>{'categoryId': dto.categoryId};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeCategoryPick(object as CategoryPick, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -81,4 +92,11 @@ class _$CategoryPickDto extends DtoSchema<CategoryPick> {
       'additionalProperties': false,
     };
   }
+}
+
+/// Writes the JSON of [CategoryPick], as `toMap()` gives it.
+void $writeCategoryPick(CategoryPick dto, JsonWriter writer) {
+  writer.run(_$CategoryPickDto._categoryIdKey);
+  writer.integer(dto.categoryId);
+  writer.run(_$CategoryPickDto._end);
 }

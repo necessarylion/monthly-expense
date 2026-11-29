@@ -12,10 +12,15 @@ part of 'shopping_item.dto.dart';
 const DtoSchema<CreateShoppingItem> $CreateShoppingItemDto =
     _$CreateShoppingItemDto();
 
-class _$CreateShoppingItemDto extends DtoSchema<CreateShoppingItem> {
+class _$CreateShoppingItemDto extends DtoSchema<CreateShoppingItem>
+    implements JsonObjectWriter {
   const _$CreateShoppingItemDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _groupIdKey = JsonRun('{"groupId":');
+  static final JsonRun _nameKey = JsonRun(',"name":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => CreateShoppingItem;
@@ -27,78 +32,85 @@ class _$CreateShoppingItemDto extends DtoSchema<CreateShoppingItem> {
   bool get usesRequiredWhen => false;
 
   @override
-  CreateShoppingItem? convert(Object? input, DtoState s, List<Object> p) {
+  CreateShoppingItem? convert(
+    Object? input,
+    DtoState state,
+    List<Object> path,
+  ) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // name: String
-    Object? c1;
-    c1 = s.string(
-      s.read(input, 'name', emptyToNull: true),
-      p,
+    Object? name = state.string(
+      state.read(input, 'name', emptyToNull: true),
+      path,
       'name',
-      _m,
+      _messages,
       trim: true,
     );
-    if (c1 == null || c1 is Undefined) s.required(p, 'name', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (name == null || name is Undefined)
+      state.required(path, 'name', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(c1.runes.length >= 1 && c1.runes.length <= 200)) {
-        s.fail(
-          p,
+    if (name is String) {
+      if (!(name.runes.length >= 1 && name.runes.length <= 200)) {
+        state.fail(
+          path,
           'name',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c1,
+          name,
           params: const <String, Object?>{'min': 1, 'max': 200},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return CreateShoppingItem(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      name: c1 as String,
+      groupId: groupId is Undefined ? null : groupId as int?,
+      name: name as String,
     );
   }
 
   @override
-  CreateShoppingItem fromMap(Map<String, dynamic> m) {
+  CreateShoppingItem fromMap(Map<String, dynamic> map) {
     return CreateShoppingItem(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      name: m['name'] as String,
+      groupId: map['groupId'] == null
+          ? null
+          : ((map['groupId'] as num).toInt()),
+      name: map['name'] as String,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(CreateShoppingItem o) {
-    int? f0 = o.groupId;
-    String f1 = o.name;
-    return <String, dynamic>{'groupId': f0, 'name': f1};
+  Map<String, dynamic> toMap(CreateShoppingItem dto) {
+    return <String, dynamic>{'groupId': dto.groupId, 'name': dto.name};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeCreateShoppingItem(object as CreateShoppingItem, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -123,14 +135,30 @@ class _$CreateShoppingItemDto extends DtoSchema<CreateShoppingItem> {
   }
 }
 
+/// Writes the JSON of [CreateShoppingItem], as `toMap()` gives it.
+void $writeCreateShoppingItem(CreateShoppingItem dto, JsonWriter writer) {
+  writer.run(_$CreateShoppingItemDto._groupIdKey);
+  writer.integer(dto.groupId);
+  writer.run(_$CreateShoppingItemDto._nameKey);
+  writer.string(dto.name);
+  writer.run(_$CreateShoppingItemDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [UpdateShoppingItem].
 const DtoSchema<UpdateShoppingItem> $UpdateShoppingItemDto =
     _$UpdateShoppingItemDto();
 
-class _$UpdateShoppingItemDto extends DtoSchema<UpdateShoppingItem> {
+class _$UpdateShoppingItemDto extends DtoSchema<UpdateShoppingItem>
+    implements JsonObjectWriter {
   const _$UpdateShoppingItemDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _groupIdKey = JsonRun('{"groupId":');
+  static final JsonRun _idKey = JsonRun(',"id":');
+  static final JsonRun _nameKey = JsonRun(',"name":');
+  static final JsonRun _doneKey = JsonRun(',"done":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => UpdateShoppingItem;
@@ -142,102 +170,119 @@ class _$UpdateShoppingItemDto extends DtoSchema<UpdateShoppingItem> {
   bool get usesRequiredWhen => false;
 
   @override
-  UpdateShoppingItem? convert(Object? input, DtoState s, List<Object> p) {
+  UpdateShoppingItem? convert(
+    Object? input,
+    DtoState state,
+    List<Object> path,
+  ) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // id: int?
-    Object? c1;
-    c1 = s.integer(s.read(input, 'id', emptyToNull: true), p, 'id', _m);
+    Object? id = state.integer(
+      state.read(input, 'id', emptyToNull: true),
+      path,
+      'id',
+      _messages,
+    );
     // name: String?
-    Object? c2;
-    c2 = s.string(
-      s.read(input, 'name', emptyToNull: true),
-      p,
+    Object? name = state.string(
+      state.read(input, 'name', emptyToNull: true),
+      path,
       'name',
-      _m,
+      _messages,
       trim: true,
     );
     // done: bool?
-    Object? c3;
-    c3 = s.boolean(s.read(input, 'done', emptyToNull: true), p, 'done', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    Object? done = state.boolean(
+      state.read(input, 'done', emptyToNull: true),
+      path,
+      'done',
+      _messages,
+    );
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (id is int) {
+      if (!(id > 0)) {
+        state.fail(
+          path,
           'id',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          id,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
-      if (!(c2.runes.length >= 1 && c2.runes.length <= 200)) {
-        s.fail(
-          p,
+    if (name is String) {
+      if (!(name.runes.length >= 1 && name.runes.length <= 200)) {
+        state.fail(
+          path,
           'name',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c2,
+          name,
           params: const <String, Object?>{'min': 1, 'max': 200},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return UpdateShoppingItem(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      id: c1 is Undefined ? null : c1 as int?,
-      name: c2 is Undefined ? null : c2 as String?,
-      done: c3 is Undefined ? null : c3 as bool?,
+      groupId: groupId is Undefined ? null : groupId as int?,
+      id: id is Undefined ? null : id as int?,
+      name: name is Undefined ? null : name as String?,
+      done: done is Undefined ? null : done as bool?,
     );
   }
 
   @override
-  UpdateShoppingItem fromMap(Map<String, dynamic> m) {
+  UpdateShoppingItem fromMap(Map<String, dynamic> map) {
     return UpdateShoppingItem(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      id: m['id'] == null ? null : ((m['id'] as num).toInt()),
-      name: m['name'] == null ? null : (m['name'] as String),
-      done: m['done'] == null ? null : (m['done'] as bool),
+      groupId: map['groupId'] == null
+          ? null
+          : ((map['groupId'] as num).toInt()),
+      id: map['id'] == null ? null : ((map['id'] as num).toInt()),
+      name: map['name'] == null ? null : (map['name'] as String),
+      done: map['done'] == null ? null : (map['done'] as bool),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(UpdateShoppingItem o) {
-    int? f0 = o.groupId;
-    int? f1 = o.id;
-    String? f2 = o.name;
-    bool? f3 = o.done;
-    return <String, dynamic>{'groupId': f0, 'id': f1, 'name': f2, 'done': f3};
+  Map<String, dynamic> toMap(UpdateShoppingItem dto) {
+    return <String, dynamic>{
+      'groupId': dto.groupId,
+      'id': dto.id,
+      'name': dto.name,
+      'done': dto.done,
+    };
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeUpdateShoppingItem(object as UpdateShoppingItem, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -268,4 +313,17 @@ class _$UpdateShoppingItemDto extends DtoSchema<UpdateShoppingItem> {
       },
     };
   }
+}
+
+/// Writes the JSON of [UpdateShoppingItem], as `toMap()` gives it.
+void $writeUpdateShoppingItem(UpdateShoppingItem dto, JsonWriter writer) {
+  writer.run(_$UpdateShoppingItemDto._groupIdKey);
+  writer.integer(dto.groupId);
+  writer.run(_$UpdateShoppingItemDto._idKey);
+  writer.integer(dto.id);
+  writer.run(_$UpdateShoppingItemDto._nameKey);
+  writer.string(dto.name);
+  writer.run(_$UpdateShoppingItemDto._doneKey);
+  writer.boolean(dto.done);
+  writer.run(_$UpdateShoppingItemDto._end);
 }

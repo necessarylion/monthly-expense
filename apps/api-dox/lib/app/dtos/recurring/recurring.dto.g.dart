@@ -11,10 +11,19 @@ part of 'recurring.dto.dart';
 /// The checks, the converter and the JSON Schema of [CreateRecurring].
 const DtoSchema<CreateRecurring> $CreateRecurringDto = _$CreateRecurringDto();
 
-class _$CreateRecurringDto extends DtoSchema<CreateRecurring> {
+class _$CreateRecurringDto extends DtoSchema<CreateRecurring>
+    implements JsonObjectWriter {
   const _$CreateRecurringDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _groupIdKey = JsonRun('{"groupId":');
+  static final JsonRun _categoryIdKey = JsonRun(',"categoryId":');
+  static final JsonRun _amountKey = JsonRun(',"amount":');
+  static final JsonRun _dayOfMonthKey = JsonRun(',"dayOfMonth":');
+  static final JsonRun _noteKey = JsonRun(',"note":');
+  static final JsonRun _accountIdKey = JsonRun(',"accountId":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => CreateRecurring;
@@ -26,200 +35,202 @@ class _$CreateRecurringDto extends DtoSchema<CreateRecurring> {
   bool get usesRequiredWhen => false;
 
   @override
-  CreateRecurring? convert(Object? input, DtoState s, List<Object> p) {
+  CreateRecurring? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // categoryId: int
-    Object? c1;
-    c1 = s.integer(
-      s.read(input, 'categoryId', emptyToNull: true),
-      p,
+    Object? categoryId = state.integer(
+      state.read(input, 'categoryId', emptyToNull: true),
+      path,
       'categoryId',
-      _m,
+      _messages,
     );
-    if (c1 == null || c1 is Undefined) s.required(p, 'categoryId', _m);
+    if (categoryId == null || categoryId is Undefined)
+      state.required(path, 'categoryId', _messages);
     // amount: num
-    Object? c2;
-    c2 = s.number(s.read(input, 'amount', emptyToNull: true), p, 'amount', _m);
-    if (c2 == null || c2 is Undefined) s.required(p, 'amount', _m);
-    // dayOfMonth: int
-    Object? c3;
-    c3 = s.integer(
-      s.read(input, 'dayOfMonth', emptyToNull: true),
-      p,
-      'dayOfMonth',
-      _m,
+    Object? amount = state.number(
+      state.read(input, 'amount', emptyToNull: true),
+      path,
+      'amount',
+      _messages,
     );
-    if (c3 == null || c3 is Undefined) s.required(p, 'dayOfMonth', _m);
+    if (amount == null || amount is Undefined)
+      state.required(path, 'amount', _messages);
+    // dayOfMonth: int
+    Object? dayOfMonth = state.integer(
+      state.read(input, 'dayOfMonth', emptyToNull: true),
+      path,
+      'dayOfMonth',
+      _messages,
+    );
+    if (dayOfMonth == null || dayOfMonth is Undefined)
+      state.required(path, 'dayOfMonth', _messages);
     // note: String?
-    Object? c4;
-    c4 = s.string(
-      s.read(input, 'note', emptyToNull: true),
-      p,
+    Object? note = state.string(
+      state.read(input, 'note', emptyToNull: true),
+      path,
       'note',
-      _m,
+      _messages,
       trim: true,
     );
     // accountId: int?
-    Object? c5;
-    c5 = s.integer(
-      s.read(input, 'accountId', emptyToNull: true),
-      p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId', emptyToNull: true),
+      path,
       'accountId',
-      _m,
+      _messages,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (categoryId is int) {
+      if (!(categoryId > 0)) {
+        state.fail(
+          path,
           'categoryId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          categoryId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is num) {
-      if (!(c2 >= 0.01)) {
-        s.fail(
-          p,
+    if (amount is num) {
+      if (!(amount >= 0.01)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.min,
           DefaultMessages.min,
-          c2,
+          amount,
           params: const <String, Object?>{'min': 0.01},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c2 <= 10000000)) {
-        s.fail(
-          p,
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.max,
           DefaultMessages.max,
-          c2,
+          amount,
           params: const <String, Object?>{'max': 10000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is int) {
-      if (!(c3 >= 1)) {
-        s.fail(
-          p,
+    if (dayOfMonth is int) {
+      if (!(dayOfMonth >= 1)) {
+        state.fail(
+          path,
           'dayOfMonth',
           IssueCodes.min,
           DefaultMessages.min,
-          c3,
+          dayOfMonth,
           params: const <String, Object?>{'min': 1},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c3 <= 31)) {
-        s.fail(
-          p,
+      } else if (!(dayOfMonth <= 31)) {
+        state.fail(
+          path,
           'dayOfMonth',
           IssueCodes.max,
           DefaultMessages.max,
-          c3,
+          dayOfMonth,
           params: const <String, Object?>{'max': 31},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c4 is String) {
-      if (!(c4.runes.length <= 500)) {
-        s.fail(
-          p,
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
           'note',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c4,
+          note,
           params: const <String, Object?>{'max': 500},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c5 is int) {
-      if (!(c5 > 0)) {
-        s.fail(
-          p,
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c5,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return CreateRecurring(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      categoryId: c1 as int,
-      amount: c2 as num,
-      dayOfMonth: c3 as int,
-      note: c4 is Undefined ? null : c4 as String?,
-      accountId: c5 is Undefined ? null : c5 as int?,
+      groupId: groupId is Undefined ? null : groupId as int?,
+      categoryId: categoryId as int,
+      amount: amount as num,
+      dayOfMonth: dayOfMonth as int,
+      note: note is Undefined ? null : note as String?,
+      accountId: accountId is Undefined ? null : accountId as int?,
     );
   }
 
   @override
-  CreateRecurring fromMap(Map<String, dynamic> m) {
+  CreateRecurring fromMap(Map<String, dynamic> map) {
     return CreateRecurring(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      categoryId: (m['categoryId'] as num).toInt(),
-      amount: m['amount'] as num,
-      dayOfMonth: (m['dayOfMonth'] as num).toInt(),
-      note: m['note'] == null ? null : (m['note'] as String),
-      accountId: m['accountId'] == null
+      groupId: map['groupId'] == null
           ? null
-          : ((m['accountId'] as num).toInt()),
+          : ((map['groupId'] as num).toInt()),
+      categoryId: (map['categoryId'] as num).toInt(),
+      amount: map['amount'] as num,
+      dayOfMonth: (map['dayOfMonth'] as num).toInt(),
+      note: map['note'] == null ? null : (map['note'] as String),
+      accountId: map['accountId'] == null
+          ? null
+          : ((map['accountId'] as num).toInt()),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(CreateRecurring o) {
-    int? f0 = o.groupId;
-    int f1 = o.categoryId;
-    num f2 = o.amount;
-    int f3 = o.dayOfMonth;
-    String? f4 = o.note;
-    int? f5 = o.accountId;
+  Map<String, dynamic> toMap(CreateRecurring dto) {
     return <String, dynamic>{
-      'groupId': f0,
-      'categoryId': f1,
-      'amount': f2,
-      'dayOfMonth': f3,
-      'note': f4,
-      'accountId': f5,
+      'groupId': dto.groupId,
+      'categoryId': dto.categoryId,
+      'amount': dto.amount,
+      'dayOfMonth': dto.dayOfMonth,
+      'note': dto.note,
+      'accountId': dto.accountId,
     };
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeCreateRecurring(object as CreateRecurring, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -263,4 +274,21 @@ class _$CreateRecurringDto extends DtoSchema<CreateRecurring> {
       'required': <dynamic>['categoryId', 'amount', 'dayOfMonth'],
     };
   }
+}
+
+/// Writes the JSON of [CreateRecurring], as `toMap()` gives it.
+void $writeCreateRecurring(CreateRecurring dto, JsonWriter writer) {
+  writer.run(_$CreateRecurringDto._groupIdKey);
+  writer.integer(dto.groupId);
+  writer.run(_$CreateRecurringDto._categoryIdKey);
+  writer.integer(dto.categoryId);
+  writer.run(_$CreateRecurringDto._amountKey);
+  writer.value(dto.amount);
+  writer.run(_$CreateRecurringDto._dayOfMonthKey);
+  writer.integer(dto.dayOfMonth);
+  writer.run(_$CreateRecurringDto._noteKey);
+  writer.string(dto.note);
+  writer.run(_$CreateRecurringDto._accountIdKey);
+  writer.integer(dto.accountId);
+  writer.run(_$CreateRecurringDto._end);
 }

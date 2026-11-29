@@ -11,12 +11,19 @@ part of 'account.dto.dart';
 /// The checks, the converter and the JSON Schema of [CreateAccount].
 const DtoSchema<CreateAccount> $CreateAccountDto = _$CreateAccountDto();
 
-class _$CreateAccountDto extends DtoSchema<CreateAccount> {
+class _$CreateAccountDto extends DtoSchema<CreateAccount>
+    implements JsonObjectWriter {
   const _$CreateAccountDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   static final RegExp _r0 = RegExp('^(?:[A-Z]{3})\$');
+  static final JsonRun _nameKey = JsonRun('{"name":');
+  static final JsonRun _currencyKey = JsonRun(',"currency":');
+  static final JsonRun _colorKey = JsonRun(',"color":');
+  static final JsonRun _includeInTotalKey = JsonRun(',"includeInTotal":');
+  static final JsonRun _isDefaultKey = JsonRun(',"isDefault":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => CreateAccount;
@@ -28,133 +35,135 @@ class _$CreateAccountDto extends DtoSchema<CreateAccount> {
   bool get usesRequiredWhen => false;
 
   @override
-  CreateAccount? convert(Object? input, DtoState s, List<Object> p) {
+  CreateAccount? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // name: String
-    Object? c0;
-    c0 = s.string(
-      s.read(input, 'name', emptyToNull: true),
-      p,
+    Object? name = state.string(
+      state.read(input, 'name', emptyToNull: true),
+      path,
       'name',
-      _m,
+      _messages,
       trim: true,
     );
-    if (c0 == null || c0 is Undefined) s.required(p, 'name', _m);
+    if (name == null || name is Undefined)
+      state.required(path, 'name', _messages);
     // currency: String
-    Object? c1;
-    c1 = s.string(
-      s.read(input, 'currency', emptyToNull: true),
-      p,
+    Object? currency = state.string(
+      state.read(input, 'currency', emptyToNull: true),
+      path,
       'currency',
-      _m,
+      _messages,
       trim: true,
       textCase: 2,
     );
-    if (c1 == null || c1 is Undefined) s.required(p, 'currency', _m);
+    if (currency == null || currency is Undefined)
+      state.required(path, 'currency', _messages);
     // color: String
-    Object? c2;
-    c2 = s.string(
-      s.read(input, 'color', emptyToNull: true),
-      p,
+    Object? color = state.string(
+      state.read(input, 'color', emptyToNull: true),
+      path,
       'color',
-      _m,
+      _messages,
       trim: true,
     );
-    if (c2 == null || c2 is Undefined) s.required(p, 'color', _m);
+    if (color == null || color is Undefined)
+      state.required(path, 'color', _messages);
     // includeInTotal: bool?
-    Object? c3;
-    c3 = s.boolean(
-      s.read(input, 'includeInTotal', emptyToNull: true),
-      p,
+    Object? includeInTotal = state.boolean(
+      state.read(input, 'includeInTotal', emptyToNull: true),
+      path,
       'includeInTotal',
-      _m,
+      _messages,
     );
     // isDefault: bool?
-    Object? c4;
-    c4 = s.boolean(
-      s.read(input, 'isDefault', emptyToNull: true),
-      p,
+    Object? isDefault = state.boolean(
+      state.read(input, 'isDefault', emptyToNull: true),
+      path,
       'isDefault',
-      _m,
+      _messages,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is String) {
-      if (!(c0.runes.length >= 1 && c0.runes.length <= 50)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (name is String) {
+      if (!(name.runes.length >= 1 && name.runes.length <= 50)) {
+        state.fail(
+          path,
           'name',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c0,
+          name,
           params: const <String, Object?>{'min': 1, 'max': 50},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(_r0.hasMatch(c1))) {
-        s.fail(
-          p,
+    if (currency is String) {
+      if (!(_r0.hasMatch(currency))) {
+        state.fail(
+          path,
           'currency',
           IssueCodes.regex,
           DefaultMessages.regex,
-          c1,
+          currency,
           message: 'Expected a 3-letter currency code',
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
-      if (!(const HexColor().check(c2, s.context(p, 'color', c2)))) {
-        s.failRule(const HexColor(), p, 'color', c2, _m);
+    if (color is String) {
+      if (!(const HexColor().check(
+        color,
+        state.context(path, 'color', color),
+      ))) {
+        state.failRule(const HexColor(), path, 'color', color, _messages);
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return CreateAccount(
-      name: c0 as String,
-      currency: c1 as String,
-      color: c2 as String,
-      includeInTotal: c3 is Undefined ? null : c3 as bool?,
-      isDefault: c4 is Undefined ? null : c4 as bool?,
-    );
-  }
-
-  @override
-  CreateAccount fromMap(Map<String, dynamic> m) {
-    return CreateAccount(
-      name: m['name'] as String,
-      currency: m['currency'] as String,
-      color: m['color'] as String,
-      includeInTotal: m['includeInTotal'] == null
+      name: name as String,
+      currency: currency as String,
+      color: color as String,
+      includeInTotal: includeInTotal is Undefined
           ? null
-          : (m['includeInTotal'] as bool),
-      isDefault: m['isDefault'] == null ? null : (m['isDefault'] as bool),
+          : includeInTotal as bool?,
+      isDefault: isDefault is Undefined ? null : isDefault as bool?,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(CreateAccount o) {
-    String f0 = o.name;
-    String f1 = o.currency;
-    String f2 = o.color;
-    bool? f3 = o.includeInTotal;
-    bool? f4 = o.isDefault;
+  CreateAccount fromMap(Map<String, dynamic> map) {
+    return CreateAccount(
+      name: map['name'] as String,
+      currency: map['currency'] as String,
+      color: map['color'] as String,
+      includeInTotal: map['includeInTotal'] == null
+          ? null
+          : (map['includeInTotal'] as bool),
+      isDefault: map['isDefault'] == null ? null : (map['isDefault'] as bool),
+    );
+  }
+
+  @override
+  Map<String, dynamic> toMap(CreateAccount dto) {
     return <String, dynamic>{
-      'name': f0,
-      'currency': f1,
-      'color': f2,
-      'includeInTotal': f3,
-      'isDefault': f4,
+      'name': dto.name,
+      'currency': dto.currency,
+      'color': dto.color,
+      'includeInTotal': dto.includeInTotal,
+      'isDefault': dto.isDefault,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeCreateAccount(object as CreateAccount, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'CreateAccount',
       'properties': <String, dynamic>{
@@ -184,23 +193,46 @@ class _$CreateAccountDto extends DtoSchema<CreateAccount> {
       },
       'required': <dynamic>['name', 'currency', 'color'],
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'color',
     ], const HexColor().toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [CreateAccount], as `toMap()` gives it.
+void $writeCreateAccount(CreateAccount dto, JsonWriter writer) {
+  writer.run(_$CreateAccountDto._nameKey);
+  writer.string(dto.name);
+  writer.run(_$CreateAccountDto._currencyKey);
+  writer.string(dto.currency);
+  writer.run(_$CreateAccountDto._colorKey);
+  writer.string(dto.color);
+  writer.run(_$CreateAccountDto._includeInTotalKey);
+  writer.boolean(dto.includeInTotal);
+  writer.run(_$CreateAccountDto._isDefaultKey);
+  writer.boolean(dto.isDefault);
+  writer.run(_$CreateAccountDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [UpdateAccount].
 const DtoSchema<UpdateAccount> $UpdateAccountDto = _$UpdateAccountDto();
 
-class _$UpdateAccountDto extends DtoSchema<UpdateAccount> {
+class _$UpdateAccountDto extends DtoSchema<UpdateAccount>
+    implements JsonObjectWriter {
   const _$UpdateAccountDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   static final RegExp _r0 = RegExp('^(?:[A-Z]{3})\$');
+  static final JsonRun _accountIdKey = JsonRun('{"accountId":');
+  static final JsonRun _nameKey = JsonRun(',"name":');
+  static final JsonRun _currencyKey = JsonRun(',"currency":');
+  static final JsonRun _colorKey = JsonRun(',"color":');
+  static final JsonRun _includeInTotalKey = JsonRun(',"includeInTotal":');
+  static final JsonRun _isDefaultKey = JsonRun(',"isDefault":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => UpdateAccount;
@@ -212,157 +244,154 @@ class _$UpdateAccountDto extends DtoSchema<UpdateAccount> {
   bool get usesRequiredWhen => false;
 
   @override
-  UpdateAccount? convert(Object? input, DtoState s, List<Object> p) {
+  UpdateAccount? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // accountId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'accountId', emptyToNull: true),
-      p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId', emptyToNull: true),
+      path,
       'accountId',
-      _m,
+      _messages,
     );
     // name: String?
-    Object? c1;
-    c1 = s.string(
-      s.read(input, 'name', emptyToNull: true),
-      p,
+    Object? name = state.string(
+      state.read(input, 'name', emptyToNull: true),
+      path,
       'name',
-      _m,
+      _messages,
       trim: true,
     );
     // currency: String?
-    Object? c2;
-    c2 = s.string(
-      s.read(input, 'currency', emptyToNull: true),
-      p,
+    Object? currency = state.string(
+      state.read(input, 'currency', emptyToNull: true),
+      path,
       'currency',
-      _m,
+      _messages,
       trim: true,
       textCase: 2,
     );
     // color: String?
-    Object? c3;
-    c3 = s.string(
-      s.read(input, 'color', emptyToNull: true),
-      p,
+    Object? color = state.string(
+      state.read(input, 'color', emptyToNull: true),
+      path,
       'color',
-      _m,
+      _messages,
       trim: true,
     );
     // includeInTotal: bool?
-    Object? c4;
-    c4 = s.boolean(
-      s.read(input, 'includeInTotal', emptyToNull: true),
-      p,
+    Object? includeInTotal = state.boolean(
+      state.read(input, 'includeInTotal', emptyToNull: true),
+      path,
       'includeInTotal',
-      _m,
+      _messages,
     );
     // isDefault: bool?
-    Object? c5;
-    c5 = s.boolean(
-      s.read(input, 'isDefault', emptyToNull: true),
-      p,
+    Object? isDefault = state.boolean(
+      state.read(input, 'isDefault', emptyToNull: true),
+      path,
       'isDefault',
-      _m,
+      _messages,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(c1.runes.length >= 1 && c1.runes.length <= 50)) {
-        s.fail(
-          p,
+    if (name is String) {
+      if (!(name.runes.length >= 1 && name.runes.length <= 50)) {
+        state.fail(
+          path,
           'name',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c1,
+          name,
           params: const <String, Object?>{'min': 1, 'max': 50},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
-      if (!(_r0.hasMatch(c2))) {
-        s.fail(
-          p,
+    if (currency is String) {
+      if (!(_r0.hasMatch(currency))) {
+        state.fail(
+          path,
           'currency',
           IssueCodes.regex,
           DefaultMessages.regex,
-          c2,
+          currency,
           message: 'Expected a 3-letter currency code',
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is String) {
-      if (!(const HexColor().check(c3, s.context(p, 'color', c3)))) {
-        s.failRule(const HexColor(), p, 'color', c3, _m);
+    if (color is String) {
+      if (!(const HexColor().check(
+        color,
+        state.context(path, 'color', color),
+      ))) {
+        state.failRule(const HexColor(), path, 'color', color, _messages);
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return UpdateAccount(
-      accountId: c0 is Undefined ? null : c0 as int?,
-      name: c1 is Undefined ? null : c1 as String?,
-      currency: c2 is Undefined ? null : c2 as String?,
-      color: c3 is Undefined ? null : c3 as String?,
-      includeInTotal: c4 is Undefined ? null : c4 as bool?,
-      isDefault: c5 is Undefined ? null : c5 as bool?,
+      accountId: accountId is Undefined ? null : accountId as int?,
+      name: name is Undefined ? null : name as String?,
+      currency: currency is Undefined ? null : currency as String?,
+      color: color is Undefined ? null : color as String?,
+      includeInTotal: includeInTotal is Undefined
+          ? null
+          : includeInTotal as bool?,
+      isDefault: isDefault is Undefined ? null : isDefault as bool?,
     );
   }
 
   @override
-  UpdateAccount fromMap(Map<String, dynamic> m) {
+  UpdateAccount fromMap(Map<String, dynamic> map) {
     return UpdateAccount(
-      accountId: m['accountId'] == null
+      accountId: map['accountId'] == null
           ? null
-          : ((m['accountId'] as num).toInt()),
-      name: m['name'] == null ? null : (m['name'] as String),
-      currency: m['currency'] == null ? null : (m['currency'] as String),
-      color: m['color'] == null ? null : (m['color'] as String),
-      includeInTotal: m['includeInTotal'] == null
+          : ((map['accountId'] as num).toInt()),
+      name: map['name'] == null ? null : (map['name'] as String),
+      currency: map['currency'] == null ? null : (map['currency'] as String),
+      color: map['color'] == null ? null : (map['color'] as String),
+      includeInTotal: map['includeInTotal'] == null
           ? null
-          : (m['includeInTotal'] as bool),
-      isDefault: m['isDefault'] == null ? null : (m['isDefault'] as bool),
+          : (map['includeInTotal'] as bool),
+      isDefault: map['isDefault'] == null ? null : (map['isDefault'] as bool),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(UpdateAccount o) {
-    int? f0 = o.accountId;
-    String? f1 = o.name;
-    String? f2 = o.currency;
-    String? f3 = o.color;
-    bool? f4 = o.includeInTotal;
-    bool? f5 = o.isDefault;
+  Map<String, dynamic> toMap(UpdateAccount dto) {
     return <String, dynamic>{
-      'accountId': f0,
-      'name': f1,
-      'currency': f2,
-      'color': f3,
-      'includeInTotal': f4,
-      'isDefault': f5,
+      'accountId': dto.accountId,
+      'name': dto.name,
+      'currency': dto.currency,
+      'color': dto.color,
+      'includeInTotal': dto.includeInTotal,
+      'isDefault': dto.isDefault,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeUpdateAccount(object as UpdateAccount, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'UpdateAccount',
       'properties': <String, dynamic>{
@@ -397,21 +426,45 @@ class _$UpdateAccountDto extends DtoSchema<UpdateAccount> {
         },
       },
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'color',
     ], const HexColor().toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [UpdateAccount], as `toMap()` gives it.
+void $writeUpdateAccount(UpdateAccount dto, JsonWriter writer) {
+  writer.run(_$UpdateAccountDto._accountIdKey);
+  writer.integer(dto.accountId);
+  writer.run(_$UpdateAccountDto._nameKey);
+  writer.string(dto.name);
+  writer.run(_$UpdateAccountDto._currencyKey);
+  writer.string(dto.currency);
+  writer.run(_$UpdateAccountDto._colorKey);
+  writer.string(dto.color);
+  writer.run(_$UpdateAccountDto._includeInTotalKey);
+  writer.boolean(dto.includeInTotal);
+  writer.run(_$UpdateAccountDto._isDefaultKey);
+  writer.boolean(dto.isDefault);
+  writer.run(_$UpdateAccountDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [CreateEntry].
 const DtoSchema<CreateEntry> $CreateEntryDto = _$CreateEntryDto();
 
-class _$CreateEntryDto extends DtoSchema<CreateEntry> {
+class _$CreateEntryDto extends DtoSchema<CreateEntry>
+    implements JsonObjectWriter {
   const _$CreateEntryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _accountIdKey = JsonRun('{"accountId":');
+  static final JsonRun _amountKey = JsonRun(',"amount":');
+  static final JsonRun _occurredOnKey = JsonRun(',"occurredOn":');
+  static final JsonRun _noteKey = JsonRun(',"note":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => CreateEntry;
@@ -423,136 +476,145 @@ class _$CreateEntryDto extends DtoSchema<CreateEntry> {
   bool get usesRequiredWhen => false;
 
   @override
-  CreateEntry? convert(Object? input, DtoState s, List<Object> p) {
+  CreateEntry? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // accountId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'accountId', emptyToNull: true),
-      p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId', emptyToNull: true),
+      path,
       'accountId',
-      _m,
+      _messages,
     );
     // amount: num
-    Object? c1;
-    c1 = s.number(s.read(input, 'amount', emptyToNull: true), p, 'amount', _m);
-    if (c1 == null || c1 is Undefined) s.required(p, 'amount', _m);
-    // occurredOn: String
-    Object? c2;
-    c2 = s.string(
-      s.read(input, 'occurredOn', emptyToNull: true),
-      p,
-      'occurredOn',
-      _m,
+    Object? amount = state.number(
+      state.read(input, 'amount', emptyToNull: true),
+      path,
+      'amount',
+      _messages,
     );
-    if (c2 == null || c2 is Undefined) s.required(p, 'occurredOn', _m);
+    if (amount == null || amount is Undefined)
+      state.required(path, 'amount', _messages);
+    // occurredOn: String
+    Object? occurredOn = state.string(
+      state.read(input, 'occurredOn', emptyToNull: true),
+      path,
+      'occurredOn',
+      _messages,
+    );
+    if (occurredOn == null || occurredOn is Undefined)
+      state.required(path, 'occurredOn', _messages);
     // note: String?
-    Object? c3;
-    c3 = s.string(
-      s.read(input, 'note', emptyToNull: true),
-      p,
+    Object? note = state.string(
+      state.read(input, 'note', emptyToNull: true),
+      path,
       'note',
-      _m,
+      _messages,
       trim: true,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is num) {
-      if (!(c1 >= -10000000)) {
-        s.fail(
-          p,
+    if (amount is num) {
+      if (!(amount >= -10000000)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.min,
           DefaultMessages.min,
-          c1,
+          amount,
           params: const <String, Object?>{'min': -10000000},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c1 <= 10000000)) {
-        s.fail(
-          p,
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.max,
           DefaultMessages.max,
-          c1,
+          amount,
           params: const <String, Object?>{'max': 10000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
+    if (occurredOn is String) {
       if (!(const DateFormatted('Y-m-d')
-          .check(c2, s.context(p, 'occurredOn', c2)))) {
-        s.failRule(const DateFormatted('Y-m-d'), p, 'occurredOn', c2, _m);
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
       }
     }
-    if (c3 is String) {
-      if (!(c3.runes.length <= 500)) {
-        s.fail(
-          p,
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
           'note',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c3,
+          note,
           params: const <String, Object?>{'max': 500},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return CreateEntry(
-      accountId: c0 is Undefined ? null : c0 as int?,
-      amount: c1 as num,
-      occurredOn: c2 as String,
-      note: c3 is Undefined ? null : c3 as String?,
+      accountId: accountId is Undefined ? null : accountId as int?,
+      amount: amount as num,
+      occurredOn: occurredOn as String,
+      note: note is Undefined ? null : note as String?,
     );
   }
 
   @override
-  CreateEntry fromMap(Map<String, dynamic> m) {
+  CreateEntry fromMap(Map<String, dynamic> map) {
     return CreateEntry(
-      accountId: m['accountId'] == null
+      accountId: map['accountId'] == null
           ? null
-          : ((m['accountId'] as num).toInt()),
-      amount: m['amount'] as num,
-      occurredOn: m['occurredOn'] as String,
-      note: m['note'] == null ? null : (m['note'] as String),
+          : ((map['accountId'] as num).toInt()),
+      amount: map['amount'] as num,
+      occurredOn: map['occurredOn'] as String,
+      note: map['note'] == null ? null : (map['note'] as String),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(CreateEntry o) {
-    int? f0 = o.accountId;
-    num f1 = o.amount;
-    String f2 = o.occurredOn;
-    String? f3 = o.note;
+  Map<String, dynamic> toMap(CreateEntry dto) {
     return <String, dynamic>{
-      'accountId': f0,
-      'amount': f1,
-      'occurredOn': f2,
-      'note': f3,
+      'accountId': dto.accountId,
+      'amount': dto.amount,
+      'occurredOn': dto.occurredOn,
+      'note': dto.note,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeCreateEntry(object as CreateEntry, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'CreateEntry',
       'properties': <String, dynamic>{
@@ -579,21 +641,35 @@ class _$CreateEntryDto extends DtoSchema<CreateEntry> {
       },
       'required': <dynamic>['amount', 'occurredOn'],
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'occurredOn',
     ], const DateFormatted('Y-m-d').toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [CreateEntry], as `toMap()` gives it.
+void $writeCreateEntry(CreateEntry dto, JsonWriter writer) {
+  writer.run(_$CreateEntryDto._accountIdKey);
+  writer.integer(dto.accountId);
+  writer.run(_$CreateEntryDto._amountKey);
+  writer.value(dto.amount);
+  writer.run(_$CreateEntryDto._occurredOnKey);
+  writer.string(dto.occurredOn);
+  writer.run(_$CreateEntryDto._noteKey);
+  writer.string(dto.note);
+  writer.run(_$CreateEntryDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [UpdateEntry].
 const DtoSchema<UpdateEntry> $UpdateEntryDto = _$UpdateEntryDto();
 
-class _$UpdateEntryDto extends DtoSchema<UpdateEntry> {
+class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
+    implements JsonObjectWriter {
   const _$UpdateEntryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   @override
   Type get type => UpdateEntry;
@@ -605,164 +681,173 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry> {
   bool get usesRequiredWhen => false;
 
   @override
-  UpdateEntry? convert(Object? input, DtoState s, List<Object> p) {
+  UpdateEntry? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // accountId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'accountId', emptyToNull: true),
-      p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId', emptyToNull: true),
+      path,
       'accountId',
-      _m,
+      _messages,
     );
     // entryId: int?
-    Object? c1;
-    c1 = s.integer(
-      s.read(input, 'entryId', emptyToNull: true),
-      p,
+    Object? entryId = state.integer(
+      state.read(input, 'entryId', emptyToNull: true),
+      path,
       'entryId',
-      _m,
+      _messages,
     );
     // amount: num?
-    Object? c2;
-    c2 = s.number(s.read(input, 'amount', emptyToNull: true), p, 'amount', _m);
+    Object? amount = state.number(
+      state.read(input, 'amount', emptyToNull: true),
+      path,
+      'amount',
+      _messages,
+    );
     // occurredOn: String?
-    Object? c3;
-    c3 = s.string(
-      s.read(input, 'occurredOn', emptyToNull: true),
-      p,
+    Object? occurredOn = state.string(
+      state.read(input, 'occurredOn', emptyToNull: true),
+      path,
       'occurredOn',
-      _m,
+      _messages,
     );
     // note: Maybe<String?>
-    Object? c4;
-    c4 = s.string(
-      s.read(input, 'note', emptyToNull: true),
-      p,
+    Object? note = state.string(
+      state.read(input, 'note', emptyToNull: true),
+      path,
       'note',
-      _m,
+      _messages,
       trim: true,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (entryId is int) {
+      if (!(entryId > 0)) {
+        state.fail(
+          path,
           'entryId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          entryId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is num) {
-      if (!(c2 >= -10000000)) {
-        s.fail(
-          p,
+    if (amount is num) {
+      if (!(amount >= -10000000)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.min,
           DefaultMessages.min,
-          c2,
+          amount,
           params: const <String, Object?>{'min': -10000000},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c2 <= 10000000)) {
-        s.fail(
-          p,
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.max,
           DefaultMessages.max,
-          c2,
+          amount,
           params: const <String, Object?>{'max': 10000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is String) {
+    if (occurredOn is String) {
       if (!(const DateFormatted('Y-m-d')
-          .check(c3, s.context(p, 'occurredOn', c3)))) {
-        s.failRule(const DateFormatted('Y-m-d'), p, 'occurredOn', c3, _m);
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
       }
     }
-    if (c4 is String) {
-      if (!(c4.runes.length <= 500)) {
-        s.fail(
-          p,
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
           'note',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c4,
+          note,
           params: const <String, Object?>{'max': 500},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return UpdateEntry(
-      accountId: c0 is Undefined ? null : c0 as int?,
-      entryId: c1 is Undefined ? null : c1 as int?,
-      amount: c2 is Undefined ? null : c2 as num?,
-      occurredOn: c3 is Undefined ? null : c3 as String?,
-      note: c4 is Undefined
+      accountId: accountId is Undefined ? null : accountId as int?,
+      entryId: entryId is Undefined ? null : entryId as int?,
+      amount: amount is Undefined ? null : amount as num?,
+      occurredOn: occurredOn is Undefined ? null : occurredOn as String?,
+      note: note is Undefined
           ? const Maybe<String?>.missing()
-          : Maybe<String?>(c4 as String?),
+          : Maybe<String?>(note as String?),
     );
   }
 
   @override
-  UpdateEntry fromMap(Map<String, dynamic> m) {
+  UpdateEntry fromMap(Map<String, dynamic> map) {
     return UpdateEntry(
-      accountId: m['accountId'] == null
+      accountId: map['accountId'] == null
           ? null
-          : ((m['accountId'] as num).toInt()),
-      entryId: m['entryId'] == null ? null : ((m['entryId'] as num).toInt()),
-      amount: m['amount'] == null ? null : (m['amount'] as num),
-      occurredOn: m['occurredOn'] == null ? null : (m['occurredOn'] as String),
-      note: m.containsKey('note')
-          ? Maybe<String?>(m['note'] == null ? null : (m['note'] as String))
+          : ((map['accountId'] as num).toInt()),
+      entryId: map['entryId'] == null
+          ? null
+          : ((map['entryId'] as num).toInt()),
+      amount: map['amount'] == null ? null : (map['amount'] as num),
+      occurredOn: map['occurredOn'] == null
+          ? null
+          : (map['occurredOn'] as String),
+      note: map.containsKey('note')
+          ? Maybe<String?>(map['note'] == null ? null : (map['note'] as String))
           : const Maybe<String?>.missing(),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(UpdateEntry o) {
-    int? f0 = o.accountId;
-    int? f1 = o.entryId;
-    num? f2 = o.amount;
-    String? f3 = o.occurredOn;
-    Maybe<String?> f4 = o.note;
+  Map<String, dynamic> toMap(UpdateEntry dto) {
     return <String, dynamic>{
-      'accountId': f0,
-      'entryId': f1,
-      'amount': f2,
-      'occurredOn': f3,
-      if (f4 case Maybe<String?>(isPresent: true, value: String? g4))
-        'note': g4,
+      'accountId': dto.accountId,
+      'entryId': dto.entryId,
+      'amount': dto.amount,
+      'occurredOn': dto.occurredOn,
+      if (dto.note case Maybe<String?>(isPresent: true, value: String? note))
+        'note': note,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeUpdateEntry(object as UpdateEntry, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'UpdateEntry',
       'properties': <String, dynamic>{
@@ -793,21 +878,47 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry> {
         },
       },
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'occurredOn',
     ], const DateFormatted('Y-m-d').toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [UpdateEntry], as `toMap()` gives it.
+void $writeUpdateEntry(UpdateEntry dto, JsonWriter writer) {
+  writer.startObject();
+  writer.key('accountId');
+  writer.integer(dto.accountId);
+  writer.key('entryId');
+  writer.integer(dto.entryId);
+  writer.key('amount');
+  writer.value(dto.amount);
+  writer.key('occurredOn');
+  writer.string(dto.occurredOn);
+  if (dto.note case Maybe<String?>(isPresent: true, value: String? note)) {
+    writer.key('note');
+    writer.string(note);
+  }
+  writer.endObject();
 }
 
 /// The checks, the converter and the JSON Schema of [Transfer].
 const DtoSchema<Transfer> $TransferDto = _$TransferDto();
 
-class _$TransferDto extends DtoSchema<Transfer> {
+class _$TransferDto extends DtoSchema<Transfer> implements JsonObjectWriter {
   const _$TransferDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _fromAccountIdKey = JsonRun('{"fromAccountId":');
+  static final JsonRun _toAccountIdKey = JsonRun(',"toAccountId":');
+  static final JsonRun _amountKey = JsonRun(',"amount":');
+  static final JsonRun _toAmountKey = JsonRun(',"toAmount":');
+  static final JsonRun _occurredOnKey = JsonRun(',"occurredOn":');
+  static final JsonRun _noteKey = JsonRun(',"note":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => Transfer;
@@ -819,196 +930,203 @@ class _$TransferDto extends DtoSchema<Transfer> {
   bool get usesRequiredWhen => false;
 
   @override
-  Transfer? convert(Object? input, DtoState s, List<Object> p) {
+  Transfer? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // fromAccountId: int
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'fromAccountId', emptyToNull: true),
-      p,
+    Object? fromAccountId = state.integer(
+      state.read(input, 'fromAccountId', emptyToNull: true),
+      path,
       'fromAccountId',
-      _m,
+      _messages,
     );
-    if (c0 == null || c0 is Undefined) s.required(p, 'fromAccountId', _m);
+    if (fromAccountId == null || fromAccountId is Undefined)
+      state.required(path, 'fromAccountId', _messages);
     // toAccountId: int
-    Object? c1;
-    c1 = s.integer(
-      s.read(input, 'toAccountId', emptyToNull: true),
-      p,
+    Object? toAccountId = state.integer(
+      state.read(input, 'toAccountId', emptyToNull: true),
+      path,
       'toAccountId',
-      _m,
+      _messages,
     );
-    if (c1 == null || c1 is Undefined) s.required(p, 'toAccountId', _m);
+    if (toAccountId == null || toAccountId is Undefined)
+      state.required(path, 'toAccountId', _messages);
     // amount: num
-    Object? c2;
-    c2 = s.number(s.read(input, 'amount', emptyToNull: true), p, 'amount', _m);
-    if (c2 == null || c2 is Undefined) s.required(p, 'amount', _m);
+    Object? amount = state.number(
+      state.read(input, 'amount', emptyToNull: true),
+      path,
+      'amount',
+      _messages,
+    );
+    if (amount == null || amount is Undefined)
+      state.required(path, 'amount', _messages);
     // toAmount: num?
-    Object? c3;
-    c3 = s.number(
-      s.read(input, 'toAmount', emptyToNull: true),
-      p,
+    Object? toAmount = state.number(
+      state.read(input, 'toAmount', emptyToNull: true),
+      path,
       'toAmount',
-      _m,
+      _messages,
     );
     // occurredOn: String
-    Object? c4;
-    c4 = s.string(
-      s.read(input, 'occurredOn', emptyToNull: true),
-      p,
+    Object? occurredOn = state.string(
+      state.read(input, 'occurredOn', emptyToNull: true),
+      path,
       'occurredOn',
-      _m,
+      _messages,
     );
-    if (c4 == null || c4 is Undefined) s.required(p, 'occurredOn', _m);
+    if (occurredOn == null || occurredOn is Undefined)
+      state.required(path, 'occurredOn', _messages);
     // note: String?
-    Object? c5;
-    c5 = s.string(
-      s.read(input, 'note', emptyToNull: true),
-      p,
+    Object? note = state.string(
+      state.read(input, 'note', emptyToNull: true),
+      path,
       'note',
-      _m,
+      _messages,
       trim: true,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (fromAccountId is int) {
+      if (!(fromAccountId > 0)) {
+        state.fail(
+          path,
           'fromAccountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          fromAccountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (toAccountId is int) {
+      if (!(toAccountId > 0)) {
+        state.fail(
+          path,
           'toAccountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          toAccountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is num) {
-      if (!(c2 >= 0.01)) {
-        s.fail(
-          p,
+    if (amount is num) {
+      if (!(amount >= 0.01)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.min,
           DefaultMessages.min,
-          c2,
+          amount,
           params: const <String, Object?>{'min': 0.01},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c2 <= 10000000)) {
-        s.fail(
-          p,
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.max,
           DefaultMessages.max,
-          c2,
+          amount,
           params: const <String, Object?>{'max': 10000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is num) {
-      if (!(c3 >= 0.01)) {
-        s.fail(
-          p,
+    if (toAmount is num) {
+      if (!(toAmount >= 0.01)) {
+        state.fail(
+          path,
           'toAmount',
           IssueCodes.min,
           DefaultMessages.min,
-          c3,
+          toAmount,
           params: const <String, Object?>{'min': 0.01},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c3 <= 10000000)) {
-        s.fail(
-          p,
+      } else if (!(toAmount <= 10000000)) {
+        state.fail(
+          path,
           'toAmount',
           IssueCodes.max,
           DefaultMessages.max,
-          c3,
+          toAmount,
           params: const <String, Object?>{'max': 10000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c4 is String) {
+    if (occurredOn is String) {
       if (!(const DateFormatted('Y-m-d')
-          .check(c4, s.context(p, 'occurredOn', c4)))) {
-        s.failRule(const DateFormatted('Y-m-d'), p, 'occurredOn', c4, _m);
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
       }
     }
-    if (c5 is String) {
-      if (!(c5.runes.length <= 500)) {
-        s.fail(
-          p,
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
           'note',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c5,
+          note,
           params: const <String, Object?>{'max': 500},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return Transfer(
-      fromAccountId: c0 as int,
-      toAccountId: c1 as int,
-      amount: c2 as num,
-      toAmount: c3 is Undefined ? null : c3 as num?,
-      occurredOn: c4 as String,
-      note: c5 is Undefined ? null : c5 as String?,
+      fromAccountId: fromAccountId as int,
+      toAccountId: toAccountId as int,
+      amount: amount as num,
+      toAmount: toAmount is Undefined ? null : toAmount as num?,
+      occurredOn: occurredOn as String,
+      note: note is Undefined ? null : note as String?,
     );
   }
 
   @override
-  Transfer fromMap(Map<String, dynamic> m) {
+  Transfer fromMap(Map<String, dynamic> map) {
     return Transfer(
-      fromAccountId: (m['fromAccountId'] as num).toInt(),
-      toAccountId: (m['toAccountId'] as num).toInt(),
-      amount: m['amount'] as num,
-      toAmount: m['toAmount'] == null ? null : (m['toAmount'] as num),
-      occurredOn: m['occurredOn'] as String,
-      note: m['note'] == null ? null : (m['note'] as String),
+      fromAccountId: (map['fromAccountId'] as num).toInt(),
+      toAccountId: (map['toAccountId'] as num).toInt(),
+      amount: map['amount'] as num,
+      toAmount: map['toAmount'] == null ? null : (map['toAmount'] as num),
+      occurredOn: map['occurredOn'] as String,
+      note: map['note'] == null ? null : (map['note'] as String),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(Transfer o) {
-    int f0 = o.fromAccountId;
-    int f1 = o.toAccountId;
-    num f2 = o.amount;
-    num? f3 = o.toAmount;
-    String f4 = o.occurredOn;
-    String? f5 = o.note;
+  Map<String, dynamic> toMap(Transfer dto) {
     return <String, dynamic>{
-      'fromAccountId': f0,
-      'toAccountId': f1,
-      'amount': f2,
-      'toAmount': f3,
-      'occurredOn': f4,
-      'note': f5,
+      'fromAccountId': dto.fromAccountId,
+      'toAccountId': dto.toAccountId,
+      'amount': dto.amount,
+      'toAmount': dto.toAmount,
+      'occurredOn': dto.occurredOn,
+      'note': dto.note,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeTransfer(object as Transfer, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'Transfer',
       'properties': <String, dynamic>{
@@ -1052,21 +1170,45 @@ class _$TransferDto extends DtoSchema<Transfer> {
         'occurredOn',
       ],
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'occurredOn',
     ], const DateFormatted('Y-m-d').toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [Transfer], as `toMap()` gives it.
+void $writeTransfer(Transfer dto, JsonWriter writer) {
+  writer.run(_$TransferDto._fromAccountIdKey);
+  writer.integer(dto.fromAccountId);
+  writer.run(_$TransferDto._toAccountIdKey);
+  writer.integer(dto.toAccountId);
+  writer.run(_$TransferDto._amountKey);
+  writer.value(dto.amount);
+  writer.run(_$TransferDto._toAmountKey);
+  writer.value(dto.toAmount);
+  writer.run(_$TransferDto._occurredOnKey);
+  writer.string(dto.occurredOn);
+  writer.run(_$TransferDto._noteKey);
+  writer.string(dto.note);
+  writer.run(_$TransferDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [AdjustBalance].
 const DtoSchema<AdjustBalance> $AdjustBalanceDto = _$AdjustBalanceDto();
 
-class _$AdjustBalanceDto extends DtoSchema<AdjustBalance> {
+class _$AdjustBalanceDto extends DtoSchema<AdjustBalance>
+    implements JsonObjectWriter {
   const _$AdjustBalanceDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _accountIdKey = JsonRun('{"accountId":');
+  static final JsonRun _balanceKey = JsonRun(',"balance":');
+  static final JsonRun _occurredOnKey = JsonRun(',"occurredOn":');
+  static final JsonRun _noteKey = JsonRun(',"note":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => AdjustBalance;
@@ -1078,141 +1220,145 @@ class _$AdjustBalanceDto extends DtoSchema<AdjustBalance> {
   bool get usesRequiredWhen => false;
 
   @override
-  AdjustBalance? convert(Object? input, DtoState s, List<Object> p) {
+  AdjustBalance? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // accountId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'accountId', emptyToNull: true),
-      p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId', emptyToNull: true),
+      path,
       'accountId',
-      _m,
+      _messages,
     );
     // balance: num
-    Object? c1;
-    c1 = s.number(
-      s.read(input, 'balance', emptyToNull: true),
-      p,
+    Object? balance = state.number(
+      state.read(input, 'balance', emptyToNull: true),
+      path,
       'balance',
-      _m,
+      _messages,
     );
-    if (c1 == null || c1 is Undefined) s.required(p, 'balance', _m);
+    if (balance == null || balance is Undefined)
+      state.required(path, 'balance', _messages);
     // occurredOn: String
-    Object? c2;
-    c2 = s.string(
-      s.read(input, 'occurredOn', emptyToNull: true),
-      p,
+    Object? occurredOn = state.string(
+      state.read(input, 'occurredOn', emptyToNull: true),
+      path,
       'occurredOn',
-      _m,
+      _messages,
     );
-    if (c2 == null || c2 is Undefined) s.required(p, 'occurredOn', _m);
+    if (occurredOn == null || occurredOn is Undefined)
+      state.required(path, 'occurredOn', _messages);
     // note: String?
-    Object? c3;
-    c3 = s.string(
-      s.read(input, 'note', emptyToNull: true),
-      p,
+    Object? note = state.string(
+      state.read(input, 'note', emptyToNull: true),
+      path,
       'note',
-      _m,
+      _messages,
       trim: true,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is num) {
-      if (!(c1 >= -10000000)) {
-        s.fail(
-          p,
+    if (balance is num) {
+      if (!(balance >= -10000000)) {
+        state.fail(
+          path,
           'balance',
           IssueCodes.min,
           DefaultMessages.min,
-          c1,
+          balance,
           params: const <String, Object?>{'min': -10000000},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c1 <= 10000000)) {
-        s.fail(
-          p,
+      } else if (!(balance <= 10000000)) {
+        state.fail(
+          path,
           'balance',
           IssueCodes.max,
           DefaultMessages.max,
-          c1,
+          balance,
           params: const <String, Object?>{'max': 10000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
+    if (occurredOn is String) {
       if (!(const DateFormatted('Y-m-d')
-          .check(c2, s.context(p, 'occurredOn', c2)))) {
-        s.failRule(const DateFormatted('Y-m-d'), p, 'occurredOn', c2, _m);
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
       }
     }
-    if (c3 is String) {
-      if (!(c3.runes.length <= 500)) {
-        s.fail(
-          p,
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
           'note',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c3,
+          note,
           params: const <String, Object?>{'max': 500},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return AdjustBalance(
-      accountId: c0 is Undefined ? null : c0 as int?,
-      balance: c1 as num,
-      occurredOn: c2 as String,
-      note: c3 is Undefined ? null : c3 as String?,
+      accountId: accountId is Undefined ? null : accountId as int?,
+      balance: balance as num,
+      occurredOn: occurredOn as String,
+      note: note is Undefined ? null : note as String?,
     );
   }
 
   @override
-  AdjustBalance fromMap(Map<String, dynamic> m) {
+  AdjustBalance fromMap(Map<String, dynamic> map) {
     return AdjustBalance(
-      accountId: m['accountId'] == null
+      accountId: map['accountId'] == null
           ? null
-          : ((m['accountId'] as num).toInt()),
-      balance: m['balance'] as num,
-      occurredOn: m['occurredOn'] as String,
-      note: m['note'] == null ? null : (m['note'] as String),
+          : ((map['accountId'] as num).toInt()),
+      balance: map['balance'] as num,
+      occurredOn: map['occurredOn'] as String,
+      note: map['note'] == null ? null : (map['note'] as String),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(AdjustBalance o) {
-    int? f0 = o.accountId;
-    num f1 = o.balance;
-    String f2 = o.occurredOn;
-    String? f3 = o.note;
+  Map<String, dynamic> toMap(AdjustBalance dto) {
     return <String, dynamic>{
-      'accountId': f0,
-      'balance': f1,
-      'occurredOn': f2,
-      'note': f3,
+      'accountId': dto.accountId,
+      'balance': dto.balance,
+      'occurredOn': dto.occurredOn,
+      'note': dto.note,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeAdjustBalance(object as AdjustBalance, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'AdjustBalance',
       'properties': <String, dynamic>{
@@ -1239,22 +1385,36 @@ class _$AdjustBalanceDto extends DtoSchema<AdjustBalance> {
       },
       'required': <dynamic>['balance', 'occurredOn'],
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'occurredOn',
     ], const DateFormatted('Y-m-d').toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [AdjustBalance], as `toMap()` gives it.
+void $writeAdjustBalance(AdjustBalance dto, JsonWriter writer) {
+  writer.run(_$AdjustBalanceDto._accountIdKey);
+  writer.integer(dto.accountId);
+  writer.run(_$AdjustBalanceDto._balanceKey);
+  writer.value(dto.balance);
+  writer.run(_$AdjustBalanceDto._occurredOnKey);
+  writer.string(dto.occurredOn);
+  writer.run(_$AdjustBalanceDto._noteKey);
+  writer.string(dto.note);
+  writer.run(_$AdjustBalanceDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [SetDefaultAccount].
 const DtoSchema<SetDefaultAccount> $SetDefaultAccountDto =
     _$SetDefaultAccountDto();
 
-class _$SetDefaultAccountDto extends DtoSchema<SetDefaultAccount> {
+class _$SetDefaultAccountDto extends DtoSchema<SetDefaultAccount>
+    implements JsonObjectWriter {
   const _$SetDefaultAccountDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   @override
   Type get type => SetDefaultAccount;
@@ -1269,90 +1429,98 @@ class _$SetDefaultAccountDto extends DtoSchema<SetDefaultAccount> {
   bool get usesRequiredWhen => false;
 
   @override
-  SetDefaultAccount? convert(Object? input, DtoState s, List<Object> p) {
+  SetDefaultAccount? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // accountId: Maybe<int?>
-    Object? c1;
-    c1 = s.integer(
-      s.read(input, 'accountId', emptyToNull: true),
-      p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId', emptyToNull: true),
+      path,
       'accountId',
-      _m,
+      _messages,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return SetDefaultAccount(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      accountId: c1 is Undefined
+      groupId: groupId is Undefined ? null : groupId as int?,
+      accountId: accountId is Undefined
           ? const Maybe<int?>.missing()
-          : Maybe<int?>(c1 as int?),
+          : Maybe<int?>(accountId as int?),
     );
   }
 
   @override
-  void crossCheck(SetDefaultAccount o, DtoState s, List<Object> p) {
-    o.validate(DtoErrors(s, p));
+  void crossCheck(SetDefaultAccount dto, DtoState state, List<Object> path) {
+    dto.validate(DtoErrors(state, path));
   }
 
   @override
-  SetDefaultAccount fromMap(Map<String, dynamic> m) {
+  SetDefaultAccount fromMap(Map<String, dynamic> map) {
     return SetDefaultAccount(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      accountId: m.containsKey('accountId')
+      groupId: map['groupId'] == null
+          ? null
+          : ((map['groupId'] as num).toInt()),
+      accountId: map.containsKey('accountId')
           ? Maybe<int?>(
-              m['accountId'] == null ? null : ((m['accountId'] as num).toInt()),
+              map['accountId'] == null
+                  ? null
+                  : ((map['accountId'] as num).toInt()),
             )
           : const Maybe<int?>.missing(),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(SetDefaultAccount o) {
-    int? f0 = o.groupId;
-    Maybe<int?> f1 = o.accountId;
+  Map<String, dynamic> toMap(SetDefaultAccount dto) {
     return <String, dynamic>{
-      'groupId': f0,
-      if (f1 case Maybe<int?>(isPresent: true, value: int? g1)) 'accountId': g1,
+      'groupId': dto.groupId,
+      if (dto.accountId case Maybe<int?>(
+        isPresent: true,
+        value: int? accountId,
+      ))
+        'accountId': accountId,
     };
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeSetDefaultAccount(object as SetDefaultAccount, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -1375,13 +1543,30 @@ class _$SetDefaultAccountDto extends DtoSchema<SetDefaultAccount> {
   }
 }
 
+/// Writes the JSON of [SetDefaultAccount], as `toMap()` gives it.
+void $writeSetDefaultAccount(SetDefaultAccount dto, JsonWriter writer) {
+  writer.startObject();
+  writer.key('groupId');
+  writer.integer(dto.groupId);
+  if (dto.accountId case Maybe<int?>(isPresent: true, value: int? accountId)) {
+    writer.key('accountId');
+    writer.integer(accountId);
+  }
+  writer.endObject();
+}
+
 /// The checks, the converter and the JSON Schema of [PageQuery].
 const DtoSchema<PageQuery> $PageQueryDto = _$PageQueryDto();
 
-class _$PageQueryDto extends DtoSchema<PageQuery> {
+class _$PageQueryDto extends DtoSchema<PageQuery> implements JsonObjectWriter {
   const _$PageQueryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _accountIdKey = JsonRun('{"accountId":');
+  static final JsonRun _limitKey = JsonRun(',"limit":');
+  static final JsonRun _offsetKey = JsonRun(',"offset":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => PageQuery;
@@ -1396,80 +1581,97 @@ class _$PageQueryDto extends DtoSchema<PageQuery> {
   bool get usesRequiredWhen => false;
 
   @override
-  PageQuery? convert(Object? input, DtoState s, List<Object> p) {
+  PageQuery? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // accountId: int?
-    Object? c0;
-    c0 = s.integer(s.read(input, 'accountId'), p, 'accountId', _m);
+    Object? accountId = state.integer(
+      state.read(input, 'accountId'),
+      path,
+      'accountId',
+      _messages,
+    );
     // limit: num?
-    Object? c1;
-    int f1 = s.issues.length;
-    c1 = s.number(s.read(input, 'limit'), p, 'limit', _m);
-    if (s.dropIssuesAfter(f1)) c1 = undefined;
+    int limitIssuesBefore = state.issues.length;
+    Object? limit = state.number(
+      state.read(input, 'limit'),
+      path,
+      'limit',
+      _messages,
+    );
+    if (state.dropIssuesAfter(limitIssuesBefore)) limit = undefined;
     // offset: num
-    Object? c2;
-    int f2 = s.issues.length;
-    c2 = s.number(s.read(input, 'offset'), p, 'offset', _m);
-    if (c2 == null) s.required(p, 'offset', _m);
-    if (s.dropIssuesAfter(f2)) c2 = undefined;
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    int offsetIssuesBefore = state.issues.length;
+    Object? offset = state.number(
+      state.read(input, 'offset'),
+      path,
+      'offset',
+      _messages,
+    );
+    if (offset == null) state.required(path, 'offset', _messages);
+    if (state.dropIssuesAfter(offsetIssuesBefore)) offset = undefined;
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    int r1 = s.issues.length;
-    if (c1 is num) {
-      if (!(!const <num>{0}.contains(c1))) {
-        s.fail(
-          p,
+    int limitIssuesBeforeRules = state.issues.length;
+    if (limit is num) {
+      if (!(!const <num>{0}.contains(limit))) {
+        state.fail(
+          path,
           'limit',
           IssueCodes.notIn,
           DefaultMessages.notIn,
-          c1,
-          messages: _m,
+          limit,
+          messages: _messages,
         );
       }
     }
-    if (s.dropIssuesAfter(r1)) c1 = undefined;
-    if (s.issues.length != e) return null;
+    if (state.dropIssuesAfter(limitIssuesBeforeRules)) limit = undefined;
+    if (state.issues.length != issuesBefore) return null;
     return PageQuery(
-      accountId: c0 is Undefined ? null : c0 as int?,
-      limit: c1 is Undefined ? null : c1 as num?,
-      offset: c2 is Undefined ? 0 : c2 as num,
+      accountId: accountId is Undefined ? null : accountId as int?,
+      limit: limit is Undefined ? null : limit as num?,
+      offset: offset is Undefined ? 0 : offset as num,
     );
   }
 
   @override
-  PageQuery fromMap(Map<String, dynamic> m) {
+  PageQuery fromMap(Map<String, dynamic> map) {
     return PageQuery(
-      accountId: m['accountId'] == null
+      accountId: map['accountId'] == null
           ? null
-          : ((m['accountId'] as num).toInt()),
-      limit: m['limit'] == null ? null : (m['limit'] as num),
-      offset: m.containsKey('offset') ? m['offset'] as num : 0,
+          : ((map['accountId'] as num).toInt()),
+      limit: map['limit'] == null ? null : (map['limit'] as num),
+      offset: map.containsKey('offset') ? map['offset'] as num : 0,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(PageQuery o) {
-    int? f0 = o.accountId;
-    num? f1 = o.limit;
-    num f2 = o.offset;
-    return <String, dynamic>{'accountId': f0, 'limit': f1, 'offset': f2};
+  Map<String, dynamic> toMap(PageQuery dto) {
+    return <String, dynamic>{
+      'accountId': dto.accountId,
+      'limit': dto.limit,
+      'offset': dto.offset,
+    };
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writePageQuery(object as PageQuery, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -1500,13 +1702,28 @@ class _$PageQueryDto extends DtoSchema<PageQuery> {
   }
 }
 
+/// Writes the JSON of [PageQuery], as `toMap()` gives it.
+void $writePageQuery(PageQuery dto, JsonWriter writer) {
+  writer.run(_$PageQueryDto._accountIdKey);
+  writer.integer(dto.accountId);
+  writer.run(_$PageQueryDto._limitKey);
+  writer.value(dto.limit);
+  writer.run(_$PageQueryDto._offsetKey);
+  writer.value(dto.offset);
+  writer.run(_$PageQueryDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [HistoryQuery].
 const DtoSchema<HistoryQuery> $HistoryQueryDto = _$HistoryQueryDto();
 
-class _$HistoryQueryDto extends DtoSchema<HistoryQuery> {
+class _$HistoryQueryDto extends DtoSchema<HistoryQuery>
+    implements JsonObjectWriter {
   const _$HistoryQueryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _daysKey = JsonRun('{"days":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => HistoryQuery;
@@ -1521,53 +1738,60 @@ class _$HistoryQueryDto extends DtoSchema<HistoryQuery> {
   bool get usesRequiredWhen => false;
 
   @override
-  HistoryQuery? convert(Object? input, DtoState s, List<Object> p) {
+  HistoryQuery? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // days: num
-    Object? c0;
-    int f0 = s.issues.length;
-    c0 = s.number(s.read(input, 'days'), p, 'days', _m);
-    if (c0 == null) s.required(p, 'days', _m);
-    if (s.dropIssuesAfter(f0)) c0 = undefined;
-    if (s.issues.length != e && !s.allErrors) return null;
-    int r0 = s.issues.length;
-    if (c0 is num) {
-      if (!(!const <num>{0}.contains(c0))) {
-        s.fail(
-          p,
+    int daysIssuesBefore = state.issues.length;
+    Object? days = state.number(
+      state.read(input, 'days'),
+      path,
+      'days',
+      _messages,
+    );
+    if (days == null) state.required(path, 'days', _messages);
+    if (state.dropIssuesAfter(daysIssuesBefore)) days = undefined;
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    int daysIssuesBeforeRules = state.issues.length;
+    if (days is num) {
+      if (!(!const <num>{0}.contains(days))) {
+        state.fail(
+          path,
           'days',
           IssueCodes.notIn,
           DefaultMessages.notIn,
-          c0,
-          messages: _m,
+          days,
+          messages: _messages,
         );
       }
     }
-    if (s.dropIssuesAfter(r0)) c0 = undefined;
-    if (s.issues.length != e) return null;
+    if (state.dropIssuesAfter(daysIssuesBeforeRules)) days = undefined;
+    if (state.issues.length != issuesBefore) return null;
     return HistoryQuery(
-      days: c0 is Undefined ? balanceHistoryDefaultDays : c0 as num,
+      days: days is Undefined ? balanceHistoryDefaultDays : days as num,
     );
   }
 
   @override
-  HistoryQuery fromMap(Map<String, dynamic> m) {
+  HistoryQuery fromMap(Map<String, dynamic> map) {
     return HistoryQuery(
-      days: m.containsKey('days')
-          ? m['days'] as num
+      days: map.containsKey('days')
+          ? map['days'] as num
           : balanceHistoryDefaultDays,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(HistoryQuery o) {
-    num f0 = o.days;
-    return <String, dynamic>{'days': f0};
+  Map<String, dynamic> toMap(HistoryQuery dto) {
+    return <String, dynamic>{'days': dto.days};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeHistoryQuery(object as HistoryQuery, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -1588,13 +1812,24 @@ class _$HistoryQueryDto extends DtoSchema<HistoryQuery> {
   }
 }
 
+/// Writes the JSON of [HistoryQuery], as `toMap()` gives it.
+void $writeHistoryQuery(HistoryQuery dto, JsonWriter writer) {
+  writer.run(_$HistoryQueryDto._daysKey);
+  writer.value(dto.days);
+  writer.run(_$HistoryQueryDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [TotalQuery].
 const DtoSchema<TotalQuery> $TotalQueryDto = _$TotalQueryDto();
 
-class _$TotalQueryDto extends DtoSchema<TotalQuery> {
+class _$TotalQueryDto extends DtoSchema<TotalQuery>
+    implements JsonObjectWriter {
   const _$TotalQueryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _currencyKey = JsonRun('{"currency":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => TotalQuery;
@@ -1609,37 +1844,46 @@ class _$TotalQueryDto extends DtoSchema<TotalQuery> {
   bool get usesRequiredWhen => false;
 
   @override
-  TotalQuery? convert(Object? input, DtoState s, List<Object> p) {
+  TotalQuery? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // currency: String
-    Object? c0;
-    c0 = s.string(s.read(input, 'currency'), p, 'currency', _m);
-    if (c0 == null) s.required(p, 'currency', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (s.issues.length != e) return null;
+    Object? currency = state.string(
+      state.read(input, 'currency'),
+      path,
+      'currency',
+      _messages,
+    );
+    if (currency == null) state.required(path, 'currency', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (state.issues.length != issuesBefore) return null;
     return TotalQuery(
-      currency: c0 is Undefined ? defaultTotalCurrency : c0 as String,
+      currency: currency is Undefined
+          ? defaultTotalCurrency
+          : currency as String,
     );
   }
 
   @override
-  TotalQuery fromMap(Map<String, dynamic> m) {
+  TotalQuery fromMap(Map<String, dynamic> map) {
     return TotalQuery(
-      currency: m.containsKey('currency')
-          ? m['currency'] as String
+      currency: map.containsKey('currency')
+          ? map['currency'] as String
           : defaultTotalCurrency,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(TotalQuery o) {
-    String f0 = o.currency;
-    return <String, dynamic>{'currency': f0};
+  Map<String, dynamic> toMap(TotalQuery dto) {
+    return <String, dynamic>{'currency': dto.currency};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeTotalQuery(object as TotalQuery, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -1657,13 +1901,23 @@ class _$TotalQueryDto extends DtoSchema<TotalQuery> {
   }
 }
 
+/// Writes the JSON of [TotalQuery], as `toMap()` gives it.
+void $writeTotalQuery(TotalQuery dto, JsonWriter writer) {
+  writer.run(_$TotalQueryDto._currencyKey);
+  writer.string(dto.currency);
+  writer.run(_$TotalQueryDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [FxQuery].
 const DtoSchema<FxQuery> $FxQueryDto = _$FxQueryDto();
 
-class _$FxQueryDto extends DtoSchema<FxQuery> {
+class _$FxQueryDto extends DtoSchema<FxQuery> implements JsonObjectWriter {
   const _$FxQueryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _baseKey = JsonRun('{"base":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => FxQuery;
@@ -1678,33 +1932,40 @@ class _$FxQueryDto extends DtoSchema<FxQuery> {
   bool get usesRequiredWhen => false;
 
   @override
-  FxQuery? convert(Object? input, DtoState s, List<Object> p) {
+  FxQuery? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // base: String
-    Object? c0;
-    c0 = s.string(s.read(input, 'base'), p, 'base', _m);
-    if (c0 == null) s.required(p, 'base', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (s.issues.length != e) return null;
-    return FxQuery(base: c0 is Undefined ? defaultFxBase : c0 as String);
+    Object? base = state.string(
+      state.read(input, 'base'),
+      path,
+      'base',
+      _messages,
+    );
+    if (base == null) state.required(path, 'base', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (state.issues.length != issuesBefore) return null;
+    return FxQuery(base: base is Undefined ? defaultFxBase : base as String);
   }
 
   @override
-  FxQuery fromMap(Map<String, dynamic> m) {
+  FxQuery fromMap(Map<String, dynamic> map) {
     return FxQuery(
-      base: m.containsKey('base') ? m['base'] as String : defaultFxBase,
+      base: map.containsKey('base') ? map['base'] as String : defaultFxBase,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(FxQuery o) {
-    String f0 = o.base;
-    return <String, dynamic>{'base': f0};
+  Map<String, dynamic> toMap(FxQuery dto) {
+    return <String, dynamic>{'base': dto.base};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeFxQuery(object as FxQuery, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -1722,13 +1983,24 @@ class _$FxQueryDto extends DtoSchema<FxQuery> {
   }
 }
 
+/// Writes the JSON of [FxQuery], as `toMap()` gives it.
+void $writeFxQuery(FxQuery dto, JsonWriter writer) {
+  writer.run(_$FxQueryDto._baseKey);
+  writer.string(dto.base);
+  writer.run(_$FxQueryDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [AccountRef].
 const DtoSchema<AccountRef> $AccountRefDto = _$AccountRefDto();
 
-class _$AccountRefDto extends DtoSchema<AccountRef> {
+class _$AccountRefDto extends DtoSchema<AccountRef>
+    implements JsonObjectWriter {
   const _$AccountRefDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _accountIdKey = JsonRun('{"accountId":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => AccountRef;
@@ -1740,44 +2012,52 @@ class _$AccountRefDto extends DtoSchema<AccountRef> {
   bool get usesRequiredWhen => false;
 
   @override
-  AccountRef? convert(Object? input, DtoState s, List<Object> p) {
+  AccountRef? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // accountId: int
-    Object? c0;
-    c0 = s.integer(s.read(input, 'accountId'), p, 'accountId', _m);
-    if (c0 == null || c0 is Undefined) s.required(p, 'accountId', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId'),
+      path,
+      'accountId',
+      _messages,
+    );
+    if (accountId == null || accountId is Undefined)
+      state.required(path, 'accountId', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
-    return AccountRef(accountId: c0 as int);
+    if (state.issues.length != issuesBefore) return null;
+    return AccountRef(accountId: accountId as int);
   }
 
   @override
-  AccountRef fromMap(Map<String, dynamic> m) {
-    return AccountRef(accountId: (m['accountId'] as num).toInt());
+  AccountRef fromMap(Map<String, dynamic> map) {
+    return AccountRef(accountId: (map['accountId'] as num).toInt());
   }
 
   @override
-  Map<String, dynamic> toMap(AccountRef o) {
-    int f0 = o.accountId;
-    return <String, dynamic>{'accountId': f0};
+  Map<String, dynamic> toMap(AccountRef dto) {
+    return <String, dynamic>{'accountId': dto.accountId};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeAccountRef(object as AccountRef, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -1796,14 +2076,26 @@ class _$AccountRefDto extends DtoSchema<AccountRef> {
   }
 }
 
+/// Writes the JSON of [AccountRef], as `toMap()` gives it.
+void $writeAccountRef(AccountRef dto, JsonWriter writer) {
+  writer.run(_$AccountRefDto._accountIdKey);
+  writer.integer(dto.accountId);
+  writer.run(_$AccountRefDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [AccountMemberRef].
 const DtoSchema<AccountMemberRef> $AccountMemberRefDto =
     _$AccountMemberRefDto();
 
-class _$AccountMemberRefDto extends DtoSchema<AccountMemberRef> {
+class _$AccountMemberRefDto extends DtoSchema<AccountMemberRef>
+    implements JsonObjectWriter {
   const _$AccountMemberRefDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _accountIdKey = JsonRun('{"accountId":');
+  static final JsonRun _memberIdKey = JsonRun(',"memberId":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => AccountMemberRef;
@@ -1815,65 +2107,83 @@ class _$AccountMemberRefDto extends DtoSchema<AccountMemberRef> {
   bool get usesRequiredWhen => false;
 
   @override
-  AccountMemberRef? convert(Object? input, DtoState s, List<Object> p) {
+  AccountMemberRef? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // accountId: int
-    Object? c0;
-    c0 = s.integer(s.read(input, 'accountId'), p, 'accountId', _m);
-    if (c0 == null || c0 is Undefined) s.required(p, 'accountId', _m);
+    Object? accountId = state.integer(
+      state.read(input, 'accountId'),
+      path,
+      'accountId',
+      _messages,
+    );
+    if (accountId == null || accountId is Undefined)
+      state.required(path, 'accountId', _messages);
     // memberId: int
-    Object? c1;
-    c1 = s.integer(s.read(input, 'memberId'), p, 'memberId', _m);
-    if (c1 == null || c1 is Undefined) s.required(p, 'memberId', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    Object? memberId = state.integer(
+      state.read(input, 'memberId'),
+      path,
+      'memberId',
+      _messages,
+    );
+    if (memberId == null || memberId is Undefined)
+      state.required(path, 'memberId', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (memberId is int) {
+      if (!(memberId > 0)) {
+        state.fail(
+          path,
           'memberId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          memberId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
-    return AccountMemberRef(accountId: c0 as int, memberId: c1 as int);
-  }
-
-  @override
-  AccountMemberRef fromMap(Map<String, dynamic> m) {
+    if (state.issues.length != issuesBefore) return null;
     return AccountMemberRef(
-      accountId: (m['accountId'] as num).toInt(),
-      memberId: (m['memberId'] as num).toInt(),
+      accountId: accountId as int,
+      memberId: memberId as int,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(AccountMemberRef o) {
-    int f0 = o.accountId;
-    int f1 = o.memberId;
-    return <String, dynamic>{'accountId': f0, 'memberId': f1};
+  AccountMemberRef fromMap(Map<String, dynamic> map) {
+    return AccountMemberRef(
+      accountId: (map['accountId'] as num).toInt(),
+      memberId: (map['memberId'] as num).toInt(),
+    );
   }
+
+  @override
+  Map<String, dynamic> toMap(AccountMemberRef dto) {
+    return <String, dynamic>{
+      'accountId': dto.accountId,
+      'memberId': dto.memberId,
+    };
+  }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeAccountMemberRef(object as AccountMemberRef, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -1897,13 +2207,26 @@ class _$AccountMemberRefDto extends DtoSchema<AccountMemberRef> {
   }
 }
 
+/// Writes the JSON of [AccountMemberRef], as `toMap()` gives it.
+void $writeAccountMemberRef(AccountMemberRef dto, JsonWriter writer) {
+  writer.run(_$AccountMemberRefDto._accountIdKey);
+  writer.integer(dto.accountId);
+  writer.run(_$AccountMemberRefDto._memberIdKey);
+  writer.integer(dto.memberId);
+  writer.run(_$AccountMemberRefDto._end);
+}
+
 /// The checks, the converter and the JSON Schema of [EntryRef].
 const DtoSchema<EntryRef> $EntryRefDto = _$EntryRefDto();
 
-class _$EntryRefDto extends DtoSchema<EntryRef> {
+class _$EntryRefDto extends DtoSchema<EntryRef> implements JsonObjectWriter {
   const _$EntryRefDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _accountIdKey = JsonRun('{"accountId":');
+  static final JsonRun _entryIdKey = JsonRun(',"entryId":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => EntryRef;
@@ -1915,65 +2238,80 @@ class _$EntryRefDto extends DtoSchema<EntryRef> {
   bool get usesRequiredWhen => false;
 
   @override
-  EntryRef? convert(Object? input, DtoState s, List<Object> p) {
+  EntryRef? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // accountId: int
-    Object? c0;
-    c0 = s.integer(s.read(input, 'accountId'), p, 'accountId', _m);
-    if (c0 == null || c0 is Undefined) s.required(p, 'accountId', _m);
+    Object? accountId = state.integer(
+      state.read(input, 'accountId'),
+      path,
+      'accountId',
+      _messages,
+    );
+    if (accountId == null || accountId is Undefined)
+      state.required(path, 'accountId', _messages);
     // entryId: int
-    Object? c1;
-    c1 = s.integer(s.read(input, 'entryId'), p, 'entryId', _m);
-    if (c1 == null || c1 is Undefined) s.required(p, 'entryId', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    Object? entryId = state.integer(
+      state.read(input, 'entryId'),
+      path,
+      'entryId',
+      _messages,
+    );
+    if (entryId == null || entryId is Undefined)
+      state.required(path, 'entryId', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (entryId is int) {
+      if (!(entryId > 0)) {
+        state.fail(
+          path,
           'entryId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          entryId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
-    return EntryRef(accountId: c0 as int, entryId: c1 as int);
+    if (state.issues.length != issuesBefore) return null;
+    return EntryRef(accountId: accountId as int, entryId: entryId as int);
   }
 
   @override
-  EntryRef fromMap(Map<String, dynamic> m) {
+  EntryRef fromMap(Map<String, dynamic> map) {
     return EntryRef(
-      accountId: (m['accountId'] as num).toInt(),
-      entryId: (m['entryId'] as num).toInt(),
+      accountId: (map['accountId'] as num).toInt(),
+      entryId: (map['entryId'] as num).toInt(),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(EntryRef o) {
-    int f0 = o.accountId;
-    int f1 = o.entryId;
-    return <String, dynamic>{'accountId': f0, 'entryId': f1};
+  Map<String, dynamic> toMap(EntryRef dto) {
+    return <String, dynamic>{
+      'accountId': dto.accountId,
+      'entryId': dto.entryId,
+    };
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeEntryRef(object as EntryRef, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -1995,4 +2333,13 @@ class _$EntryRefDto extends DtoSchema<EntryRef> {
       'required': <dynamic>['accountId', 'entryId'],
     };
   }
+}
+
+/// Writes the JSON of [EntryRef], as `toMap()` gives it.
+void $writeEntryRef(EntryRef dto, JsonWriter writer) {
+  writer.run(_$EntryRefDto._accountIdKey);
+  writer.integer(dto.accountId);
+  writer.run(_$EntryRefDto._entryIdKey);
+  writer.integer(dto.entryId);
+  writer.run(_$EntryRefDto._end);
 }

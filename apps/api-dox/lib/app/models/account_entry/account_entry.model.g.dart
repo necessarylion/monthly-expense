@@ -8,7 +8,8 @@ part of 'account_entry.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class AccountEntryGenerator extends Model<AccountEntry> {
+class AccountEntryGenerator extends Model<AccountEntry>
+    implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -168,5 +169,51 @@ class AccountEntryGenerator extends Model<AccountEntry> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != AccountEntry) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    AccountEntry instance = this as AccountEntry;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('account_id')) {
+      w.key('account_id');
+      w.integer(instance.accountId);
+    }
+    if (all || !hide.contains('expense_id')) {
+      w.key('expense_id');
+      w.integer(instance.expenseId);
+    }
+    if (all || !hide.contains('amount_cents')) {
+      w.key('amount_cents');
+      w.integer(instance.amountCents);
+    }
+    if (all || !hide.contains('occurred_on')) {
+      w.key('occurred_on');
+      w.value(_occurredOnCast.set(instance.occurredOn));
+    }
+    if (all || !hide.contains('note')) {
+      w.key('note');
+      w.string(instance.note);
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }

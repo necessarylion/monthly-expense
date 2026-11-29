@@ -11,12 +11,15 @@ part of 'quick_add_pick.dto.dart';
 /// The checks, the converter and the JSON Schema of [QuickAddPick].
 const DtoSchema<QuickAddPick> $QuickAddPickDto = _$QuickAddPickDto();
 
-class _$QuickAddPickDto extends DtoSchema<QuickAddPick> {
+class _$QuickAddPickDto extends DtoSchema<QuickAddPick>
+    implements JsonObjectWriter {
   const _$QuickAddPickDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   static const Set<String> _keys = <String>{'ids'};
+  static final JsonRun _idsKey = JsonRun('{"ids":[');
+  static final JsonRun _end = JsonRun(']}');
 
   @override
   Type get type => QuickAddPick;
@@ -28,65 +31,66 @@ class _$QuickAddPickDto extends DtoSchema<QuickAddPick> {
   bool get usesRequiredWhen => false;
 
   @override
-  QuickAddPick? convert(Object? input, DtoState s, List<Object> p) {
+  QuickAddPick? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     for (Object? k in input.keys) {
       if (!_keys.contains(k)) {
-        s.fail(
-          p,
+        state.fail(
+          path,
           '$k',
           IssueCodes.unrecognizedKeys,
           DefaultMessages.notAllowed,
           input[k],
-          messages: _m,
+          messages: _messages,
         );
       }
     }
     // ids: List<int>
-    Object? c0;
-    c0 = s.list(s.read(input, 'ids'), p, 'ids', _m);
-    if (c0 is List) {
-      int b0 = s.issues.length;
-      List<Object> q0 = <Object>[...p, 'ids'];
+    Object? ids = state.list(state.read(input, 'ids'), path, 'ids', _messages);
+    if (ids is List) {
+      int b0 = state.issues.length;
+      List<Object> q0 = <Object>[...path, 'ids'];
       List<int> o0 = <int>[];
-      for (int i0 = 0; i0 < c0.length; i0++) {
-        Object? x0;
-        x0 = s.integer(c0[i0], q0, i0, _m);
+      for (int i0 = 0; i0 < ids.length; i0++) {
+        Object? x0 = state.integer(ids[i0], q0, i0, _messages);
         if (x0 == null || x0 is Undefined) {
-          s.required(q0, i0, _m);
+          state.required(q0, i0, _messages);
         } else if (x0 is! Invalid) {
           o0.add(x0 as int);
         }
       }
-      c0 = s.issues.length != b0 ? invalid : o0;
+      ids = state.issues.length != b0 ? invalid : o0;
     }
-    if (c0 == null || c0 is Undefined || s.emptyList(c0)) {
-      s.required(p, 'ids', _m);
-      c0 = invalid;
+    if (ids == null || ids is Undefined || state.emptyList(ids)) {
+      state.required(path, 'ids', _messages);
+      ids = invalid;
     }
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (s.issues.length != e) return null;
-    return QuickAddPick(ids: c0 as List<int>);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (state.issues.length != issuesBefore) return null;
+    return QuickAddPick(ids: ids as List<int>);
   }
 
   @override
-  QuickAddPick fromMap(Map<String, dynamic> m) {
+  QuickAddPick fromMap(Map<String, dynamic> map) {
     return QuickAddPick(
       ids: <int>[
-        for (Object? x0 in m['ids'] as List<dynamic>) (x0 as num).toInt(),
+        for (Object? x0 in map['ids'] as List<dynamic>) (x0 as num).toInt(),
       ],
     );
   }
 
   @override
-  Map<String, dynamic> toMap(QuickAddPick o) {
-    List<int> f0 = o.ids;
-    return <String, dynamic>{'ids': f0};
+  Map<String, dynamic> toMap(QuickAddPick dto) {
+    return <String, dynamic>{'ids': dto.ids};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeQuickAddPick(object as QuickAddPick, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -105,4 +109,17 @@ class _$QuickAddPickDto extends DtoSchema<QuickAddPick> {
       'additionalProperties': false,
     };
   }
+}
+
+/// Writes the JSON of [QuickAddPick], as `toMap()` gives it.
+void $writeQuickAddPick(QuickAddPick dto, JsonWriter writer) {
+  writer.run(_$QuickAddPickDto._idsKey);
+  {
+    List<int> ids = dto.ids;
+    for (int i = 0; i < ids.length; i++) {
+      if (i > 0) writer.run(JsonRun.comma);
+      writer.integer(ids[i]);
+    }
+  }
+  writer.run(_$QuickAddPickDto._end);
 }

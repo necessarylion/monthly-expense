@@ -11,10 +11,17 @@ part of 'category.dto.dart';
 /// The checks, the converter and the JSON Schema of [CreateCategory].
 const DtoSchema<CreateCategory> $CreateCategoryDto = _$CreateCategoryDto();
 
-class _$CreateCategoryDto extends DtoSchema<CreateCategory> {
+class _$CreateCategoryDto extends DtoSchema<CreateCategory>
+    implements JsonObjectWriter {
   const _$CreateCategoryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _groupIdKey = JsonRun('{"groupId":');
+  static final JsonRun _nameKey = JsonRun(',"name":');
+  static final JsonRun _iconKeyKey = JsonRun(',"iconKey":');
+  static final JsonRun _colorKey = JsonRun(',"color":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => CreateCategory;
@@ -26,131 +33,135 @@ class _$CreateCategoryDto extends DtoSchema<CreateCategory> {
   bool get usesRequiredWhen => false;
 
   @override
-  CreateCategory? convert(Object? input, DtoState s, List<Object> p) {
+  CreateCategory? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // name: String
-    Object? c1;
-    c1 = s.string(
-      s.read(input, 'name', emptyToNull: true),
-      p,
+    Object? name = state.string(
+      state.read(input, 'name', emptyToNull: true),
+      path,
       'name',
-      _m,
+      _messages,
       trim: true,
     );
-    if (c1 == null || c1 is Undefined) s.required(p, 'name', _m);
+    if (name == null || name is Undefined)
+      state.required(path, 'name', _messages);
     // iconKey: String
-    Object? c2;
-    c2 = s.string(
-      s.read(input, 'iconKey', emptyToNull: true),
-      p,
+    Object? iconKey = state.string(
+      state.read(input, 'iconKey', emptyToNull: true),
+      path,
       'iconKey',
-      _m,
+      _messages,
       trim: true,
     );
-    if (c2 == null || c2 is Undefined) s.required(p, 'iconKey', _m);
+    if (iconKey == null || iconKey is Undefined)
+      state.required(path, 'iconKey', _messages);
     // color: String
-    Object? c3;
-    c3 = s.string(
-      s.read(input, 'color', emptyToNull: true),
-      p,
+    Object? color = state.string(
+      state.read(input, 'color', emptyToNull: true),
+      path,
       'color',
-      _m,
+      _messages,
       trim: true,
     );
-    if (c3 == null || c3 is Undefined) s.required(p, 'color', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (color == null || color is Undefined)
+      state.required(path, 'color', _messages);
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(c1.runes.length >= 1 && c1.runes.length <= 50)) {
-        s.fail(
-          p,
+    if (name is String) {
+      if (!(name.runes.length >= 1 && name.runes.length <= 50)) {
+        state.fail(
+          path,
           'name',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c1,
+          name,
           params: const <String, Object?>{'min': 1, 'max': 50},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
-      if (!(c2.runes.length >= 1 && c2.runes.length <= 50)) {
-        s.fail(
-          p,
+    if (iconKey is String) {
+      if (!(iconKey.runes.length >= 1 && iconKey.runes.length <= 50)) {
+        state.fail(
+          path,
           'iconKey',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c2,
+          iconKey,
           params: const <String, Object?>{'min': 1, 'max': 50},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is String) {
-      if (!(const HexColor().check(c3, s.context(p, 'color', c3)))) {
-        s.failRule(const HexColor(), p, 'color', c3, _m);
+    if (color is String) {
+      if (!(const HexColor().check(
+        color,
+        state.context(path, 'color', color),
+      ))) {
+        state.failRule(const HexColor(), path, 'color', color, _messages);
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return CreateCategory(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      name: c1 as String,
-      iconKey: c2 as String,
-      color: c3 as String,
+      groupId: groupId is Undefined ? null : groupId as int?,
+      name: name as String,
+      iconKey: iconKey as String,
+      color: color as String,
     );
   }
 
   @override
-  CreateCategory fromMap(Map<String, dynamic> m) {
+  CreateCategory fromMap(Map<String, dynamic> map) {
     return CreateCategory(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      name: m['name'] as String,
-      iconKey: m['iconKey'] as String,
-      color: m['color'] as String,
+      groupId: map['groupId'] == null
+          ? null
+          : ((map['groupId'] as num).toInt()),
+      name: map['name'] as String,
+      iconKey: map['iconKey'] as String,
+      color: map['color'] as String,
     );
   }
 
   @override
-  Map<String, dynamic> toMap(CreateCategory o) {
-    int? f0 = o.groupId;
-    String f1 = o.name;
-    String f2 = o.iconKey;
-    String f3 = o.color;
+  Map<String, dynamic> toMap(CreateCategory dto) {
     return <String, dynamic>{
-      'groupId': f0,
-      'name': f1,
-      'iconKey': f2,
-      'color': f3,
+      'groupId': dto.groupId,
+      'name': dto.name,
+      'iconKey': dto.iconKey,
+      'color': dto.color,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeCreateCategory(object as CreateCategory, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'CreateCategory',
       'properties': <String, dynamic>{
@@ -178,21 +189,35 @@ class _$CreateCategoryDto extends DtoSchema<CreateCategory> {
       },
       'required': <dynamic>['name', 'iconKey', 'color'],
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'color',
     ], const HexColor().toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [CreateCategory], as `toMap()` gives it.
+void $writeCreateCategory(CreateCategory dto, JsonWriter writer) {
+  writer.run(_$CreateCategoryDto._groupIdKey);
+  writer.integer(dto.groupId);
+  writer.run(_$CreateCategoryDto._nameKey);
+  writer.string(dto.name);
+  writer.run(_$CreateCategoryDto._iconKeyKey);
+  writer.string(dto.iconKey);
+  writer.run(_$CreateCategoryDto._colorKey);
+  writer.string(dto.color);
+  writer.run(_$CreateCategoryDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [UpdateCategory].
 const DtoSchema<UpdateCategory> $UpdateCategoryDto = _$UpdateCategoryDto();
 
-class _$UpdateCategoryDto extends DtoSchema<UpdateCategory> {
+class _$UpdateCategoryDto extends DtoSchema<UpdateCategory>
+    implements JsonObjectWriter {
   const _$UpdateCategoryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   @override
   Type get type => UpdateCategory;
@@ -204,182 +229,190 @@ class _$UpdateCategoryDto extends DtoSchema<UpdateCategory> {
   bool get usesRequiredWhen => false;
 
   @override
-  UpdateCategory? convert(Object? input, DtoState s, List<Object> p) {
+  UpdateCategory? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // id: int?
-    Object? c1;
-    c1 = s.integer(s.read(input, 'id', emptyToNull: true), p, 'id', _m);
+    Object? id = state.integer(
+      state.read(input, 'id', emptyToNull: true),
+      path,
+      'id',
+      _messages,
+    );
     // name: String?
-    Object? c2;
-    c2 = s.string(
-      s.read(input, 'name', emptyToNull: true),
-      p,
+    Object? name = state.string(
+      state.read(input, 'name', emptyToNull: true),
+      path,
       'name',
-      _m,
+      _messages,
       trim: true,
     );
     // iconKey: String?
-    Object? c3;
-    c3 = s.string(
-      s.read(input, 'iconKey', emptyToNull: true),
-      p,
+    Object? iconKey = state.string(
+      state.read(input, 'iconKey', emptyToNull: true),
+      path,
       'iconKey',
-      _m,
+      _messages,
       trim: true,
     );
     // color: String?
-    Object? c4;
-    c4 = s.string(
-      s.read(input, 'color', emptyToNull: true),
-      p,
+    Object? color = state.string(
+      state.read(input, 'color', emptyToNull: true),
+      path,
       'color',
-      _m,
+      _messages,
       trim: true,
     );
     // budget: Maybe<num?>
-    Object? c5;
-    c5 = s.number(s.read(input, 'budget', emptyToNull: true), p, 'budget', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    Object? budget = state.number(
+      state.read(input, 'budget', emptyToNull: true),
+      path,
+      'budget',
+      _messages,
+    );
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (id is int) {
+      if (!(id > 0)) {
+        state.fail(
+          path,
           'id',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          id,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is String) {
-      if (!(c2.runes.length >= 1 && c2.runes.length <= 50)) {
-        s.fail(
-          p,
+    if (name is String) {
+      if (!(name.runes.length >= 1 && name.runes.length <= 50)) {
+        state.fail(
+          path,
           'name',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c2,
+          name,
           params: const <String, Object?>{'min': 1, 'max': 50},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is String) {
-      if (!(c3.runes.length >= 1 && c3.runes.length <= 50)) {
-        s.fail(
-          p,
+    if (iconKey is String) {
+      if (!(iconKey.runes.length >= 1 && iconKey.runes.length <= 50)) {
+        state.fail(
+          path,
           'iconKey',
           IssueCodes.lengthBetween,
           DefaultMessages.lengthBetween,
-          c3,
+          iconKey,
           params: const <String, Object?>{'min': 1, 'max': 50},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c4 is String) {
-      if (!(const HexColor().check(c4, s.context(p, 'color', c4)))) {
-        s.failRule(const HexColor(), p, 'color', c4, _m);
+    if (color is String) {
+      if (!(const HexColor().check(
+        color,
+        state.context(path, 'color', color),
+      ))) {
+        state.failRule(const HexColor(), path, 'color', color, _messages);
       }
     }
-    if (c5 is num) {
-      if (!(c5 >= 0)) {
-        s.fail(
-          p,
+    if (budget is num) {
+      if (!(budget >= 0)) {
+        state.fail(
+          path,
           'budget',
           IssueCodes.min,
           DefaultMessages.min,
-          c5,
+          budget,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c5 <= 1000000000)) {
-        s.fail(
-          p,
+      } else if (!(budget <= 1000000000)) {
+        state.fail(
+          path,
           'budget',
           IssueCodes.max,
           DefaultMessages.max,
-          c5,
+          budget,
           params: const <String, Object?>{'max': 1000000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return UpdateCategory(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      id: c1 is Undefined ? null : c1 as int?,
-      name: c2 is Undefined ? null : c2 as String?,
-      iconKey: c3 is Undefined ? null : c3 as String?,
-      color: c4 is Undefined ? null : c4 as String?,
-      budget: c5 is Undefined
+      groupId: groupId is Undefined ? null : groupId as int?,
+      id: id is Undefined ? null : id as int?,
+      name: name is Undefined ? null : name as String?,
+      iconKey: iconKey is Undefined ? null : iconKey as String?,
+      color: color is Undefined ? null : color as String?,
+      budget: budget is Undefined
           ? const Maybe<num?>.missing()
-          : Maybe<num?>(c5 as num?),
+          : Maybe<num?>(budget as num?),
     );
   }
 
   @override
-  UpdateCategory fromMap(Map<String, dynamic> m) {
+  UpdateCategory fromMap(Map<String, dynamic> map) {
     return UpdateCategory(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      id: m['id'] == null ? null : ((m['id'] as num).toInt()),
-      name: m['name'] == null ? null : (m['name'] as String),
-      iconKey: m['iconKey'] == null ? null : (m['iconKey'] as String),
-      color: m['color'] == null ? null : (m['color'] as String),
-      budget: m.containsKey('budget')
-          ? Maybe<num?>(m['budget'] == null ? null : (m['budget'] as num))
+      groupId: map['groupId'] == null
+          ? null
+          : ((map['groupId'] as num).toInt()),
+      id: map['id'] == null ? null : ((map['id'] as num).toInt()),
+      name: map['name'] == null ? null : (map['name'] as String),
+      iconKey: map['iconKey'] == null ? null : (map['iconKey'] as String),
+      color: map['color'] == null ? null : (map['color'] as String),
+      budget: map.containsKey('budget')
+          ? Maybe<num?>(map['budget'] == null ? null : (map['budget'] as num))
           : const Maybe<num?>.missing(),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(UpdateCategory o) {
-    int? f0 = o.groupId;
-    int? f1 = o.id;
-    String? f2 = o.name;
-    String? f3 = o.iconKey;
-    String? f4 = o.color;
-    Maybe<num?> f5 = o.budget;
+  Map<String, dynamic> toMap(UpdateCategory dto) {
     return <String, dynamic>{
-      'groupId': f0,
-      'id': f1,
-      'name': f2,
-      'iconKey': f3,
-      'color': f4,
-      if (f5 case Maybe<num?>(isPresent: true, value: num? g5)) 'budget': g5,
+      'groupId': dto.groupId,
+      'id': dto.id,
+      'name': dto.name,
+      'iconKey': dto.iconKey,
+      'color': dto.color,
+      if (dto.budget case Maybe<num?>(isPresent: true, value: num? budget))
+        'budget': budget,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeUpdateCategory(object as UpdateCategory, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'UpdateCategory',
       'properties': <String, dynamic>{
@@ -417,10 +450,30 @@ class _$UpdateCategoryDto extends DtoSchema<UpdateCategory> {
         },
       },
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'color',
     ], const HexColor().toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [UpdateCategory], as `toMap()` gives it.
+void $writeUpdateCategory(UpdateCategory dto, JsonWriter writer) {
+  writer.startObject();
+  writer.key('groupId');
+  writer.integer(dto.groupId);
+  writer.key('id');
+  writer.integer(dto.id);
+  writer.key('name');
+  writer.string(dto.name);
+  writer.key('iconKey');
+  writer.string(dto.iconKey);
+  writer.key('color');
+  writer.string(dto.color);
+  if (dto.budget case Maybe<num?>(isPresent: true, value: num? budget)) {
+    writer.key('budget');
+    writer.value(budget);
+  }
+  writer.endObject();
 }

@@ -8,7 +8,7 @@ part of 'mcp_token.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class McpTokenGenerator extends Model<McpToken> {
+class McpTokenGenerator extends Model<McpToken> implements JsonWritable {
   @override
   String get primaryKey => 'id';
 
@@ -158,5 +158,47 @@ class McpTokenGenerator extends Model<McpToken> {
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
+  }
+
+  @override
+  void writeJson(JsonWriter w) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != McpToken) {
+      w.value(toJson());
+      return;
+    }
+    bool all = hide.isEmpty;
+    McpToken instance = this as McpToken;
+    w.startObject();
+    if (all || !hide.contains('id')) {
+      w.key('id');
+      w.integer(instance.id);
+    }
+    if (all || !hide.contains('user_id')) {
+      w.key('user_id');
+      w.integer(instance.userId);
+    }
+    if (all || !hide.contains('name')) {
+      w.key('name');
+      w.string(instance.name);
+    }
+    if (all || !hide.contains('token_hash')) {
+      w.key('token_hash');
+      w.string(instance.tokenHash);
+    }
+    if (all || !hide.contains('last_used_at')) {
+      w.key('last_used_at');
+      w.value(_lastUsedAtCast.set(instance.lastUsedAt));
+    }
+    if (all || !hide.contains('created_at')) {
+      w.key('created_at');
+      w.value(_createdAtTextCast.set(instance.createdAtText));
+    }
+    if (all || !hide.contains('updated_at')) {
+      w.key('updated_at');
+      w.value(_updatedAtTextCast.set(instance.updatedAtText));
+    }
+    w.endObject();
   }
 }

@@ -11,10 +11,11 @@ part of 'expense.dto.dart';
 /// The checks, the converter and the JSON Schema of [CreateExpense].
 const DtoSchema<CreateExpense> $CreateExpenseDto = _$CreateExpenseDto();
 
-class _$CreateExpenseDto extends DtoSchema<CreateExpense> {
+class _$CreateExpenseDto extends DtoSchema<CreateExpense>
+    implements JsonObjectWriter {
   const _$CreateExpenseDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   @override
   Type get type => CreateExpense;
@@ -26,192 +27,205 @@ class _$CreateExpenseDto extends DtoSchema<CreateExpense> {
   bool get usesRequiredWhen => false;
 
   @override
-  CreateExpense? convert(Object? input, DtoState s, List<Object> p) {
+  CreateExpense? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // categoryId: int?
-    Object? c1;
-    c1 = s.integer(
-      s.read(input, 'categoryId', emptyToNull: true),
-      p,
+    Object? categoryId = state.integer(
+      state.read(input, 'categoryId', emptyToNull: true),
+      path,
       'categoryId',
-      _m,
+      _messages,
     );
     // amount: num
-    Object? c2;
-    c2 = s.number(s.read(input, 'amount', emptyToNull: true), p, 'amount', _m);
-    if (c2 == null || c2 is Undefined) s.required(p, 'amount', _m);
-    // occurredOn: String
-    Object? c3;
-    c3 = s.string(
-      s.read(input, 'occurredOn', emptyToNull: true),
-      p,
-      'occurredOn',
-      _m,
+    Object? amount = state.number(
+      state.read(input, 'amount', emptyToNull: true),
+      path,
+      'amount',
+      _messages,
     );
-    if (c3 == null || c3 is Undefined) s.required(p, 'occurredOn', _m);
+    if (amount == null || amount is Undefined)
+      state.required(path, 'amount', _messages);
+    // occurredOn: String
+    Object? occurredOn = state.string(
+      state.read(input, 'occurredOn', emptyToNull: true),
+      path,
+      'occurredOn',
+      _messages,
+    );
+    if (occurredOn == null || occurredOn is Undefined)
+      state.required(path, 'occurredOn', _messages);
     // note: String?
-    Object? c4;
-    c4 = s.string(
-      s.read(input, 'note', emptyToNull: true),
-      p,
+    Object? note = state.string(
+      state.read(input, 'note', emptyToNull: true),
+      path,
       'note',
-      _m,
+      _messages,
       trim: true,
     );
     // accountId: Maybe<int?>
-    Object? c5;
-    c5 = s.integer(
-      s.read(input, 'accountId', emptyToNull: true),
-      p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId', emptyToNull: true),
+      path,
       'accountId',
-      _m,
+      _messages,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (categoryId is int) {
+      if (!(categoryId > 0)) {
+        state.fail(
+          path,
           'categoryId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          categoryId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is num) {
-      if (!(c2 >= 0.01)) {
-        s.fail(
-          p,
+    if (amount is num) {
+      if (!(amount >= 0.01)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.min,
           DefaultMessages.min,
-          c2,
+          amount,
           params: const <String, Object?>{'min': 0.01},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c2 <= 10000000)) {
-        s.fail(
-          p,
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.max,
           DefaultMessages.max,
-          c2,
+          amount,
           params: const <String, Object?>{'max': 10000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is String) {
+    if (occurredOn is String) {
       if (!(const DateFormatted('Y-m-d')
-          .check(c3, s.context(p, 'occurredOn', c3)))) {
-        s.failRule(const DateFormatted('Y-m-d'), p, 'occurredOn', c3, _m);
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
       }
     }
-    if (c4 is String) {
-      if (!(c4.runes.length <= 500)) {
-        s.fail(
-          p,
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
           'note',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c4,
+          note,
           params: const <String, Object?>{'max': 500},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c5 is int) {
-      if (!(c5 > 0)) {
-        s.fail(
-          p,
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c5,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return CreateExpense(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      categoryId: c1 is Undefined ? null : c1 as int?,
-      amount: c2 as num,
-      occurredOn: c3 as String,
-      note: c4 is Undefined ? null : c4 as String?,
-      accountId: c5 is Undefined
+      groupId: groupId is Undefined ? null : groupId as int?,
+      categoryId: categoryId is Undefined ? null : categoryId as int?,
+      amount: amount as num,
+      occurredOn: occurredOn as String,
+      note: note is Undefined ? null : note as String?,
+      accountId: accountId is Undefined
           ? const Maybe<int?>.missing()
-          : Maybe<int?>(c5 as int?),
+          : Maybe<int?>(accountId as int?),
     );
   }
 
   @override
-  CreateExpense fromMap(Map<String, dynamic> m) {
+  CreateExpense fromMap(Map<String, dynamic> map) {
     return CreateExpense(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      categoryId: m['categoryId'] == null
+      groupId: map['groupId'] == null
           ? null
-          : ((m['categoryId'] as num).toInt()),
-      amount: m['amount'] as num,
-      occurredOn: m['occurredOn'] as String,
-      note: m['note'] == null ? null : (m['note'] as String),
-      accountId: m.containsKey('accountId')
+          : ((map['groupId'] as num).toInt()),
+      categoryId: map['categoryId'] == null
+          ? null
+          : ((map['categoryId'] as num).toInt()),
+      amount: map['amount'] as num,
+      occurredOn: map['occurredOn'] as String,
+      note: map['note'] == null ? null : (map['note'] as String),
+      accountId: map.containsKey('accountId')
           ? Maybe<int?>(
-              m['accountId'] == null ? null : ((m['accountId'] as num).toInt()),
+              map['accountId'] == null
+                  ? null
+                  : ((map['accountId'] as num).toInt()),
             )
           : const Maybe<int?>.missing(),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(CreateExpense o) {
-    int? f0 = o.groupId;
-    int? f1 = o.categoryId;
-    num f2 = o.amount;
-    String f3 = o.occurredOn;
-    String? f4 = o.note;
-    Maybe<int?> f5 = o.accountId;
+  Map<String, dynamic> toMap(CreateExpense dto) {
     return <String, dynamic>{
-      'groupId': f0,
-      'categoryId': f1,
-      'amount': f2,
-      'occurredOn': f3,
-      'note': f4,
-      if (f5 case Maybe<int?>(isPresent: true, value: int? g5)) 'accountId': g5,
+      'groupId': dto.groupId,
+      'categoryId': dto.categoryId,
+      'amount': dto.amount,
+      'occurredOn': dto.occurredOn,
+      'note': dto.note,
+      if (dto.accountId case Maybe<int?>(
+        isPresent: true,
+        value: int? accountId,
+      ))
+        'accountId': accountId,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeCreateExpense(object as CreateExpense, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'CreateExpense',
       'properties': <String, dynamic>{
@@ -249,21 +263,42 @@ class _$CreateExpenseDto extends DtoSchema<CreateExpense> {
       },
       'required': <dynamic>['amount', 'occurredOn'],
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'occurredOn',
     ], const DateFormatted('Y-m-d').toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [CreateExpense], as `toMap()` gives it.
+void $writeCreateExpense(CreateExpense dto, JsonWriter writer) {
+  writer.startObject();
+  writer.key('groupId');
+  writer.integer(dto.groupId);
+  writer.key('categoryId');
+  writer.integer(dto.categoryId);
+  writer.key('amount');
+  writer.value(dto.amount);
+  writer.key('occurredOn');
+  writer.string(dto.occurredOn);
+  writer.key('note');
+  writer.string(dto.note);
+  if (dto.accountId case Maybe<int?>(isPresent: true, value: int? accountId)) {
+    writer.key('accountId');
+    writer.integer(accountId);
+  }
+  writer.endObject();
 }
 
 /// The checks, the converter and the JSON Schema of [UpdateExpense].
 const DtoSchema<UpdateExpense> $UpdateExpenseDto = _$UpdateExpenseDto();
 
-class _$UpdateExpenseDto extends DtoSchema<UpdateExpense> {
+class _$UpdateExpenseDto extends DtoSchema<UpdateExpense>
+    implements JsonObjectWriter {
   const _$UpdateExpenseDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
 
   @override
   Type get type => UpdateExpense;
@@ -275,215 +310,231 @@ class _$UpdateExpenseDto extends DtoSchema<UpdateExpense> {
   bool get usesRequiredWhen => false;
 
   @override
-  UpdateExpense? convert(Object? input, DtoState s, List<Object> p) {
+  UpdateExpense? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // id: int?
-    Object? c1;
-    c1 = s.integer(s.read(input, 'id', emptyToNull: true), p, 'id', _m);
+    Object? id = state.integer(
+      state.read(input, 'id', emptyToNull: true),
+      path,
+      'id',
+      _messages,
+    );
     // categoryId: int?
-    Object? c2;
-    c2 = s.integer(
-      s.read(input, 'categoryId', emptyToNull: true),
-      p,
+    Object? categoryId = state.integer(
+      state.read(input, 'categoryId', emptyToNull: true),
+      path,
       'categoryId',
-      _m,
+      _messages,
     );
     // amount: num?
-    Object? c3;
-    c3 = s.number(s.read(input, 'amount', emptyToNull: true), p, 'amount', _m);
+    Object? amount = state.number(
+      state.read(input, 'amount', emptyToNull: true),
+      path,
+      'amount',
+      _messages,
+    );
     // occurredOn: String?
-    Object? c4;
-    c4 = s.string(
-      s.read(input, 'occurredOn', emptyToNull: true),
-      p,
+    Object? occurredOn = state.string(
+      state.read(input, 'occurredOn', emptyToNull: true),
+      path,
       'occurredOn',
-      _m,
+      _messages,
     );
     // note: Maybe<String?>
-    Object? c5;
-    c5 = s.string(
-      s.read(input, 'note', emptyToNull: true),
-      p,
+    Object? note = state.string(
+      state.read(input, 'note', emptyToNull: true),
+      path,
       'note',
-      _m,
+      _messages,
       trim: true,
     );
     // accountId: Maybe<int?>
-    Object? c6;
-    c6 = s.integer(
-      s.read(input, 'accountId', emptyToNull: true),
-      p,
+    Object? accountId = state.integer(
+      state.read(input, 'accountId', emptyToNull: true),
+      path,
       'accountId',
-      _m,
+      _messages,
     );
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 > 0)) {
-        s.fail(
-          p,
+    if (id is int) {
+      if (!(id > 0)) {
+        state.fail(
+          path,
           'id',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c1,
+          id,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is int) {
-      if (!(c2 > 0)) {
-        s.fail(
-          p,
+    if (categoryId is int) {
+      if (!(categoryId > 0)) {
+        state.fail(
+          path,
           'categoryId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c2,
+          categoryId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is num) {
-      if (!(c3 >= 0.01)) {
-        s.fail(
-          p,
+    if (amount is num) {
+      if (!(amount >= 0.01)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.min,
           DefaultMessages.min,
-          c3,
+          amount,
           params: const <String, Object?>{'min': 0.01},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c3 <= 10000000)) {
-        s.fail(
-          p,
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
           'amount',
           IssueCodes.max,
           DefaultMessages.max,
-          c3,
+          amount,
           params: const <String, Object?>{'max': 10000000},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c4 is String) {
+    if (occurredOn is String) {
       if (!(const DateFormatted('Y-m-d')
-          .check(c4, s.context(p, 'occurredOn', c4)))) {
-        s.failRule(const DateFormatted('Y-m-d'), p, 'occurredOn', c4, _m);
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
       }
     }
-    if (c5 is String) {
-      if (!(c5.runes.length <= 500)) {
-        s.fail(
-          p,
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
           'note',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c5,
+          note,
           params: const <String, Object?>{'max': 500},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c6 is int) {
-      if (!(c6 > 0)) {
-        s.fail(
-          p,
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
           'accountId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c6,
+          accountId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return UpdateExpense(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      id: c1 is Undefined ? null : c1 as int?,
-      categoryId: c2 is Undefined ? null : c2 as int?,
-      amount: c3 is Undefined ? null : c3 as num?,
-      occurredOn: c4 is Undefined ? null : c4 as String?,
-      note: c5 is Undefined
+      groupId: groupId is Undefined ? null : groupId as int?,
+      id: id is Undefined ? null : id as int?,
+      categoryId: categoryId is Undefined ? null : categoryId as int?,
+      amount: amount is Undefined ? null : amount as num?,
+      occurredOn: occurredOn is Undefined ? null : occurredOn as String?,
+      note: note is Undefined
           ? const Maybe<String?>.missing()
-          : Maybe<String?>(c5 as String?),
-      accountId: c6 is Undefined
+          : Maybe<String?>(note as String?),
+      accountId: accountId is Undefined
           ? const Maybe<int?>.missing()
-          : Maybe<int?>(c6 as int?),
+          : Maybe<int?>(accountId as int?),
     );
   }
 
   @override
-  UpdateExpense fromMap(Map<String, dynamic> m) {
+  UpdateExpense fromMap(Map<String, dynamic> map) {
     return UpdateExpense(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      id: m['id'] == null ? null : ((m['id'] as num).toInt()),
-      categoryId: m['categoryId'] == null
+      groupId: map['groupId'] == null
           ? null
-          : ((m['categoryId'] as num).toInt()),
-      amount: m['amount'] == null ? null : (m['amount'] as num),
-      occurredOn: m['occurredOn'] == null ? null : (m['occurredOn'] as String),
-      note: m.containsKey('note')
-          ? Maybe<String?>(m['note'] == null ? null : (m['note'] as String))
+          : ((map['groupId'] as num).toInt()),
+      id: map['id'] == null ? null : ((map['id'] as num).toInt()),
+      categoryId: map['categoryId'] == null
+          ? null
+          : ((map['categoryId'] as num).toInt()),
+      amount: map['amount'] == null ? null : (map['amount'] as num),
+      occurredOn: map['occurredOn'] == null
+          ? null
+          : (map['occurredOn'] as String),
+      note: map.containsKey('note')
+          ? Maybe<String?>(map['note'] == null ? null : (map['note'] as String))
           : const Maybe<String?>.missing(),
-      accountId: m.containsKey('accountId')
+      accountId: map.containsKey('accountId')
           ? Maybe<int?>(
-              m['accountId'] == null ? null : ((m['accountId'] as num).toInt()),
+              map['accountId'] == null
+                  ? null
+                  : ((map['accountId'] as num).toInt()),
             )
           : const Maybe<int?>.missing(),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(UpdateExpense o) {
-    int? f0 = o.groupId;
-    int? f1 = o.id;
-    int? f2 = o.categoryId;
-    num? f3 = o.amount;
-    String? f4 = o.occurredOn;
-    Maybe<String?> f5 = o.note;
-    Maybe<int?> f6 = o.accountId;
+  Map<String, dynamic> toMap(UpdateExpense dto) {
     return <String, dynamic>{
-      'groupId': f0,
-      'id': f1,
-      'categoryId': f2,
-      'amount': f3,
-      'occurredOn': f4,
-      if (f5 case Maybe<String?>(isPresent: true, value: String? g5))
-        'note': g5,
-      if (f6 case Maybe<int?>(isPresent: true, value: int? g6)) 'accountId': g6,
+      'groupId': dto.groupId,
+      'id': dto.id,
+      'categoryId': dto.categoryId,
+      'amount': dto.amount,
+      'occurredOn': dto.occurredOn,
+      if (dto.note case Maybe<String?>(isPresent: true, value: String? note))
+        'note': note,
+      if (dto.accountId case Maybe<int?>(
+        isPresent: true,
+        value: int? accountId,
+      ))
+        'accountId': accountId,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeUpdateExpense(object as UpdateExpense, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'UpdateExpense',
       'properties': <String, dynamic>{
@@ -524,21 +575,50 @@ class _$UpdateExpenseDto extends DtoSchema<UpdateExpense> {
         },
       },
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'occurredOn',
     ], const DateFormatted('Y-m-d').toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [UpdateExpense], as `toMap()` gives it.
+void $writeUpdateExpense(UpdateExpense dto, JsonWriter writer) {
+  writer.startObject();
+  writer.key('groupId');
+  writer.integer(dto.groupId);
+  writer.key('id');
+  writer.integer(dto.id);
+  writer.key('categoryId');
+  writer.integer(dto.categoryId);
+  writer.key('amount');
+  writer.value(dto.amount);
+  writer.key('occurredOn');
+  writer.string(dto.occurredOn);
+  if (dto.note case Maybe<String?>(isPresent: true, value: String? note)) {
+    writer.key('note');
+    writer.string(note);
+  }
+  if (dto.accountId case Maybe<int?>(isPresent: true, value: int? accountId)) {
+    writer.key('accountId');
+    writer.integer(accountId);
+  }
+  writer.endObject();
 }
 
 /// The checks, the converter and the JSON Schema of [MonthQuery].
 const DtoSchema<MonthQuery> $MonthQueryDto = _$MonthQueryDto();
 
-class _$MonthQueryDto extends DtoSchema<MonthQuery> {
+class _$MonthQueryDto extends DtoSchema<MonthQuery>
+    implements JsonObjectWriter {
   const _$MonthQueryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _groupIdKey = JsonRun('{"groupId":');
+  static final JsonRun _monthKey = JsonRun(',"month":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => MonthQuery;
@@ -553,62 +633,81 @@ class _$MonthQueryDto extends DtoSchema<MonthQuery> {
   bool get usesRequiredWhen => false;
 
   @override
-  MonthQuery? convert(Object? input, DtoState s, List<Object> p) {
+  MonthQuery? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(s.read(input, 'groupId'), p, 'groupId', _m);
+    Object? groupId = state.integer(
+      state.read(input, 'groupId'),
+      path,
+      'groupId',
+      _messages,
+    );
     // month: String?
-    Object? c1;
-    c1 = s.string(s.read(input, 'month'), p, 'month', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    Object? month = state.string(
+      state.read(input, 'month'),
+      path,
+      'month',
+      _messages,
+    );
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(const DateFormatted('Y-m').check(c1, s.context(p, 'month', c1)))) {
-        s.failRule(const DateFormatted('Y-m'), p, 'month', c1, _m);
+    if (month is String) {
+      if (!(const DateFormatted('Y-m')
+          .check(month, state.context(path, 'month', month)))) {
+        state.failRule(
+          const DateFormatted('Y-m'),
+          path,
+          'month',
+          month,
+          _messages,
+        );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return MonthQuery(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      month: c1 is Undefined ? null : c1 as String?,
+      groupId: groupId is Undefined ? null : groupId as int?,
+      month: month is Undefined ? null : month as String?,
     );
   }
 
   @override
-  MonthQuery fromMap(Map<String, dynamic> m) {
+  MonthQuery fromMap(Map<String, dynamic> map) {
     return MonthQuery(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      month: m['month'] == null ? null : (m['month'] as String),
+      groupId: map['groupId'] == null
+          ? null
+          : ((map['groupId'] as num).toInt()),
+      month: map['month'] == null ? null : (map['month'] as String),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(MonthQuery o) {
-    int? f0 = o.groupId;
-    String? f1 = o.month;
-    return <String, dynamic>{'groupId': f0, 'month': f1};
+  Map<String, dynamic> toMap(MonthQuery dto) {
+    return <String, dynamic>{'groupId': dto.groupId, 'month': dto.month};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeMonthQuery(object as MonthQuery, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'MonthQuery',
       'properties': <String, dynamic>{
@@ -624,21 +723,38 @@ class _$MonthQueryDto extends DtoSchema<MonthQuery> {
         },
       },
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'month',
     ], const DateFormatted('Y-m').toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [MonthQuery], as `toMap()` gives it.
+void $writeMonthQuery(MonthQuery dto, JsonWriter writer) {
+  writer.run(_$MonthQueryDto._groupIdKey);
+  writer.integer(dto.groupId);
+  writer.run(_$MonthQueryDto._monthKey);
+  writer.string(dto.month);
+  writer.run(_$MonthQueryDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [SearchQuery].
 const DtoSchema<SearchQuery> $SearchQueryDto = _$SearchQueryDto();
 
-class _$SearchQueryDto extends DtoSchema<SearchQuery> {
+class _$SearchQueryDto extends DtoSchema<SearchQuery>
+    implements JsonObjectWriter {
   const _$SearchQueryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _groupIdKey = JsonRun('{"groupId":');
+  static final JsonRun _qKey = JsonRun(',"q":');
+  static final JsonRun _categoryIdKey = JsonRun(',"categoryId":');
+  static final JsonRun _fromKey = JsonRun(',"from":');
+  static final JsonRun _toKey = JsonRun(',"to":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => SearchQuery;
@@ -653,135 +769,149 @@ class _$SearchQueryDto extends DtoSchema<SearchQuery> {
   bool get usesRequiredWhen => false;
 
   @override
-  SearchQuery? convert(Object? input, DtoState s, List<Object> p) {
+  SearchQuery? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(
-      s.read(input, 'groupId', emptyToNull: true),
-      p,
+    Object? groupId = state.integer(
+      state.read(input, 'groupId', emptyToNull: true),
+      path,
       'groupId',
-      _m,
+      _messages,
     );
     // q: String?
-    Object? c1;
-    c1 = s.string(
-      s.read(input, 'q', emptyToNull: true),
-      p,
+    Object? qValue = state.string(
+      state.read(input, 'q', emptyToNull: true),
+      path,
       'q',
-      _m,
+      _messages,
       trim: true,
     );
     // categoryId: int?
-    Object? c2;
-    c2 = s.integer(
-      s.read(input, 'categoryId', emptyToNull: true),
-      p,
+    Object? categoryId = state.integer(
+      state.read(input, 'categoryId', emptyToNull: true),
+      path,
       'categoryId',
-      _m,
+      _messages,
     );
     // from: String?
-    Object? c3;
-    c3 = s.string(s.read(input, 'from', emptyToNull: true), p, 'from', _m);
+    Object? from = state.string(
+      state.read(input, 'from', emptyToNull: true),
+      path,
+      'from',
+      _messages,
+    );
     // to: String?
-    Object? c4;
-    c4 = s.string(s.read(input, 'to', emptyToNull: true), p, 'to', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    Object? to = state.string(
+      state.read(input, 'to', emptyToNull: true),
+      path,
+      'to',
+      _messages,
+    );
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is String) {
-      if (!(c1.runes.length <= 100)) {
-        s.fail(
-          p,
+    if (qValue is String) {
+      if (!(qValue.runes.length <= 100)) {
+        state.fail(
+          path,
           'q',
           IssueCodes.maxLength,
           DefaultMessages.maxLength,
-          c1,
+          qValue,
           params: const <String, Object?>{'max': 100},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c2 is int) {
-      if (!(c2 > 0)) {
-        s.fail(
-          p,
+    if (categoryId is int) {
+      if (!(categoryId > 0)) {
+        state.fail(
+          path,
           'categoryId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c2,
+          categoryId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c3 is String) {
-      if (!(const DateFormatted('Y-m-d').check(c3, s.context(p, 'from', c3)))) {
-        s.failRule(const DateFormatted('Y-m-d'), p, 'from', c3, _m);
+    if (from is String) {
+      if (!(const DateFormatted('Y-m-d')
+          .check(from, state.context(path, 'from', from)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'from',
+          from,
+          _messages,
+        );
       }
     }
-    if (c4 is String) {
-      if (!(const DateFormatted('Y-m-d').check(c4, s.context(p, 'to', c4)))) {
-        s.failRule(const DateFormatted('Y-m-d'), p, 'to', c4, _m);
+    if (to is String) {
+      if (!(const DateFormatted('Y-m-d')
+          .check(to, state.context(path, 'to', to)))) {
+        state.failRule(const DateFormatted('Y-m-d'), path, 'to', to, _messages);
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return SearchQuery(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      q: c1 is Undefined ? null : c1 as String?,
-      categoryId: c2 is Undefined ? null : c2 as int?,
-      from: c3 is Undefined ? null : c3 as String?,
-      to: c4 is Undefined ? null : c4 as String?,
+      groupId: groupId is Undefined ? null : groupId as int?,
+      q: qValue is Undefined ? null : qValue as String?,
+      categoryId: categoryId is Undefined ? null : categoryId as int?,
+      from: from is Undefined ? null : from as String?,
+      to: to is Undefined ? null : to as String?,
     );
   }
 
   @override
-  SearchQuery fromMap(Map<String, dynamic> m) {
+  SearchQuery fromMap(Map<String, dynamic> map) {
     return SearchQuery(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      q: m['q'] == null ? null : (m['q'] as String),
-      categoryId: m['categoryId'] == null
+      groupId: map['groupId'] == null
           ? null
-          : ((m['categoryId'] as num).toInt()),
-      from: m['from'] == null ? null : (m['from'] as String),
-      to: m['to'] == null ? null : (m['to'] as String),
+          : ((map['groupId'] as num).toInt()),
+      q: map['q'] == null ? null : (map['q'] as String),
+      categoryId: map['categoryId'] == null
+          ? null
+          : ((map['categoryId'] as num).toInt()),
+      from: map['from'] == null ? null : (map['from'] as String),
+      to: map['to'] == null ? null : (map['to'] as String),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(SearchQuery o) {
-    int? f0 = o.groupId;
-    String? f1 = o.q;
-    int? f2 = o.categoryId;
-    String? f3 = o.from;
-    String? f4 = o.to;
+  Map<String, dynamic> toMap(SearchQuery dto) {
     return <String, dynamic>{
-      'groupId': f0,
-      'q': f1,
-      'categoryId': f2,
-      'from': f3,
-      'to': f4,
+      'groupId': dto.groupId,
+      'q': dto.q,
+      'categoryId': dto.categoryId,
+      'from': dto.from,
+      'to': dto.to,
     };
   }
 
   @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeSearchQuery(object as SearchQuery, writer);
+
+  @override
   Map<String, dynamic> toJsonSchema() {
-    Map<String, dynamic> j = <String, dynamic>{
+    Map<String, dynamic> schema = <String, dynamic>{
       'type': 'object',
       'title': 'SearchQuery',
       'properties': <String, dynamic>{
@@ -810,25 +940,44 @@ class _$SearchQueryDto extends DtoSchema<SearchQuery> {
         },
       },
     };
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'from',
     ], const DateFormatted('Y-m-d').toJsonSchema());
-    JsonSchemaTools.merge(j, <String>[
+    JsonSchemaTools.merge(schema, <String>[
       'properties',
       'to',
     ], const DateFormatted('Y-m-d').toJsonSchema());
-    return j;
+    return schema;
   }
+}
+
+/// Writes the JSON of [SearchQuery], as `toMap()` gives it.
+void $writeSearchQuery(SearchQuery dto, JsonWriter writer) {
+  writer.run(_$SearchQueryDto._groupIdKey);
+  writer.integer(dto.groupId);
+  writer.run(_$SearchQueryDto._qKey);
+  writer.string(dto.q);
+  writer.run(_$SearchQueryDto._categoryIdKey);
+  writer.integer(dto.categoryId);
+  writer.run(_$SearchQueryDto._fromKey);
+  writer.string(dto.from);
+  writer.run(_$SearchQueryDto._toKey);
+  writer.string(dto.to);
+  writer.run(_$SearchQueryDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [YearQuery].
 const DtoSchema<YearQuery> $YearQueryDto = _$YearQueryDto();
 
-class _$YearQueryDto extends DtoSchema<YearQuery> {
+class _$YearQueryDto extends DtoSchema<YearQuery> implements JsonObjectWriter {
   const _$YearQueryDto();
 
-  static const Map<String, String> _m = <String, String>{};
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _groupIdKey = JsonRun('{"groupId":');
+  static final JsonRun _yearKey = JsonRun(',"year":');
+  static final JsonRun _end = JsonRun('}');
 
   @override
   Type get type => YearQuery;
@@ -843,76 +992,88 @@ class _$YearQueryDto extends DtoSchema<YearQuery> {
   bool get usesRequiredWhen => false;
 
   @override
-  YearQuery? convert(Object? input, DtoState s, List<Object> p) {
+  YearQuery? convert(Object? input, DtoState state, List<Object> path) {
     if (input is! Map) {
-      s.notObject(input, p, _m);
+      state.notObject(input, path, _messages);
       return null;
     }
-    int e = s.issues.length;
+    int issuesBefore = state.issues.length;
     // groupId: int?
-    Object? c0;
-    c0 = s.integer(s.read(input, 'groupId'), p, 'groupId', _m);
+    Object? groupId = state.integer(
+      state.read(input, 'groupId'),
+      path,
+      'groupId',
+      _messages,
+    );
     // year: int?
-    Object? c1;
-    c1 = s.integer(s.read(input, 'year'), p, 'year', _m);
-    if (s.issues.length != e && !s.allErrors) return null;
-    if (c0 is int) {
-      if (!(c0 > 0)) {
-        s.fail(
-          p,
+    Object? year = state.integer(
+      state.read(input, 'year'),
+      path,
+      'year',
+      _messages,
+    );
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
           'groupId',
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
-          c0,
+          groupId,
           params: const <String, Object?>{'min': 0},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (c1 is int) {
-      if (!(c1 >= 2000)) {
-        s.fail(
-          p,
+    if (year is int) {
+      if (!(year >= 2000)) {
+        state.fail(
+          path,
           'year',
           IssueCodes.min,
           DefaultMessages.min,
-          c1,
+          year,
           params: const <String, Object?>{'min': 2000},
-          messages: _m,
+          messages: _messages,
         );
-      } else if (!(c1 <= 2100)) {
-        s.fail(
-          p,
+      } else if (!(year <= 2100)) {
+        state.fail(
+          path,
           'year',
           IssueCodes.max,
           DefaultMessages.max,
-          c1,
+          year,
           params: const <String, Object?>{'max': 2100},
-          messages: _m,
+          messages: _messages,
         );
       }
     }
-    if (s.issues.length != e) return null;
+    if (state.issues.length != issuesBefore) return null;
     return YearQuery(
-      groupId: c0 is Undefined ? null : c0 as int?,
-      year: c1 is Undefined ? null : c1 as int?,
+      groupId: groupId is Undefined ? null : groupId as int?,
+      year: year is Undefined ? null : year as int?,
     );
   }
 
   @override
-  YearQuery fromMap(Map<String, dynamic> m) {
+  YearQuery fromMap(Map<String, dynamic> map) {
     return YearQuery(
-      groupId: m['groupId'] == null ? null : ((m['groupId'] as num).toInt()),
-      year: m['year'] == null ? null : ((m['year'] as num).toInt()),
+      groupId: map['groupId'] == null
+          ? null
+          : ((map['groupId'] as num).toInt()),
+      year: map['year'] == null ? null : ((map['year'] as num).toInt()),
     );
   }
 
   @override
-  Map<String, dynamic> toMap(YearQuery o) {
-    int? f0 = o.groupId;
-    int? f1 = o.year;
-    return <String, dynamic>{'groupId': f0, 'year': f1};
+  Map<String, dynamic> toMap(YearQuery dto) {
+    return <String, dynamic>{'groupId': dto.groupId, 'year': dto.year};
   }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeYearQuery(object as YearQuery, writer);
 
   @override
   Map<String, dynamic> toJsonSchema() {
@@ -934,4 +1095,13 @@ class _$YearQueryDto extends DtoSchema<YearQuery> {
       },
     };
   }
+}
+
+/// Writes the JSON of [YearQuery], as `toMap()` gives it.
+void $writeYearQuery(YearQuery dto, JsonWriter writer) {
+  writer.run(_$YearQueryDto._groupIdKey);
+  writer.integer(dto.groupId);
+  writer.run(_$YearQueryDto._yearKey);
+  writer.integer(dto.year);
+  writer.run(_$YearQueryDto._end);
 }
