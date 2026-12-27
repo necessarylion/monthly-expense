@@ -91,11 +91,21 @@ Read this before changing code. It captures the non-obvious bits.
   the API sends the numbers (`facts`) and Claude writes only `summary` and
   `tips` (`insightSchema`). Percentages come worked out in the facts.
 - Smart add saves nothing. Claude reads the text, the server checks each
-  item, and the answer is a list of `CreateExpense` bodies. A Save tap is a
-  normal `POST /expenses`.
+  item, and the answer is a list of `CreateExpense` bodies with a `kind`. A Save
+  tap is a normal `POST /expenses` for `expense`, or a wallet entry for
+  `money_in` and `money_out`. The amount is always positive; the web app sets
+  the sign.
   The same Claude call picks each item's `categoryId` (a note used before
   keeps its old category), and Save sends it, so create does not ask Claude
   again.
+- Voice: hold the floating microphone (Home and Wallet) and speak Burmese or
+  English. When the user lets go, the app reads the speech by itself and shows
+  only the items to save, not the text. Typed smart add has no Read button;
+  Enter reads it. A wallet name and an amount alone is `money_in`, not an
+  expense. `lib/voice.ts` runs tinyasr (WebAssembly, GPL files in
+  `src/vendor/tinyasr`) in a worker, so the audio stays on the device. The
+  engine and the model (about 38 MB) load on first use and stay in Cache
+  Storage. The microphone needs HTTPS or localhost.
 - Cost: `ClaudeClient` marks the system prompt with `cache_control` (keep
   system prompts fixed text; no dates or ids in them). Claude's words for the month are
   kept in `FileCache` under a fingerprint of the prompt. AI routes share a

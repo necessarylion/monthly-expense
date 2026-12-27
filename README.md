@@ -192,6 +192,11 @@ Without them, CI skips the deploy step.
 The web UI uses [shadcn/ui](https://ui.shadcn.com) and components from
 [Rare UI](https://rareui.com) (MIT + Commons Clause + Attribution).
 
+Voice input uses [tinyasr](https://github.com/dkaraush/tinyasr)
+(GPL-3.0-or-later). Its files are in
+[apps/web/src/vendor/tinyasr](apps/web/src/vendor/tinyasr/README.md).
+
 ## License
 
-[MIT](LICENSE). Rare UI files keep their own license (see Credits).
+[MIT](LICENSE). Rare UI files and tinyasr files keep their own
+licenses (see Credits).

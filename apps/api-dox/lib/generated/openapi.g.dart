@@ -932,8 +932,8 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       controller: 'SmartAddController',
       method: 'read',
       argumentTypes: <String>['DoxRequest', 'SmartAddText'],
-      summary: 'Read expenses from text',
-      description: 'Claude splits `text` (like "lunch 5000, taxi 3000") into expenses. Nothing is saved: each item has the keys of POST /expenses, and the app posts the ones the user keeps.',
+      summary: 'Read expenses and wallet money from text',
+      description: 'Claude splits `text` (like "lunch 5000, salary 100000") into items. `kind` is `expense`, `money_in` or `money_out`. Nothing is saved: the app posts the items the user keeps, to /expenses or to the entries of the wallet.',
       tags: <String>['Insights'],
       schema: <String, dynamic>{'\$ref': '#/components/schemas/SmartAddText'},
       responses: <int, ResponseDoc>{
