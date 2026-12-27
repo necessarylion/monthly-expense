@@ -135,9 +135,19 @@ class UpdateEntry {
   @Describe('Entry ID (see list_wallet_entries). $itemIdHint')
   final int? entryId;
 
+  @Positive()
+  @Describe(
+    'Move the entry to this wallet (see list_wallets). The amount number '
+    'stays the same, also when the currency is different.',
+  )
+  final int? toAccountId;
+
   @Min(-10000000)
   @Max(10000000)
-  @Describe('New signed amount in dollars. Not zero.')
+  @Describe(
+    'New signed amount in dollars. Not zero. A positive amount on an entry '
+    'from an expense unlinks it: the expense stays, paid from no wallet.',
+  )
   final num? amount;
 
   @DateFormatted('Y-m-d')
@@ -153,12 +163,23 @@ class UpdateEntry {
   const UpdateEntry({
     this.accountId,
     this.entryId,
+    this.toAccountId,
     this.amount,
     this.occurredOn,
     this.note = const Maybe<String?>.missing(),
   });
 
   static const DtoSchema<UpdateEntry> schema = $UpdateEntryDto;
+}
+
+/// Body of PUT /accounts/order: the user's wallet ids, first to last.
+@Dto(keyCase: KeyCase.field)
+class SetAccountOrder {
+  final List<int> ids;
+
+  const SetAccountOrder({required this.ids});
+
+  static const DtoSchema<SetAccountOrder> schema = $SetAccountOrderDto;
 }
 
 /// Body of POST /accounts/transfers, and the transfer_between_wallets tool.

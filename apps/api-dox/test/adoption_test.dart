@@ -67,6 +67,7 @@ void main() {
         '2026_11_10_220000_create_api_tokens_table',
         '2026_11_11_000000_create_access_tokens_table',
         '2026_11_11_000001_drop_api_tokens_table',
+        '2026_12_27_093155_add_account_order_to_users',
       ],
     );
     // the Bun migration table is left alone

@@ -33,6 +33,14 @@ class AccountController {
     ]);
   }
 
+  @Summary('Sort the wallets')
+  @Description('Save the order of the user\'s own wallet list.')
+  @Response(204, null, description: 'Done, no body')
+  Future<DoxResponse> setOrder(DoxRequest req, SetAccountOrder body) async {
+    await accounts.setOrder(req.authUser, body.ids);
+    return JsonResponse.noContent();
+  }
+
   @Summary('Create a wallet')
   @Response(201, null, description: 'Created')
   Future<DoxResponse> store(DoxRequest req, CreateAccount body) async {
@@ -210,7 +218,9 @@ class AccountController {
     Account account = await _account(req, id);
     AccountEntry entry = await accounts.findEntry(account, entryId);
     return JsonResponse.ok(
-      AccountEntrySerializer(await accounts.updateEntry(entry, body)).toJson(),
+      AccountEntrySerializer(
+        await accounts.updateEntry(req.authUser, entry, body),
+      ).toJson(),
     );
   }
 

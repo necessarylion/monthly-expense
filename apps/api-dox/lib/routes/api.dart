@@ -122,6 +122,7 @@ class ApiRouter extends Router {
         Route.get('/accounts/total', (AccountController c) => c.total);
         Route.get('/accounts/history', (AccountController c) => c.history);
         Route.post('/accounts/transfers', (AccountController c) => c.transfer);
+        Route.put('/accounts/order', (AccountController c) => c.setOrder);
         Route.patch('/accounts/{id}', (AccountController c) => c.update);
         Route.delete('/accounts/{id}', (AccountController c) => c.destroy);
         Route.get('/accounts/{id}/members', (AccountController c) => c.members);

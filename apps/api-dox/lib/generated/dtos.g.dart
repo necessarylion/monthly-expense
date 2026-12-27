@@ -48,6 +48,7 @@ const List<DtoSchema<Object>> dtos = <DtoSchema<Object>>[
   $PasskeyLoginDto,
   $QuickAddPickDto,
   $SearchQueryDto,
+  $SetAccountOrderDto,
   $SetBudgetDto,
   $SetDefaultAccountDto,
   $SmartAddTextDto,

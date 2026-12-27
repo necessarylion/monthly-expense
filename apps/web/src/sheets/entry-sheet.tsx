@@ -1,9 +1,10 @@
-import { EqualIcon, MinusIcon, PlusIcon } from 'lucide-react'
+import { ArrowDownIcon, ArrowUpIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { ChipRail } from '@/components/app/chip-rail'
 import { DatePicker } from '@/components/app/date-picker'
 import { NumberPad } from '@/components/app/number-pad'
 import { FullScreen, FullScreenSave } from '@/components/app/full-screen'
+import { DeleteButton } from '@/components/ui/delete-button'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from '@/components/ui/toast'
 import { useAmountInput } from '@/hooks/use-amount-input'
@@ -19,16 +20,17 @@ import { AmountDisplay } from './expense-sheet'
 
 type Mode = 'in' | 'out' | 'set'
 
+const MODE_BUTTON = 'flex h-12 items-center justify-center gap-2 rounded-lg border text-base font-semibold transition-colors'
+
 /**
- * Add money in, money out, or "set balance" (type the new balance, the server
- * books the difference). `accountId` preselects an account. With `entry` it
- * edits that entry: same wallet, no "set balance", and an entry from an
- * expense stays money out (the API edits the expense too).
+ * Add money in or out, or "set balance" (its own button opens it: type the new
+ * balance, the server books the difference). `accountId` preselects an account. With `entry` it
+ * edits or deletes that entry: another wallet moves it there. The API edits the expense of an entry too; money in unlinks it from the expense.
  */
 export function EntrySheet({
   open,
   accountId: presetAccountId,
-  initialMode = 'out',
+  initialMode = 'in',
   entry,
   onClose,
 }: {
@@ -44,7 +46,7 @@ export function EntrySheet({
   const accounts = useAccounts((s) => s.accounts)
   const input = useAmountInput()
   const [accountId, setAccountId] = useState<number | null>(null)
-  const [mode, setMode] = useState<Mode>('out')
+  const [mode, setMode] = useState<Mode>('in')
   const [date, setDate] = useState(todayIso())
   const [note, setNote] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -81,13 +83,6 @@ export function EntrySheet({
     input.set(a ? (a.balanceCents / 100).toString() : '', true)
   }
 
-  function chooseMode(next: Mode) {
-    if (next === mode) return
-    if (next === 'set') startFromBalance(accountId)
-    else if (mode === 'set') input.set('')
-    setMode(next)
-  }
-
   function chooseAccount(id: number) {
     setAccountId(id)
     if (mode === 'set') startFromBalance(id)
@@ -109,6 +104,7 @@ export function EntrySheet({
           amount: mode === 'in' ? n : -n,
           occurredOn: date,
           note: note || null,
+          toAccountId: accountId,
         })
         toast.success(t('toast.entryUpdated'))
         onClose()
@@ -133,29 +129,59 @@ export function EntrySheet({
     }
   }
 
-  const allModes: { value: Mode; label: string; Icon: typeof PlusIcon }[] = [
-    { value: 'in', label: t('accounts.money_in'), Icon: PlusIcon },
-    { value: 'out', label: t('accounts.money_out'), Icon: MinusIcon },
-    { value: 'set', label: t('accounts.setBalance'), Icon: EqualIcon },
-  ]
-  // Editing: no "set balance"; an expense's entry is always money out.
-  const modes = entry
-    ? allModes.filter((m) => m.value !== 'set' && !(entry.expenseId && m.value === 'in'))
-    : allModes
+  function remove() {
+    if (!entry) return
+    // Close first; the list reloads behind the screen.
+    onClose()
+    useAccounts
+      .getState()
+      .deleteEntry(entry.accountId, entry.id)
+      .then(() => toast.success(t('toast.entryDeleted')))
+      .catch((e) => toast.error(errorMessage(e, t('common.delete'))))
+  }
 
   return (
     <FullScreen
       open={open}
       onClose={onClose}
       title={entry ? t('accounts.editTransaction') : t('accounts.addTransaction')}
-      top={<DatePicker value={date} onChange={setDate} />}
+      top={
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <DatePicker value={date} onChange={setDate} />
+          </div>
+          {entry && <DeleteButton onConfirm={remove} className="shrink-0" />}
+        </div>
+      }
       fields={
         <>
+          {mode !== 'set' && (
+            <div role="group" aria-label={t('accounts.entryType')} className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                aria-pressed={mode === 'in'}
+                onClick={() => setMode('in')}
+                className={cn(MODE_BUTTON, mode === 'in' ? 'border-success bg-success/15 text-success' : 'border-input text-muted-foreground')}
+              >
+                <ArrowDownIcon className="size-5" />
+                {t('accounts.money_in')}
+              </button>
+              <button
+                type="button"
+                aria-pressed={mode === 'out'}
+                onClick={() => setMode('out')}
+                className={cn(MODE_BUTTON, mode === 'out' ? 'border-destructive bg-destructive/15 text-destructive' : 'border-input text-muted-foreground')}
+              >
+                <ArrowUpIcon className="size-5" />
+                {t('accounts.money_out')}
+              </button>
+            </div>
+          )}
           <ChipRail
             ref={chips}
             role="group"
             aria-label={t('accounts.account')}
-            className={cn('grid auto-cols-max grid-flow-col gap-2', accounts.length > 4 ? 'grid-rows-2' : 'grid-rows-1')}
+            className="grid auto-cols-max grid-flow-col gap-2"
           >
             {accounts.map((a) => {
               const active = accountId === a.id
@@ -164,11 +190,9 @@ export function EntrySheet({
                   key={a.id}
                   type="button"
                   aria-pressed={active}
-                  // An entry cannot move to another wallet.
-                  disabled={!!entry && !active}
                   onClick={() => chooseAccount(a.id)}
                   className={cn(
-                    'flex items-center gap-2 rounded-lg border py-1.5 pr-3.5 pl-2 text-sm transition-colors disabled:opacity-40',
+                    'flex h-11 items-center gap-2 rounded-lg border pr-4 pl-3 text-[15px] transition-colors',
                     active ? 'font-semibold' : 'bg-background'
                   )}
                   style={active ? { background: tintBg(a.color, 14), borderColor: a.color } : undefined}
@@ -180,29 +204,11 @@ export function EntrySheet({
             })}
           </ChipRail>
 
-          <div role="group" className="flex shrink-0 gap-1 rounded-lg border border-input bg-muted p-[3px]">
-            {modes.map(({ value, label, Icon }) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={mode === value}
-                onClick={() => chooseMode(value)}
-                className={cn(
-                  'flex h-9 flex-1 items-center justify-center gap-1.5 rounded-md text-sm font-medium transition-colors',
-                  mode === value ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground'
-                )}
-              >
-                <Icon className="size-4" />
-                {label}
-              </button>
-            ))}
-          </div>
-
           <Textarea
             value={note}
             maxLength={500}
             onChange={(e) => setNote(e.target.value)}
-            rows={2}
+            rows={1}
             // Enter saves. It does not add a new line.
             onKeyDown={(e) => {
               if (e.key !== 'Enter') return
@@ -211,7 +217,7 @@ export function EntrySheet({
             }}
             aria-label={t('expenseModal.note')}
             placeholder={t('expenseModal.notePlaceholder')}
-            className="field-sizing-fixed h-16 min-h-0 shrink-0 resize-none text-base sm:text-sm"
+            className="field-sizing-fixed h-11 min-h-0 shrink-0 resize-none text-base sm:text-sm"
           />
         </>
       }
@@ -250,6 +256,11 @@ export function EntrySheet({
                 </span>
               </>
             )}
+          </p>
+        )}
+        {entry?.expenseId && mode === 'in' && (
+          <p role="status" className="px-5 text-center text-sm text-muted-foreground">
+            {t('accounts.unlinksExpense')}
           </p>
         )}
         {error && (

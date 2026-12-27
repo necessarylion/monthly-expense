@@ -1,6 +1,7 @@
 import {
   ArrowDownIcon,
   ArrowLeftRightIcon,
+  ArrowUpDownIcon,
   ArrowUpIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -33,7 +34,7 @@ import type { Account, AccountEntry } from '@/lib/types'
 import { useIsDesktop } from '@/hooks/use-is-desktop'
 import { cn } from '@/lib/utils'
 import { AccountFormSheet } from '@/sheets/account-form-sheet'
-import { EntryDetailSheet } from '@/sheets/entry-detail-sheet'
+import { AccountOrderSheet } from '@/sheets/account-order-sheet'
 import { EntrySheet } from '@/sheets/entry-sheet'
 import { TransferSheet } from '@/sheets/transfer-sheet'
 import { useAccounts } from '@/stores/accounts'
@@ -43,8 +44,8 @@ type SheetState =
   | { kind: 'none' }
   | { kind: 'form'; account: Account | null }
   | { kind: 'entry'; accountId: number | null; mode?: 'set'; entry?: AccountEntry }
-  | { kind: 'detail'; entry: AccountEntry }
   | { kind: 'transfer' }
+  | { kind: 'order' }
 
 interface History {
   from: string
@@ -73,7 +74,7 @@ function EntryRow({ entry, currency, account, onOpen }: { entry: AccountEntry; c
   const isIn = entry.amountCents >= 0
   return (
     <li className="border-b border-border/70 last:border-b-0">
-      <button type="button" onClick={onOpen} aria-label={t('accounts.viewEntryAria')} className="flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors active:bg-muted">
+      <button type="button" onClick={onOpen} aria-label={t('accounts.editTransaction')} className="flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors active:bg-muted">
         <span
           className={cn('flex size-9 shrink-0 items-center justify-center rounded-full [&_svg]:size-[18px]', isIn ? 'bg-success/15 text-success' : 'bg-muted text-muted-foreground')}
         >
@@ -421,7 +422,10 @@ export function AccountsScreen() {
                 />
               </>
             ) : (
-              <ActionButton icon={<WalletIcon />} label={t('accounts.addAccount')} onClick={() => setSheet({ kind: 'form', account: null })} />
+              <>
+                <ActionButton icon={<WalletIcon />} label={t('accounts.addAccount')} onClick={() => setSheet({ kind: 'form', account: null })} />
+                <ActionButton icon={<ArrowUpDownIcon />} label={t('accounts.sort')} disabled={accounts.length < 2} onClick={() => setSheet({ kind: 'order' })} />
+              </>
             )}
             {/* A mouse can't swipe: arrows move the carousel on desktop. */}
             <div className="ml-auto hidden gap-2 lg:flex">
@@ -452,7 +456,7 @@ export function AccountsScreen() {
                   entry={e}
                   currency={listCurrency(e)}
                   account={selected ? undefined : byId.get(e.accountId)}
-                  onOpen={() => setSheet({ kind: 'detail', entry: e })}
+                  onOpen={() => setSheet({ kind: 'entry', accountId: e.accountId, entry: e })}
                 />
               ))}
             </ul>
@@ -469,12 +473,8 @@ export function AccountsScreen() {
         entry={sheet.kind === 'entry' ? sheet.entry : undefined}
         onClose={() => setSheet({ kind: 'none' })}
       />
-      <EntryDetailSheet
-        entry={sheet.kind === 'detail' ? sheet.entry : null}
-        onClose={() => setSheet({ kind: 'none' })}
-        onEdit={(e) => setSheet({ kind: 'entry', accountId: e.accountId, entry: e })}
-      />
       <TransferSheet open={sheet.kind === 'transfer'} onClose={() => setSheet({ kind: 'none' })} />
+      <AccountOrderSheet open={sheet.kind === 'order'} onClose={() => setSheet({ kind: 'none' })} />
       <ConfirmDialog
         open={pendingDelete !== null}
         danger

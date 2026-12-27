@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:api_dox/app/dtos/account/account.dto.dart';
 import 'package:api_dox/app/serializers/account.serializer.dart';
 import 'package:api_dox/app/models/models.dart';
@@ -6,6 +8,7 @@ import 'package:api_dox/app/repositories/account_entry.repository.dart';
 import 'package:api_dox/app/repositories/account_member.repository.dart';
 import 'package:api_dox/app/repositories/expense.repository.dart';
 import 'package:api_dox/app/repositories/group_member.repository.dart';
+import 'package:api_dox/app/repositories/user.repository.dart';
 import 'package:api_dox/app/services/account_share.service.dart';
 import 'package:api_dox/app/services/live.service.dart';
 import 'package:api_dox/constants/live.dart';
@@ -81,6 +84,7 @@ class AccountService {
     this.shares,
     this.live,
     this.expenses,
+    this.users,
   );
 
   final AccountRepository accounts;
@@ -90,12 +94,16 @@ class AccountService {
   final AccountShareService shares;
   final LiveService live;
   final ExpenseRepository expenses;
+  final UserRepository users;
 
   /// Pending wallet invites are claimed first: sign-in claims them only
   /// once, so this fixes one it missed.
   Future<List<AccountWithBalance>> withBalances(User user) async {
     await shares.claimPendingInvitations(user);
-    List<Account> list = await accounts.listByUser(user.id!);
+    List<Account> list = _inUserOrder(
+      user,
+      await accounts.listByUser(user.id!),
+    );
     if (list.isEmpty) return <AccountWithBalance>[];
     List<int> ids = <int>[for (Account account in list) account.id!];
     Map<int, int> balances = await entries.balancesOf(ids);
@@ -109,6 +117,32 @@ class AccountService {
           defaults.contains(account.id),
           account.userId != user.id || withMembers.contains(account.id),
         ),
+    ];
+  }
+
+  /// Save the user's order of the wallets. Only this user sees it. An id
+  /// the user has no wallet for is dropped.
+  Future<void> setOrder(User user, List<int> ids) async {
+    Set<int> own = <int>{
+      for (Account account in await accounts.listByUser(user.id!)) account.id!,
+    };
+    await users.update(user.id!, <String, dynamic>{
+      'account_order': jsonEncode(ids.toSet().where(own.contains).toList()),
+    });
+    await live.notify(<int>{user.id!}, liveTopicAccounts);
+  }
+
+  /// Wallets not in the saved order (new ones) go last, by name.
+  static List<Account> _inUserOrder(User user, List<Account> byName) {
+    String? saved = user.accountOrder;
+    if (saved == null) return byName;
+    Map<int, Account> rest = <int, Account>{
+      for (Account account in byName) account.id!: account,
+    };
+    return <Account>[
+      for (int id in (jsonDecode(saved) as List<dynamic>).cast<int>())
+        ?rest.remove(id),
+      ...rest.values,
     ];
   }
 
@@ -294,7 +328,9 @@ class AccountService {
     return entry;
   }
 
+  /// `input.toAccountId` moves the entry to another wallet of the user.
   Future<AccountEntry> updateEntry(
+    User user,
     AccountEntry entry,
     UpdateEntry input,
   ) async {
@@ -305,17 +341,32 @@ class AccountService {
     }
     if (input.occurredOn != null) changes['occurred_on'] = input.occurredOn;
     if (input.note.isPresent) changes['note'] = input.note.value;
+    int? toAccountId = input.toAccountId;
+    if (toAccountId != null && toAccountId != entry.accountId) {
+      changes['account_id'] = (await find(user, toAccountId)).id;
+    }
     if (changes.isEmpty) return entry;
     if (entry.expenseId != null) {
       return _updateExpenseEntry(entry, changes, input);
     }
     AccountEntry updated = await entries.update(entry.id!, changes);
-    await live.accountChanged(entry.accountId);
+    await _entryChanged(entry, updated);
     return updated;
   }
 
+  /// A moved entry changes two wallets.
+  Future<void> _entryChanged(AccountEntry before, AccountEntry after) async {
+    await live.accountChanged(after.accountId);
+    if (before.accountId != after.accountId) {
+      await live.accountChanged(before.accountId);
+    }
+  }
+
   /// An entry booked from an expense: the expense changes with it, so the
-  /// two never show different numbers. It stays money out.
+  /// two never show different numbers.
+  ///
+  /// An expense is money out. An entry that becomes money in is unlinked:
+  /// the expense stays as it is, paid from no wallet.
   ///
   /// ponytail: a new note does not ask Claude for a new category, as an
   /// expense edit does. Move this into ExpenseService if that matters.
@@ -325,22 +376,30 @@ class AccountService {
     UpdateEntry input,
   ) async {
     int? cents = changes['amount_cents'] as int?;
-    if (cents != null && cents > 0) {
-      throw HttpError.unprocessable('An expense is money out.');
-    }
+    bool unlink = cents != null && cents > 0;
+    if (unlink) changes['expense_id'] = null;
     Map<String, dynamic> expenseChanges = <String, dynamic>{
-      'amount_cents': ?(cents == null ? null : -cents),
-      'occurred_on': ?changes['occurred_on'],
-      // An expense keeps its note; a cleared entry note leaves it as it is.
-      'note': ?(input.note.isPresent ? input.note.value : null),
+      if (!unlink) ...<String, dynamic>{
+        'amount_cents': ?(cents == null ? null : -cents),
+        'occurred_on': ?changes['occurred_on'],
+        // An expense keeps its note; a cleared entry note leaves it as it is.
+        'note': ?(input.note.isPresent ? input.note.value : null),
+      },
     };
     AccountEntry updated = await entries.update(entry.id!, changes);
     if (expenseChanges.isNotEmpty) {
-      Expense expense = await expenses.update(entry.expenseId!, expenseChanges);
-      await live.expenseChanged(expense.groupId, entry.accountId);
-    } else {
-      await live.accountChanged(entry.accountId);
+      await expenses.update(entry.expenseId!, expenseChanges);
     }
+    // The expense shows its wallet, so a move or an unlink changes it too.
+    if (expenseChanges.isNotEmpty ||
+        unlink ||
+        changes.containsKey('account_id')) {
+      Expense? expense = await expenses.findById(entry.expenseId!);
+      if (expense != null) {
+        await live.groupChanged(expense.groupId, liveTopicExpenses);
+      }
+    }
+    await _entryChanged(entry, updated);
     return updated;
   }
 

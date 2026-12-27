@@ -521,6 +521,7 @@ void registerContainer(IocContainer c) {
       c.get<i39.AccountShareService>(),
       c.get<i57.LiveService>(),
       c.get<i30.ExpenseRepository>(),
+      c.get<i37.UserRepository>(),
     ),
   );
   c.singleton<i39.AccountShareService>(
