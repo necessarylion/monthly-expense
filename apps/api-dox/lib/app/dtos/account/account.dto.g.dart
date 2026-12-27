@@ -701,6 +701,13 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
       'entryId',
       _messages,
     );
+    // toAccountId: int?
+    Object? toAccountId = state.integer(
+      state.read(input, 'toAccountId', emptyToNull: true),
+      path,
+      'toAccountId',
+      _messages,
+    );
     // amount: num?
     Object? amount = state.number(
       state.read(input, 'amount', emptyToNull: true),
@@ -745,6 +752,19 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
           IssueCodes.greaterThan,
           DefaultMessages.greaterThan,
           entryId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (toAccountId is int) {
+      if (!(toAccountId > 0)) {
+        state.fail(
+          path,
+          'toAccountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          toAccountId,
           params: const <String, Object?>{'min': 0},
           messages: _messages,
         );
@@ -802,6 +822,7 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
     return UpdateEntry(
       accountId: accountId is Undefined ? null : accountId as int?,
       entryId: entryId is Undefined ? null : entryId as int?,
+      toAccountId: toAccountId is Undefined ? null : toAccountId as int?,
       amount: amount is Undefined ? null : amount as num?,
       occurredOn: occurredOn is Undefined ? null : occurredOn as String?,
       note: note is Undefined
@@ -819,6 +840,9 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
       entryId: map['entryId'] == null
           ? null
           : ((map['entryId'] as num).toInt()),
+      toAccountId: map['toAccountId'] == null
+          ? null
+          : ((map['toAccountId'] as num).toInt()),
       amount: map['amount'] == null ? null : (map['amount'] as num),
       occurredOn: map['occurredOn'] == null
           ? null
@@ -834,6 +858,7 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
     return <String, dynamic>{
       'accountId': dto.accountId,
       'entryId': dto.entryId,
+      'toAccountId': dto.toAccountId,
       'amount': dto.amount,
       'occurredOn': dto.occurredOn,
       if (dto.note case Maybe<String?>(isPresent: true, value: String? note))
@@ -861,11 +886,16 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
           'exclusiveMinimum': 0,
           'description': 'Entry ID (see list_wallet_entries). ID of the item (see the matching list tool). Needed by the MCP tools; HTTP takes it from the URL.',
         },
+        'toAccountId': <String, dynamic>{
+          'type': <dynamic>['integer', 'null'],
+          'exclusiveMinimum': 0,
+          'description': 'Move the entry to this wallet (see list_wallets). The amount number stays the same, also when the currency is different.',
+        },
         'amount': <String, dynamic>{
           'type': <dynamic>['number', 'null'],
           'minimum': -10000000,
           'maximum': 10000000,
-          'description': 'New signed amount in dollars. Not zero.',
+          'description': 'New signed amount in dollars. Not zero. A positive amount on an entry from an expense unlinks it: the expense stays, paid from no wallet.',
         },
         'occurredOn': <String, dynamic>{
           'type': <dynamic>['string', 'null'],
@@ -893,6 +923,8 @@ void $writeUpdateEntry(UpdateEntry dto, JsonWriter writer) {
   writer.integer(dto.accountId);
   writer.key('entryId');
   writer.integer(dto.entryId);
+  writer.key('toAccountId');
+  writer.integer(dto.toAccountId);
   writer.key('amount');
   writer.value(dto.amount);
   writer.key('occurredOn');
@@ -902,6 +934,106 @@ void $writeUpdateEntry(UpdateEntry dto, JsonWriter writer) {
     writer.string(note);
   }
   writer.endObject();
+}
+
+/// The checks, the converter and the JSON Schema of [SetAccountOrder].
+const DtoSchema<SetAccountOrder> $SetAccountOrderDto = _$SetAccountOrderDto();
+
+class _$SetAccountOrderDto extends DtoSchema<SetAccountOrder>
+    implements JsonObjectWriter {
+  const _$SetAccountOrderDto();
+
+  static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonRun _idsKey = JsonRun('{"ids":[');
+  static final JsonRun _end = JsonRun(']}');
+
+  @override
+  Type get type => SetAccountOrder;
+
+  @override
+  String get name => 'SetAccountOrder';
+
+  @override
+  bool get usesRequiredWhen => false;
+
+  @override
+  SetAccountOrder? convert(Object? input, DtoState state, List<Object> path) {
+    if (input is! Map) {
+      state.notObject(input, path, _messages);
+      return null;
+    }
+    int issuesBefore = state.issues.length;
+    // ids: List<int>
+    Object? ids = state.list(state.read(input, 'ids'), path, 'ids', _messages);
+    if (ids is List) {
+      int b0 = state.issues.length;
+      List<Object> q0 = <Object>[...path, 'ids'];
+      List<int> o0 = <int>[];
+      for (int i0 = 0; i0 < ids.length; i0++) {
+        Object? x0 = state.integer(ids[i0], q0, i0, _messages);
+        if (x0 == null || x0 is Undefined) {
+          state.required(q0, i0, _messages);
+        } else if (x0 is! Invalid) {
+          o0.add(x0 as int);
+        }
+      }
+      ids = state.issues.length != b0 ? invalid : o0;
+    }
+    if (ids == null || ids is Undefined || state.emptyList(ids)) {
+      state.required(path, 'ids', _messages);
+      ids = invalid;
+    }
+    if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (state.issues.length != issuesBefore) return null;
+    return SetAccountOrder(ids: ids as List<int>);
+  }
+
+  @override
+  SetAccountOrder fromMap(Map<String, dynamic> map) {
+    return SetAccountOrder(
+      ids: <int>[
+        for (Object? x0 in map['ids'] as List<dynamic>) (x0 as num).toInt(),
+      ],
+    );
+  }
+
+  @override
+  Map<String, dynamic> toMap(SetAccountOrder dto) {
+    return <String, dynamic>{'ids': dto.ids};
+  }
+
+  @override
+  void writeObject(Object object, JsonWriter writer) =>
+      $writeSetAccountOrder(object as SetAccountOrder, writer);
+
+  @override
+  Map<String, dynamic> toJsonSchema() {
+    return <String, dynamic>{
+      'type': 'object',
+      'title': 'SetAccountOrder',
+      'properties': <String, dynamic>{
+        'ids': <String, dynamic>{
+          'type': 'array',
+          'items': <String, dynamic>{'type': 'integer'},
+        },
+      },
+      'required': <dynamic>['ids'],
+    };
+  }
+}
+
+/// Writes the JSON of [SetAccountOrder], as `toMap()` gives it.
+void $writeSetAccountOrder(SetAccountOrder dto, JsonWriter writer) {
+  writer.run(_$SetAccountOrderDto._idsKey);
+  {
+    List<int> ids = dto.ids;
+    for (int i = 0; i < ids.length; i++) {
+      if (i > 0) writer.run(JsonRun.comma);
+      writer.integer(ids[i]);
+    }
+  }
+  writer.run(_$SetAccountOrderDto._end);
 }
 
 /// The checks, the converter and the JSON Schema of [Transfer].

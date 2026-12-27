@@ -16,6 +16,7 @@ import '2026_11_10_210626_add_totp_to_users.dart' as m11;
 import '2026_11_10_220000_create_api_tokens_table.dart' as m12;
 import '2026_11_11_000000_create_access_tokens_table.dart' as m13;
 import '2026_11_11_000001_drop_api_tokens_table.dart' as m14;
+import '2026_12_27_093155_add_account_order_to_users.dart' as m15;
 
 /// all Dart migrations of db/migration, sorted by name
 final List<MigrationEntry> migrations = <MigrationEntry>[
@@ -59,5 +60,9 @@ final List<MigrationEntry> migrations = <MigrationEntry>[
   MigrationEntry(
     '2026_11_11_000001_drop_api_tokens_table',
     m14.DropApiTokensTable(),
+  ),
+  MigrationEntry(
+    '2026_12_27_093155_add_account_order_to_users',
+    m15.AddAccountOrderToUsers(),
   ),
 ];

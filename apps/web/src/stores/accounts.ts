@@ -43,6 +43,8 @@ interface AccountsState {
     payload: { name?: string; currency?: string; color?: string; includeInTotal?: boolean }
   ): Promise<void>
   deleteAccount(id: number): Promise<void>
+  /** Save this user's order of the wallets. */
+  setOrder(ids: number[]): Promise<void>
   /** `amount` is signed: positive adds to the balance, negative subtracts. */
   addEntry(accountId: number, payload: { amount: number; occurredOn: string; note?: string }): Promise<void>
   /** Set the balance to `balance`; the server books the difference as one entry. */
@@ -59,8 +61,12 @@ interface AccountsState {
     occurredOn: string
     note?: string
   }): Promise<void>
-  /** A note of null clears it. An entry from an expense edits that expense too. */
-  updateEntry(accountId: number, entryId: number, payload: { amount: number; occurredOn: string; note: string | null }): Promise<void>
+  /** A note of null clears it. `toAccountId` moves it to that wallet. An entry from an expense edits that expense too. */
+  updateEntry(
+    accountId: number,
+    entryId: number,
+    payload: { amount: number; occurredOn: string; note: string | null; toAccountId: number }
+  ): Promise<void>
   deleteEntry(accountId: number, entryId: number): Promise<void>
   /** The owner and everyone the wallet is shared with. */
   loadMembers(accountId: number): Promise<AccountMember[]>
@@ -221,6 +227,11 @@ export const useAccounts = create<AccountsState>((set, get) => {
     async deleteAccount(id) {
       await api.delete(`/accounts/${id}`)
       if (get().openId === id) get().closeAccount()
+      await get().load()
+    },
+
+    async setOrder(ids) {
+      await api.put('/accounts/order', { ids })
       await get().load()
     },
 

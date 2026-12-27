@@ -69,8 +69,8 @@ class StaticFiles {
 
     bool acceptsGzip = (req.header('accept-encoding') ?? '').contains('gzip');
     if (!acceptsGzip || !_compressible.hasMatch(filePath)) {
-      List<int> bytes = await File(filePath).readAsBytes();
-      return response(Stream<List<int>>.value(bytes)).withHeaders(headers);
+      // Read as it is sent: the speech model is 36 MB, too big to hold.
+      return response(File(filePath).openRead()).withHeaders(headers);
     }
     headers['Content-Encoding'] = 'gzip';
     List<int> body = await _gzipped(filePath);

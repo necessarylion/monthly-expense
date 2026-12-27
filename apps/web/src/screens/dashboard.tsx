@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { CategoriesSheet } from '@/sheets/categories-sheet'
 import { ExpenseDetailSheet } from '@/sheets/expense-detail-sheet'
 import { ExpenseSheet } from '@/sheets/expense-sheet'
+import { SpeakButton } from '@/sheets/smart-add-sheet'
 import { useExpenses } from '@/stores/expenses'
 import { useGroups } from '@/stores/groups'
 import { TABS, type Tab, useUi } from '@/stores/ui'
@@ -202,6 +203,7 @@ export function Dashboard() {
         </AnimatePresence>
       </main>
       <TabBar />
+      {(tab === 'home' || tab === 'accounts') && <SpeakButton />}
       </div>
       <ExpenseSheet />
       <ExpenseDetailSheet />

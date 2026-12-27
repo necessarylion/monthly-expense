@@ -134,4 +134,33 @@ void main() {
     (await call('carol', '/accounts/$id', 'DELETE')).expectStatus(204);
     expect((await call('alice', '/accounts')).json['data'], hasLength(0));
   });
+
+  test('each user sorts their own wallet list', () async {
+    Map<String, int> ids = <String, int>{};
+    for (String name in <String>['A', 'B', 'C']) {
+      TestResponse res = await call(
+        'dave',
+        '/accounts',
+        'POST',
+        <String, dynamic>{'name': name, 'currency': 'THB', 'color': '#3b82f6'},
+      );
+      ids[name] = res.json['data']['id'] as int;
+    }
+    Future<List<Object?>> names() async => <Object?>[
+      for (dynamic a
+          in (await call('dave', '/accounts')).json['data'] as List<dynamic>)
+        a['name'],
+    ];
+    expect(await names(), <String>['A', 'B', 'C']);
+
+    // An unknown id and a repeat are dropped; B is not in the list: last.
+    (await call('dave', '/accounts/order', 'PUT', <String, dynamic>{
+      'ids': <int?>[ids['C'], 999999, ids['A'], ids['C']],
+    })).expectStatus(204);
+    expect(await names(), <String>['C', 'A', 'B']);
+
+    (await call('dave', '/accounts/order', 'PUT', <String, dynamic>{
+      'ids': 'x',
+    })).expectStatus(422);
+  });
 }

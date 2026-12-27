@@ -11,8 +11,10 @@ import 'package:api_dox/http/http_error.dart';
 import 'package:dox_core/dox_core.dart';
 
 /// Smart add: the user types "lunch 5000, taxi 3000" and Claude splits it
-/// into expenses. Nothing is saved here: the app shows the items, the user
-/// may edit them, and each Save is a normal POST /expenses.
+/// into items. Nothing is saved here: the app shows the items, the user may
+/// edit them, and each Save is a normal POST /expenses, or a
+/// POST /accounts/{id}/entries for plain wallet money (`kind`). The text can
+/// be typed or spoken; the browser turns speech into text.
 ///
 /// Claude only reads the text. The server checks every item.
 ///
@@ -33,7 +35,8 @@ class SmartAddService {
   final CategoryService categories;
   final ExpenseCategorizer categorizer;
 
-  /// The expenses in [input], each with the keys of POST /expenses.
+  /// The items in [input]: a `kind`, and the keys of POST /expenses. The
+  /// amount is positive for every kind.
   Future<List<Map<String, Object?>>> read(
     User user,
     Group group,
@@ -75,8 +78,26 @@ class SmartAddService {
       // The limits of CreateExpense.
       if (text.isEmpty || text.length > 500) continue;
       if (amount < 0.01 || amount > 10000000) continue;
+      Object? kind = raw['kind'];
+      if (kind == smartAddMoneyIn || kind == smartAddMoneyOut) {
+        items.add(<String, Object?>{
+          'kind': kind,
+          'note': text,
+          'amount': (amount * 100).round() / 100,
+          'occurredOn': input.today,
+          // Wallet money needs a wallet: the first one if none is named.
+          'accountId':
+              _id(raw['walletId'], wallets) ??
+              fallback ??
+              wallets.keys.firstOrNull,
+          'categoryId': null,
+        });
+        if (items.length == smartAddMaxItems) break;
+        continue;
+      }
       int? before = await categorizer.fromHistory(group.id!, text);
       items.add(<String, Object?>{
+        'kind': smartAddExpense,
         'note': text,
         'amount': (amount * 100).round() / 100,
         'occurredOn': input.today,

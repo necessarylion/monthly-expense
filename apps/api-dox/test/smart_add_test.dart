@@ -93,6 +93,47 @@ void main() {
     expect(claude.calls, 0);
   });
 
+  test('wallet money keeps its kind and has no category', () async {
+    TestResponse made = await app.call(
+      '/api/v1/accounts',
+      method: 'POST',
+      body: <String, dynamic>{
+        'name': 'KBank',
+        'currency': 'THB',
+        'color': '#3b82f6',
+      },
+    );
+    int wallet = made.json['data']['id'] as int;
+    TestResponse res = await read(<String, dynamic>{
+      'items': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'kind': 'money_in',
+          'note': 'salary',
+          'amount': 1000000,
+          'walletId': null,
+          'categoryId': foodId,
+        },
+        <String, dynamic>{
+          'kind': 'money_out',
+          'note': 'cash',
+          'amount': 20000,
+          'walletId': wallet,
+          'categoryId': null,
+        },
+        <String, dynamic>{'kind': 'nonsense', 'note': 'tea', 'amount': 5},
+      ],
+    });
+    List<dynamic> items = res.json['data']['items'] as List<dynamic>;
+    expect(
+      <Object?>[for (dynamic i in items) i['kind']],
+      <String>['money_in', 'money_out', 'expense'],
+    );
+    // No wallet named and no default: the first one, never none.
+    expect(items[0]['accountId'], defaultWallet ?? wallet);
+    expect(items[0]['categoryId'], isNull);
+    expect(items[1]['accountId'], wallet);
+  });
+
   test('a broken answer is a 502', () async {
     TestResponse res = await read('not json');
     expect(res.status, 502);

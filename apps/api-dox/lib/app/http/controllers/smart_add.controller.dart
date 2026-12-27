@@ -11,11 +11,12 @@ class SmartAddController {
 
   final SmartAddService smartAdd;
 
-  @Summary('Read expenses from text')
+  @Summary('Read expenses and wallet money from text')
   @Description(
-    'Claude splits `text` (like "lunch 5000, taxi 3000") into expenses. '
-    'Nothing is saved: each item has the keys of POST /expenses, and the '
-    'app posts the ones the user keeps.',
+    'Claude splits `text` (like "lunch 5000, salary 100000") into items. '
+    '`kind` is `expense`, `money_in` or `money_out`. Nothing is saved: the '
+    'app posts the items the user keeps, to /expenses or to the entries of '
+    'the wallet.',
   )
   Future<Map<String, dynamic>> read(DoxRequest req, SmartAddText body) async {
     List<Map<String, Object?>> items = await smartAdd.read(

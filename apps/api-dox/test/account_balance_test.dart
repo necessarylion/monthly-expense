@@ -122,6 +122,7 @@ void main() {
     ))!;
 
     await service.updateEntry(
+      user,
       entry,
       const UpdateEntry(
         amount: -70,
@@ -136,14 +137,79 @@ void main() {
 
     // A cleared entry note keeps the expense note.
     await service.updateEntry(
+      user,
       entry,
       const UpdateEntry(note: Maybe<String?>(null)),
     );
     expect((await expenseRepo.findById(expense.id!))!.note, 'Dinner');
 
-    // An expense cannot become money in.
+    // Money in is not an expense: the entry is unlinked, the expense stays.
+    AccountEntry unlinked = await service.updateEntry(
+      user,
+      entry,
+      const UpdateEntry(amount: 10, note: Maybe<String?>('Refund')),
+    );
+    expect(unlinked.expenseId, isNull);
+    expect(unlinked.amountCents, 1000);
+    Expense kept = (await expenseRepo.findById(expense.id!))!;
+    expect(kept.amountCents, 7000);
+    expect(kept.note, 'Dinner');
+  });
+
+  test('an entry moves to another wallet, and its expense with it', () async {
+    AccountService service = get<AccountService>();
+    AccountEntryRepository entries = get<AccountEntryRepository>();
+    Account from = await account('Move from', 'THB');
+    Account to = await account('Move to', 'THB');
+    AccountEntry plain = await service.createEntry(
+      from,
+      const CreateEntry(amount: 100, occurredOn: '2026-08-19'),
+    );
+    await service.updateEntry(user, plain, UpdateEntry(toAccountId: to.id));
+    expect(await entries.balanceOf(from.id!), 0);
+    expect(await entries.balanceOf(to.id!), 10000);
+
+    Group group = await get<GroupRepository>().create(
+      name: 'entry-move',
+      currency: 'THB',
+      createdByUserId: null,
+    );
+    Expense expense = await get<ExpenseRepository>().create(
+      groupId: group.id!,
+      createdByUserId: user.id,
+      categoryId: null,
+      amountCents: 5000,
+      occurredOn: '2026-08-19',
+      note: 'Lunch',
+    );
+    await service.recordExpenseOutflow(
+      user,
+      expense,
+      null,
+      hasAccountId: true,
+      accountId: from.id,
+    );
+    AccountEntry booked = (await entries.findByExpenseId(expense.id!))!;
+    await service.updateEntry(user, booked, UpdateEntry(toAccountId: to.id));
+    expect((await entries.findByExpenseId(expense.id!))!.accountId, to.id);
+    expect(await entries.balanceOf(to.id!), 5000);
+
+    // Not into a wallet of someone else.
+    User other = await get<UserRepository>().create(
+      firebaseUid: 'acct-other-$run',
+      email: 'acct-other-$run@example.com',
+      displayName: null,
+      photoUrl: null,
+    );
+    Account foreign = await get<AccountRepository>().create(
+      userId: other.id!,
+      name: 'Foreign',
+      currency: 'THB',
+      color: '#000000',
+      includeInTotal: true,
+    );
     await expectLater(
-      service.updateEntry(entry, const UpdateEntry(amount: 10)),
+      service.updateEntry(user, plain, UpdateEntry(toAccountId: foreign.id)),
       throwsA(isA<HttpError>()),
     );
   });

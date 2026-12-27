@@ -26,6 +26,11 @@ class User extends UserGenerator {
   @Column(name: 'totp_enabled')
   bool? totpEnabled;
 
+  /// The user's order of the wallets: a JSON list of account ids. Null is
+  /// by name.
+  @Column(name: 'account_order')
+  String? accountOrder;
+
   @Column(name: 'created_at', cast: TimestampText())
   String createdAtText = '';
 
@@ -41,6 +46,7 @@ class User extends UserGenerator {
     'photo_url',
     'totp_secret',
     'totp_enabled',
+    'account_order',
     'created_at',
     'updated_at',
   ];

@@ -388,7 +388,8 @@ class UpdateWalletEntryTool extends AppTool<UpdateEntry> {
 
   @override
   String get description =>
-      'Update a wallet entry. Only include the fields you want to change.';
+      'Update a wallet entry, or move it to another wallet with toAccountId. '
+      'Only include the fields you want to change.';
 
   @override
   DtoSchema<UpdateEntry> get dto => UpdateEntry.schema;
@@ -403,7 +404,7 @@ class UpdateWalletEntryTool extends AppTool<UpdateEntry> {
       account,
       AppTool.need(input.entryId, 'entryId'),
     );
-    AccountEntry updated = await accounts.updateEntry(entry, input);
+    AccountEntry updated = await accounts.updateEntry(user, entry, input);
     return AppTool.json(<String, dynamic>{
       'entry': AccountEntrySerializer(updated).toJson(),
     });

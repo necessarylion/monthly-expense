@@ -444,6 +444,20 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
     ),
     OpenApiOperation(
       controller: 'AccountController',
+      method: 'setOrder',
+      argumentTypes: <String>['DoxRequest', 'SetAccountOrder'],
+      summary: 'Sort the wallets',
+      description: 'Save the order of the user\'s own wallet list.',
+      tags: <String>['Wallets'],
+      schema: <String, dynamic>{
+        '\$ref': '#/components/schemas/SetAccountOrder',
+      },
+      responses: <int, ResponseDoc>{
+        204: ResponseDoc(description: 'Done, no body'),
+      },
+    ),
+    OpenApiOperation(
+      controller: 'AccountController',
       method: 'store',
       argumentTypes: <String>['DoxRequest', 'CreateAccount'],
       summary: 'Create a wallet',
@@ -918,8 +932,8 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       controller: 'SmartAddController',
       method: 'read',
       argumentTypes: <String>['DoxRequest', 'SmartAddText'],
-      summary: 'Read expenses from text',
-      description: 'Claude splits `text` (like "lunch 5000, taxi 3000") into expenses. Nothing is saved: each item has the keys of POST /expenses, and the app posts the ones the user keeps.',
+      summary: 'Read expenses and wallet money from text',
+      description: 'Claude splits `text` (like "lunch 5000, salary 100000") into items. `kind` is `expense`, `money_in` or `money_out`. Nothing is saved: the app posts the items the user keeps, to /expenses or to the entries of the wallet.',
       tags: <String>['Insights'],
       schema: <String, dynamic>{'\$ref': '#/components/schemas/SmartAddText'},
       responses: <int, ResponseDoc>{
@@ -1179,6 +1193,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       'POST',
       '/api/v1/accounts/transfers',
       'AccountController.transfer',
+    ),
+    OpenApiRouteBinding(
+      'PUT',
+      '/api/v1/accounts/order',
+      'AccountController.setOrder',
     ),
     OpenApiRouteBinding(
       'PATCH',
@@ -1632,6 +1651,17 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       },
       'required': <dynamic>['email'],
     },
+    'SetAccountOrder': <String, dynamic>{
+      'type': 'object',
+      'title': 'SetAccountOrder',
+      'properties': <String, dynamic>{
+        'ids': <String, dynamic>{
+          'type': 'array',
+          'items': <String, dynamic>{'type': 'integer'},
+        },
+      },
+      'required': <dynamic>['ids'],
+    },
     'CreateAccount': <String, dynamic>{
       'type': 'object',
       'title': 'CreateAccount',
@@ -1885,11 +1915,16 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
           'exclusiveMinimum': 0,
           'description': 'Entry ID (see list_wallet_entries). ID of the item (see the matching list tool). Needed by the MCP tools; HTTP takes it from the URL.',
         },
+        'toAccountId': <String, dynamic>{
+          'type': <dynamic>['integer', 'null'],
+          'exclusiveMinimum': 0,
+          'description': 'Move the entry to this wallet (see list_wallets). The amount number stays the same, also when the currency is different.',
+        },
         'amount': <String, dynamic>{
           'type': <dynamic>['number', 'null'],
           'minimum': -10000000,
           'maximum': 10000000,
-          'description': 'New signed amount in dollars. Not zero.',
+          'description': 'New signed amount in dollars. Not zero. A positive amount on an entry from an expense unlinks it: the expense stays, paid from no wallet.',
         },
         'occurredOn': <String, dynamic>{
           'type': <dynamic>['string', 'null'],

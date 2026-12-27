@@ -39,6 +39,7 @@ class UserGenerator extends Model<User> implements JsonWritable {
     'photo_url',
     'totp_secret',
     'totp_enabled',
+    'account_order',
     'created_at',
     'updated_at',
   ];
@@ -66,6 +67,7 @@ class UserGenerator extends Model<User> implements JsonWritable {
     ..photoUrl = m['photo_url'] as String?
     ..totpSecret = m['totp_secret'] as String?
     ..totpEnabled = _totpEnabledCast.get(m['totp_enabled'])
+    ..accountOrder = m['account_order'] as String?
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
   @override
@@ -79,6 +81,7 @@ class UserGenerator extends Model<User> implements JsonWritable {
       'photo_url': instance.photoUrl,
       'totp_secret': instance.totpSecret,
       'totp_enabled': _totpEnabledCast.set(instance.totpEnabled),
+      'account_order': instance.accountOrder,
       'created_at': _createdAtTextCast.set(instance.createdAtText),
       'updated_at': _updatedAtTextCast.set(instance.updatedAtText),
     };
@@ -104,6 +107,8 @@ class UserGenerator extends Model<User> implements JsonWritable {
         return instance.totpSecret;
       case 'totp_enabled':
         return _totpEnabledCast.set(instance.totpEnabled);
+      case 'account_order':
+        return instance.accountOrder;
       case 'created_at':
         return _createdAtTextCast.set(instance.createdAtText);
       case 'updated_at':
@@ -152,6 +157,10 @@ class UserGenerator extends Model<User> implements JsonWritable {
         if (value is! bool?) return false;
         instance.totpEnabled = value;
         return true;
+      case 'account_order':
+        if (value is! String?) return false;
+        instance.accountOrder = value;
+        return true;
       case 'created_at':
         if (value is! String) return false;
         instance.createdAtText = value;
@@ -175,6 +184,7 @@ class UserGenerator extends Model<User> implements JsonWritable {
       ..photoUrl = o.photoUrl
       ..totpSecret = o.totpSecret
       ..totpEnabled = o.totpEnabled
+      ..accountOrder = o.accountOrder
       ..createdAtText = o.createdAtText
       ..updatedAtText = o.updatedAtText;
     return true;
@@ -218,6 +228,10 @@ class UserGenerator extends Model<User> implements JsonWritable {
     if (all || !hide.contains('totp_enabled')) {
       w.key('totp_enabled');
       w.value(_totpEnabledCast.set(instance.totpEnabled));
+    }
+    if (all || !hide.contains('account_order')) {
+      w.key('account_order');
+      w.string(instance.accountOrder);
     }
     if (all || !hide.contains('created_at')) {
       w.key('created_at');

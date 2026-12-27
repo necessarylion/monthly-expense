@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 export function Page({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <div className="no-scrollbar h-full overflow-y-auto overscroll-y-contain">
-      <div className={cn('mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 lg:px-8 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pt-4 lg:pb-12', className)}>
+      <div className={cn('mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-4 lg:px-8 pb-[calc(9.5rem+env(safe-area-inset-bottom))] lg:pt-4 lg:pb-28', className)}>
         {children}
       </div>
     </div>
