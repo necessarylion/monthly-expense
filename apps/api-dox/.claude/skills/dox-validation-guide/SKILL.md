@@ -1,7 +1,6 @@
 ---
 name: dox-validation-guide
 description: Use when you check request input in a Dox (Dart) app. Covers @Dto classes and rule annotations, optional and Maybe fields, custom messages, custom rules, fluent v.object schemas, database rules, and ValidationFlags.
-user-invocable: false
 ---
 
 # Dox validation

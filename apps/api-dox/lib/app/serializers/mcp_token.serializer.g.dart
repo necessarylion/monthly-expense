@@ -58,6 +58,34 @@ void $writeMcpTokenSerializer(
 
 /// Writes the map of `convert()` of [McpTokenSerializer].
 void $writeMcpTokenSerializer$item(McpToken m, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a226469227b);
+    at += 6;
+    writer.end(at);
+    writer.value(m.id);
+    at = writer.begin();
+    writer.word(at, 0x3a22656d616e222c);
+    writer.word(at + 8, 0x22);
+    at += 9;
+    at = writer.putText(at, m.name);
+    writer.word(at, 0x557473616c222c22);
+    writer.word(at + 8, 0x3a227441646573);
+    at += 15;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.lastUsedAt));
+    at = writer.begin();
+    writer.word(at, 0x657461657263222c);
+    writer.word(at + 8, 0x3a22744164);
+    at += 13;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.createdAtText));
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$McpTokenSerializerWriter._idKey);
   writer.value(m.id);
   writer.run(_$McpTokenSerializerWriter._nameKey);

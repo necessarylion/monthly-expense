@@ -9,7 +9,7 @@ part of 'group_monthly_budget.model.dart';
 // ignore_for_file: always_specify_types
 
 class GroupMonthlyBudgetGenerator extends Model<GroupMonthlyBudget>
-    implements JsonWritable {
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -58,7 +58,11 @@ class GroupMonthlyBudgetGenerator extends Model<GroupMonthlyBudget>
   GroupMonthlyBudget fromMap(Map<String, dynamic> m) => GroupMonthlyBudget()
     ..id = m['id'] as int?
     ..groupId = m['group_id'] as int
-    ..monthKey = m['month_key'] as String
+    ..monthKey = switch (m['month_key']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..budgetCents = m['budget_cents'] as int
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
@@ -106,6 +110,11 @@ class GroupMonthlyBudgetGenerator extends Model<GroupMonthlyBudget>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'month_key': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     GroupMonthlyBudget instance = this as GroupMonthlyBudget;
     switch (column) {
@@ -118,6 +127,7 @@ class GroupMonthlyBudgetGenerator extends Model<GroupMonthlyBudget>
         instance.groupId = value;
         return true;
       case 'month_key':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.monthKey = value;
         return true;
@@ -186,5 +196,32 @@ class GroupMonthlyBudgetGenerator extends Model<GroupMonthlyBudget>
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null ||
+        runtimeType != GroupMonthlyBudget ||
+        hide.contains(key)) {
+      return missing;
+    }
+    GroupMonthlyBudget instance = this as GroupMonthlyBudget;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'group_id':
+        return instance.groupId;
+      case 'month_key':
+        return instance.monthKey;
+      case 'budget_cents':
+        return instance.budgetCents;
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

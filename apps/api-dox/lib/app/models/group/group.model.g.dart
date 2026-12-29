@@ -8,7 +8,8 @@ part of 'group.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class GroupGenerator extends Model<Group> implements JsonWritable {
+class GroupGenerator extends Model<Group>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -61,12 +62,30 @@ class GroupGenerator extends Model<Group> implements JsonWritable {
   @override
   Group fromMap(Map<String, dynamic> m) => Group()
     ..id = m['id'] as int?
-    ..name = m['name'] as String
-    ..currency = m['currency'] as String
+    ..name = switch (m['name']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..currency = switch (m['currency']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..createdByUserId = m['created_by_user_id'] as int?
     ..splitEnabled = _splitEnabledCast.get(m['split_enabled'])
-    ..kind = m['kind'] as String?
-    ..tripStart = m['trip_start'] as String?
+    ..kind = switch (m['kind']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
+    ..tripStart = switch (m['trip_start']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..tripDays = m['trip_days'] as int?
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
@@ -126,6 +145,14 @@ class GroupGenerator extends Model<Group> implements JsonWritable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'name': String,
+    'currency': String,
+    'kind': String,
+    'trip_start': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Group instance = this as Group;
     switch (column) {
@@ -134,10 +161,12 @@ class GroupGenerator extends Model<Group> implements JsonWritable {
         instance.id = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.name = value;
         return true;
       case 'currency':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.currency = value;
         return true;
@@ -150,10 +179,12 @@ class GroupGenerator extends Model<Group> implements JsonWritable {
         instance.splitEnabled = value;
         return true;
       case 'kind':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.kind = value;
         return true;
       case 'trip_start':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.tripStart = value;
         return true;
@@ -242,5 +273,38 @@ class GroupGenerator extends Model<Group> implements JsonWritable {
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Group || hide.contains(key)) {
+      return missing;
+    }
+    Group instance = this as Group;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'name':
+        return instance.name;
+      case 'currency':
+        return instance.currency;
+      case 'created_by_user_id':
+        return instance.createdByUserId;
+      case 'split_enabled':
+        return _splitEnabledCast.set(instance.splitEnabled);
+      case 'kind':
+        return instance.kind;
+      case 'trip_start':
+        return instance.tripStart;
+      case 'trip_days':
+        return instance.tripDays;
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

@@ -75,6 +75,64 @@ void $writeRecurringExpenseSerializer$item(
   RecurringExpense m,
   JsonWriter writer,
 ) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a226469227b);
+    at += 6;
+    writer.end(at);
+    writer.value(m.id);
+    at = writer.begin();
+    writer.word(at, 0x4970756f7267222c);
+    writer.word(at + 8, 0x3a2264);
+    at += 11;
+    at = writer.putInt(at, m.groupId);
+    writer.word(at, 0x657461657263222c);
+    writer.word(at + 8, 0x4972657355794264);
+    writer.word(at + 16, 0x3a2264);
+    at += 19;
+    writer.end(at);
+    writer.integer(m.createdByUserId);
+    at = writer.begin();
+    writer.word(at, 0x6f6765746163222c);
+    writer.word(at + 8, 0x3a2264497972);
+    at += 14;
+    writer.end(at);
+    writer.integer(m.categoryId);
+    at = writer.begin();
+    writer.word(at, 0x6e756f636361222c);
+    writer.word(at + 8, 0x3a22644974);
+    at += 13;
+    writer.end(at);
+    writer.integer(m.accountId);
+    at = writer.begin();
+    writer.word(at, 0x746e756f6d61222c);
+    writer.word(at + 8, 0x3a2273746e6543);
+    at += 15;
+    at = writer.putInt(at, m.amountCents);
+    writer.word(at, 0x3a2265746f6e222c);
+    at += 8;
+    writer.end(at);
+    writer.string(m.note);
+    at = writer.begin();
+    writer.word(at, 0x4d664f796164222c);
+    writer.word(at + 8, 0x3a2268746e6f);
+    at += 14;
+    at = writer.putInt(at, m.dayOfMonth);
+    writer.word(at, 0x6e4f7478656e222c);
+    writer.word(at + 8, 0x223a22);
+    at += 11;
+    at = writer.putText(at, m.nextOn);
+    writer.word(at, 0x7461657263222c22);
+    writer.word(at + 8, 0x3a2274416465);
+    at += 14;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.createdAtText));
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$RecurringExpenseSerializerWriter._idKey);
   writer.value(m.id);
   writer.run(_$RecurringExpenseSerializerWriter._groupIdKey);

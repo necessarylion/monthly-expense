@@ -8,7 +8,8 @@ part of 'expense.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class ExpenseGenerator extends Model<Expense> implements JsonWritable {
+class ExpenseGenerator extends Model<Expense>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -65,7 +66,12 @@ class ExpenseGenerator extends Model<Expense> implements JsonWritable {
     ..categoryId = m['category_id'] as int?
     ..amountCents = m['amount_cents'] as int
     ..occurredOn = _occurredOnCast.get(m['occurred_on']) as String
-    ..note = m['note'] as String?
+    ..note = switch (m['note']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
   @override
@@ -121,6 +127,9 @@ class ExpenseGenerator extends Model<Expense> implements JsonWritable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{'note': String};
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Expense instance = this as Expense;
     switch (column) {
@@ -149,6 +158,7 @@ class ExpenseGenerator extends Model<Expense> implements JsonWritable {
         instance.occurredOn = value;
         return true;
       case 'note':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.note = value;
         return true;
@@ -228,5 +238,36 @@ class ExpenseGenerator extends Model<Expense> implements JsonWritable {
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Expense || hide.contains(key)) {
+      return missing;
+    }
+    Expense instance = this as Expense;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'group_id':
+        return instance.groupId;
+      case 'created_by_user_id':
+        return instance.createdByUserId;
+      case 'category_id':
+        return instance.categoryId;
+      case 'amount_cents':
+        return instance.amountCents;
+      case 'occurred_on':
+        return _occurredOnCast.set(instance.occurredOn);
+      case 'note':
+        return instance.note;
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

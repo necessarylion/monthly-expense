@@ -1,7 +1,6 @@
 ---
 name: dox-migration-guide
 description: How to write and run database migrations and seeders in a Dox app with dox_migration. Use it when you create or change a table, add columns, indexes or foreign keys, run, roll back or check migrations, write a seeder, or run migrations in a test.
-user-invocable: false
 ---
 
 # Dox migration guide
@@ -118,7 +117,8 @@ Column types:
 | `morphs('owner')` | `owner_id`, `owner_type` and an index |
 
 Modifiers (chain them): `nullable()`, `defaultTo(value)`, `defaultRaw('sql')`, `useCurrent()`,
-`unique()`, `index()`, `primary()`, `unsigned()`, `comment('text')`, `after('column')` (MySQL), `change()`.
+`unique()`, `index()`, `primary()`, `unsigned()`, `comment('text')`, `after('column')` (MySQL),
+`collation('utf8mb4_bin')` (MySQL, text columns), `change()`.
 
 Foreign keys:
 
@@ -142,6 +142,23 @@ table.renameColumn('bio', 'about');
 table.dropConstrainedForeignId('user_id');
 ```
 
+### Vector columns (Postgres with pgvector)
+
+```dart
+await schema.ensureVectorExtension();
+await schema.create('docs', (Table table) {
+  table.id();
+  table.vector('embedding', 1536).nullable();
+  table.vectorIndex('embedding'); // HNSW, cosine distance
+});
+```
+
+- The Postgres server must have pgvector. The `postgres` Docker image does not have it. Use `pgvector/pgvector:pg16`.
+- The number of dimensions must be the same as in your embedding model. An index can have a maximum of 2000 dimensions.
+- For a different distance, use `table.vectorIndex('embedding', distance: VectorDistance.l2)`. Each query must use the same distance.
+- A second vector index on the same column must have its own `name`.
+- MySQL, MariaDB and SQLite throw an `UnsupportedError`.
+
 ## Run migrations
 
 ```bash
@@ -149,6 +166,7 @@ dox migration:run             # run the new migrations (also: dox migrate)
 dox migration:status          # which migrations ran, and their batch
 dox migration:rollback        # undo the last batch
 dox migration:rollback --step=2   # undo the last 2 migrations
+dox migration:rollback --batch=3  # undo only batch 3
 dox migration:reset           # undo every migration
 dox migration:refresh         # undo every migration, then run them all again
 dox migration:fresh           # drop every table, then run all migrations
@@ -158,7 +176,7 @@ dox migration:run --seed      # run, then run DatabaseSeeder
 - `migration:fresh` drops every table, also tables that no migration made. Never run it on production.
 - The database comes from `.env`: `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME`.
 - The ran migrations are saved in the `dox_db_migration` table.
-- `dart run bin/migrate.dart <run|rollback [--step=n]|reset|refresh|status>` works too.
+- `dart run bin/migrate.dart <run|rollback [--step=n|--batch=n]|reset|refresh|fresh|status>` works too.
 - `bin/server.dart` runs the new migrations each time the server starts:
 
 ```dart

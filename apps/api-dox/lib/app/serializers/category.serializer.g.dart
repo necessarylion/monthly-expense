@@ -62,6 +62,50 @@ void $writeCategorySerializer(
 
 /// Writes the map of `convert()` of [CategorySerializer].
 void $writeCategorySerializer$item(Category m, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a226469227b);
+    at += 6;
+    writer.end(at);
+    writer.value(m.id);
+    at = writer.begin();
+    writer.word(at, 0x4970756f7267222c);
+    writer.word(at + 8, 0x3a2264);
+    at += 11;
+    at = writer.putInt(at, m.groupId);
+    writer.word(at, 0x3a22656d616e222c);
+    writer.word(at + 8, 0x22);
+    at += 9;
+    at = writer.putText(at, m.name);
+    writer.word(at, 0x2267756c73222c22);
+    writer.word(at + 8, 0x223a);
+    at += 10;
+    at = writer.putText(at, m.slug);
+    writer.word(at, 0x4b6e6f6369222c22);
+    writer.word(at + 8, 0x223a227965);
+    at += 13;
+    at = writer.putText(at, m.iconKey);
+    writer.word(at, 0x726f6c6f63222c22);
+    writer.word(at + 8, 0x223a22);
+    at += 11;
+    at = writer.putText(at, m.color);
+    writer.word(at, 0x6567647562222c22);
+    writer.word(at + 8, 0x3a2273746e654374);
+    at += 16;
+    writer.end(at);
+    writer.integer(m.budgetCents);
+    at = writer.begin();
+    writer.word(at, 0x657461657263222c);
+    writer.word(at + 8, 0x3a22744164);
+    at += 13;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.createdAtText));
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$CategorySerializerWriter._idKey);
   writer.value(m.id);
   writer.run(_$CategorySerializerWriter._groupIdKey);

@@ -8,7 +8,8 @@ part of 'passkey.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class PasskeyGenerator extends Model<Passkey> implements JsonWritable {
+class PasskeyGenerator extends Model<Passkey>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -61,10 +62,22 @@ class PasskeyGenerator extends Model<Passkey> implements JsonWritable {
   Passkey fromMap(Map<String, dynamic> m) => Passkey()
     ..id = m['id'] as int?
     ..userId = m['user_id'] as int
-    ..credentialId = m['credential_id'] as String
-    ..publicKey = m['public_key'] as String
+    ..credentialId = switch (m['credential_id']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..publicKey = switch (m['public_key']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..signCount = m['sign_count'] as int
-    ..name = m['name'] as String
+    ..name = switch (m['name']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..lastUsedAt = _lastUsedAtCast.get(m['last_used_at'])
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
@@ -121,6 +134,13 @@ class PasskeyGenerator extends Model<Passkey> implements JsonWritable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'credential_id': String,
+    'public_key': String,
+    'name': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Passkey instance = this as Passkey;
     switch (column) {
@@ -133,10 +153,12 @@ class PasskeyGenerator extends Model<Passkey> implements JsonWritable {
         instance.userId = value;
         return true;
       case 'credential_id':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.credentialId = value;
         return true;
       case 'public_key':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.publicKey = value;
         return true;
@@ -145,6 +167,7 @@ class PasskeyGenerator extends Model<Passkey> implements JsonWritable {
         instance.signCount = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.name = value;
         return true;
@@ -228,5 +251,36 @@ class PasskeyGenerator extends Model<Passkey> implements JsonWritable {
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Passkey || hide.contains(key)) {
+      return missing;
+    }
+    Passkey instance = this as Passkey;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'user_id':
+        return instance.userId;
+      case 'credential_id':
+        return instance.credentialId;
+      case 'public_key':
+        return instance.publicKey;
+      case 'sign_count':
+        return instance.signCount;
+      case 'name':
+        return instance.name;
+      case 'last_used_at':
+        return _lastUsedAtCast.set(instance.lastUsedAt);
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

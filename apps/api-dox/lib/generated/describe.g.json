@@ -1,0 +1,866 @@
+{
+  "describe": 1,
+  "models": [
+    {
+      "name": "Account",
+      "table": "accounts",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/account/account.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "column": "currency",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "color",
+          "column": "color",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "includeInTotal",
+          "column": "include_in_total",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "AccountEntry",
+      "table": "account_entries",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/account_entry/account_entry.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "accountId",
+          "column": "account_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "expenseId",
+          "column": "expense_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "amountCents",
+          "column": "amount_cents",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "occurredOn",
+          "column": "occurred_on",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "column": "note",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "AccountMember",
+      "table": "account_members",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/account_member/account_member.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "accountId",
+          "column": "account_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "invitedByUserId",
+          "column": "invited_by_user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "joinedAt",
+          "column": "joined_at",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Category",
+      "table": "categories",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/category/category.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "groupId",
+          "column": "group_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "slug",
+          "column": "slug",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "iconKey",
+          "column": "icon_key",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "color",
+          "column": "color",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "budgetCents",
+          "column": "budget_cents",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Expense",
+      "table": "expenses",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/expense/expense.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "groupId",
+          "column": "group_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "createdByUserId",
+          "column": "created_by_user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "categoryId",
+          "column": "category_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "amountCents",
+          "column": "amount_cents",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "occurredOn",
+          "column": "occurred_on",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "column": "note",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "Group",
+      "table": "groups",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/group/group.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "currency",
+          "column": "currency",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "createdByUserId",
+          "column": "created_by_user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "splitEnabled",
+          "column": "split_enabled",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "kind",
+          "column": "kind",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "tripStart",
+          "column": "trip_start",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "tripDays",
+          "column": "trip_days",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "GroupMember",
+      "table": "group_members",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/group_member/group_member.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "groupId",
+          "column": "group_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "invitedByUserId",
+          "column": "invited_by_user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "joinedAt",
+          "column": "joined_at",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "defaultAccountId",
+          "column": "default_account_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "GroupMonthlyBudget",
+      "table": "group_monthly_budgets",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/group_monthly_budget/group_monthly_budget.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "groupId",
+          "column": "group_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "monthKey",
+          "column": "month_key",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "budgetCents",
+          "column": "budget_cents",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "McpToken",
+      "table": "mcp_tokens",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/mcp_token/mcp_token.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "tokenHash",
+          "column": "token_hash",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "lastUsedAt",
+          "column": "last_used_at",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [
+        "token_hash"
+      ],
+      "visible": []
+    },
+    {
+      "name": "Passkey",
+      "table": "passkeys",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/passkey/passkey.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "userId",
+          "column": "user_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "credentialId",
+          "column": "credential_id",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "publicKey",
+          "column": "public_key",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "signCount",
+          "column": "sign_count",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "lastUsedAt",
+          "column": "last_used_at",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [
+        "public_key"
+      ],
+      "visible": []
+    },
+    {
+      "name": "RecurringExpense",
+      "table": "recurring_expenses",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/recurring_expense/recurring_expense.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "groupId",
+          "column": "group_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "createdByUserId",
+          "column": "created_by_user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "categoryId",
+          "column": "category_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "accountId",
+          "column": "account_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "amountCents",
+          "column": "amount_cents",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "column": "note",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "dayOfMonth",
+          "column": "day_of_month",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "nextOn",
+          "column": "next_on",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "ShoppingItem",
+      "table": "shopping_items",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/shopping_item/shopping_item.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "groupId",
+          "column": "group_id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "column": "name",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "doneAt",
+          "column": "done_at",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdByUserId",
+          "column": "created_by_user_id",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [],
+      "visible": []
+    },
+    {
+      "name": "User",
+      "table": "users",
+      "primary_key": "id",
+      "timestamps": false,
+      "soft_deletes": false,
+      "file": "lib/app/models/user/user.model.dart",
+      "fields": [
+        {
+          "name": "id",
+          "column": "id",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "firebaseUid",
+          "column": "firebase_uid",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "column": "email",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "displayName",
+          "column": "display_name",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "photoUrl",
+          "column": "photo_url",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "totpSecret",
+          "column": "totp_secret",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "totpEnabled",
+          "column": "totp_enabled",
+          "type": "bool",
+          "nullable": true
+        },
+        {
+          "name": "accountOrder",
+          "column": "account_order",
+          "type": "String",
+          "nullable": true
+        },
+        {
+          "name": "createdAtText",
+          "column": "created_at",
+          "type": "String",
+          "nullable": false
+        },
+        {
+          "name": "updatedAtText",
+          "column": "updated_at",
+          "type": "String",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "computed": [],
+      "scopes": [],
+      "hidden": [
+        "totp_secret"
+      ],
+      "visible": []
+    }
+  ]
+}

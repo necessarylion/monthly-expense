@@ -8,7 +8,8 @@ part of 'mcp_token.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class McpTokenGenerator extends Model<McpToken> implements JsonWritable {
+class McpTokenGenerator extends Model<McpToken>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -59,8 +60,16 @@ class McpTokenGenerator extends Model<McpToken> implements JsonWritable {
   McpToken fromMap(Map<String, dynamic> m) => McpToken()
     ..id = m['id'] as int?
     ..userId = m['user_id'] as int
-    ..name = m['name'] as String
-    ..tokenHash = m['token_hash'] as String
+    ..name = switch (m['name']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..tokenHash = switch (m['token_hash']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..lastUsedAt = _lastUsedAtCast.get(m['last_used_at'])
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
@@ -111,6 +120,12 @@ class McpTokenGenerator extends Model<McpToken> implements JsonWritable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'name': String,
+    'token_hash': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     McpToken instance = this as McpToken;
     switch (column) {
@@ -123,10 +138,12 @@ class McpTokenGenerator extends Model<McpToken> implements JsonWritable {
         instance.userId = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.name = value;
         return true;
       case 'token_hash':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.tokenHash = value;
         return true;
@@ -200,5 +217,32 @@ class McpTokenGenerator extends Model<McpToken> implements JsonWritable {
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != McpToken || hide.contains(key)) {
+      return missing;
+    }
+    McpToken instance = this as McpToken;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'user_id':
+        return instance.userId;
+      case 'name':
+        return instance.name;
+      case 'token_hash':
+        return instance.tokenHash;
+      case 'last_used_at':
+        return _lastUsedAtCast.set(instance.lastUsedAt);
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

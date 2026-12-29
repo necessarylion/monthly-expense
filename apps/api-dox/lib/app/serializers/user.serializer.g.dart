@@ -57,6 +57,47 @@ void $writeUserSerializer(UserSerializer serializer, JsonWriter writer) {
 
 /// Writes the map of `convert()` of [UserSerializer].
 void $writeUserSerializer$item(User m, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a226469227b);
+    at += 6;
+    writer.end(at);
+    writer.value(m.id);
+    at = writer.begin();
+    writer.word(at, 0x616265726966222c);
+    writer.word(at + 8, 0x223a226469556573);
+    at += 16;
+    at = writer.putText(at, m.firebaseUid);
+    writer.word(at, 0x6c69616d65222c22);
+    writer.word(at + 8, 0x223a22);
+    at += 11;
+    at = writer.putText(at, m.email);
+    writer.word(at, 0x6c70736964222c22);
+    writer.word(at + 8, 0x3a22656d614e7961);
+    at += 16;
+    writer.end(at);
+    writer.string(m.displayName);
+    at = writer.begin();
+    writer.word(at, 0x556f746f6870222c);
+    writer.word(at + 8, 0x3a226c72);
+    at += 12;
+    writer.end(at);
+    writer.string(m.photoUrl);
+    at = writer.begin();
+    writer.word(at, 0x6361466f7774222c);
+    writer.word(at + 8, 0x6c62616e45726f74);
+    writer.word(at + 16, 0x3a226465);
+    at += 20;
+    {
+      bool $v = m.totpEnabled == true;
+      writer.word(at, $v ? 0x65757274 : 0x65736c6166);
+      at += $v ? 4 : 5;
+    }
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$UserSerializerWriter._idKey);
   writer.value(m.id);
   writer.run(_$UserSerializerWriter._firebaseUidKey);

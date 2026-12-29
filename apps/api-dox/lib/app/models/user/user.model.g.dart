@@ -8,7 +8,7 @@ part of 'user.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class UserGenerator extends Model<User> implements JsonWritable {
+class UserGenerator extends Model<User> implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -61,13 +61,41 @@ class UserGenerator extends Model<User> implements JsonWritable {
   @override
   User fromMap(Map<String, dynamic> m) => User()
     ..id = m['id'] as int?
-    ..firebaseUid = m['firebase_uid'] as String
-    ..email = m['email'] as String
-    ..displayName = m['display_name'] as String?
-    ..photoUrl = m['photo_url'] as String?
-    ..totpSecret = m['totp_secret'] as String?
+    ..firebaseUid = switch (m['firebase_uid']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..email = switch (m['email']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..displayName = switch (m['display_name']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
+    ..photoUrl = switch (m['photo_url']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
+    ..totpSecret = switch (m['totp_secret']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..totpEnabled = _totpEnabledCast.get(m['totp_enabled'])
-    ..accountOrder = m['account_order'] as String?
+    ..accountOrder = switch (m['account_order']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
   @override
@@ -126,6 +154,16 @@ class UserGenerator extends Model<User> implements JsonWritable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'firebase_uid': String,
+    'email': String,
+    'display_name': String,
+    'photo_url': String,
+    'totp_secret': String,
+    'account_order': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     User instance = this as User;
     switch (column) {
@@ -134,22 +172,27 @@ class UserGenerator extends Model<User> implements JsonWritable {
         instance.id = value;
         return true;
       case 'firebase_uid':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.firebaseUid = value;
         return true;
       case 'email':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.email = value;
         return true;
       case 'display_name':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.displayName = value;
         return true;
       case 'photo_url':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.photoUrl = value;
         return true;
       case 'totp_secret':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.totpSecret = value;
         return true;
@@ -158,6 +201,7 @@ class UserGenerator extends Model<User> implements JsonWritable {
         instance.totpEnabled = value;
         return true;
       case 'account_order':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.accountOrder = value;
         return true;
@@ -242,5 +286,38 @@ class UserGenerator extends Model<User> implements JsonWritable {
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != User || hide.contains(key)) {
+      return missing;
+    }
+    User instance = this as User;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'firebase_uid':
+        return instance.firebaseUid;
+      case 'email':
+        return instance.email;
+      case 'display_name':
+        return instance.displayName;
+      case 'photo_url':
+        return instance.photoUrl;
+      case 'totp_secret':
+        return instance.totpSecret;
+      case 'totp_enabled':
+        return _totpEnabledCast.set(instance.totpEnabled);
+      case 'account_order':
+        return instance.accountOrder;
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

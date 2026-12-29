@@ -12,12 +12,19 @@ part of 'account.dto.dart';
 const DtoSchema<CreateAccount> $CreateAccountDto = _$CreateAccountDto();
 
 class _$CreateAccountDto extends DtoSchema<CreateAccount>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$CreateAccountDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
   static final RegExp _r0 = RegExp('^(?:[A-Z]{3})\$');
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'name',
+    'currency',
+    'color',
+    'includeInTotal',
+    'isDefault',
+  ]);
   static final JsonRun _nameKey = JsonRun('{"name":');
   static final JsonRun _currencyKey = JsonRun(',"currency":');
   static final JsonRun _colorKey = JsonRun(',"color":');
@@ -134,6 +141,393 @@ class _$CreateAccountDto extends DtoSchema<CreateAccount>
   }
 
   @override
+  CreateAccount? readObject(JsonBodyReader $reader, DtoState state) {
+    String? name;
+    String? currency;
+    String? color;
+    Object? includeInTotal = undefined;
+    Object? isDefault = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.wordAt($p) == 0x203a22656d616e22) {
+        $p += 8;
+      } else if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a22656d616e22) {
+        $p += 7;
+      } else {
+        break inOrder;
+      }
+      $reader.here = $p;
+      name = _read0($reader, state);
+      $p = $reader.here;
+      $last = 1;
+      if ($reader.wordAt($p) == 0x6e6572727563222c &&
+          $reader.wordAt($p + 4) == 0x3a2279636e657272) {
+        $p += 12;
+      } else if ($reader.wordAt($p) == 0x657272756322202c &&
+          $reader.wordAt($p + 6) == 0x203a2279636e6572) {
+        $p += 14;
+      } else {
+        break inOrder;
+      }
+      $reader.here = $p;
+      currency = _read1($reader, state);
+      $p = $reader.here;
+      $last = 2;
+      if ($reader.wordAt($p) == 0x22726f6c6f63222c &&
+          $reader.wordAt($p + 1) == 0x3a22726f6c6f6322) {
+        $p += 9;
+      } else if ($reader.wordAt($p) == 0x726f6c6f6322202c &&
+          $reader.wordAt($p + 3) == 0x203a22726f6c6f63) {
+        $p += 11;
+      } else {
+        break inOrder;
+      }
+      $reader.here = $p;
+      color = _read2($reader, state);
+      $p = $reader.here;
+      $last = 3;
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x64756c636e69222c &&
+            $reader.wordAt($p + 8) == 0x6c61746f546e4965 &&
+            $reader.wordAt($p + 10) == 0x3a226c61746f546e) {
+          $p += 18;
+        } else if ($reader.wordAt($p) == 0x756c636e6922202c &&
+            $reader.wordAt($p + 8) == 0x61746f546e496564 &&
+            $reader.wordAt($p + 12) == 0x203a226c61746f54) {
+          $p += 20;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.wordAt($p);
+            bool $yes = ($value & 0xffffffff) == 0x65757274;
+            if ($yes || ($value & 0xffffffffff) == 0x65736c6166) {
+              includeInTotal = $yes;
+              $p = $p + ($yes ? 4 : 5);
+            } else {
+              $reader.here = $p;
+              includeInTotal = _read3($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 4;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x616665447369222c &&
+            $reader.wordAt($p + 5) == 0x3a22746c75616665) {
+          $p += 13;
+        } else if ($reader.wordAt($p) == 0x666544736922202c &&
+            $reader.wordAt($p + 7) == 0x203a22746c756166) {
+          $p += 15;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.wordAt($p);
+            bool $yes = ($value & 0xffffffff) == 0x65757274;
+            if ($yes || ($value & 0xffffffffff) == 0x65736c6166) {
+              isDefault = $yes;
+              $p = $p + ($yes ? 4 : 5);
+            } else {
+              $reader.here = $p;
+              isDefault = _read4($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 5;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make(
+        $reader,
+        state,
+        name,
+        currency,
+        color,
+        includeInTotal,
+        isDefault,
+      );
+    }
+    return _readRest(
+      $reader,
+      state,
+      $last,
+      $p,
+      name,
+      currency,
+      color,
+      includeInTotal,
+      isDefault,
+    );
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static CreateAccount? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    String? name,
+    String? currency,
+    String? color,
+    Object? includeInTotal,
+    Object? isDefault,
+  ) {
+    _$CreateAccountDraft $o = _$CreateAccountDraft()
+      ..name = name
+      ..currency = currency
+      ..color = color
+      ..includeInTotal = includeInTotal
+      ..isDefault = isDefault;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a22656d616e22) {
+            int $at = $reader.spaceAt($p + 7);
+            $reader.here = $at;
+            $o.name = _read0($reader, state);
+            $p = $reader.here;
+            $last = 1;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x636e657272756322 &&
+              $reader.wordAt($p + 3) == 0x3a2279636e657272) {
+            int $at = $reader.spaceAt($p + 11);
+            $reader.here = $at;
+            $o.currency = _read1($reader, state);
+            $p = $reader.here;
+            $last = 2;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x3a22726f6c6f6322) {
+            int $at = $reader.spaceAt($p + 8);
+            $reader.here = $at;
+            $o.color = _read2($reader, state);
+            $p = $reader.here;
+            $last = 3;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 3:
+          if ($reader.wordAt($p) == 0x6564756c636e6922 &&
+              $reader.wordAt($p + 8) == 0x226c61746f546e49 &&
+              $reader.wordAt($p + 9) == 0x3a226c61746f546e) {
+            int $at = $reader.spaceAt($p + 17);
+            {
+              int $value = $reader.wordAt($at);
+              bool $yes = ($value & 0xffffffff) == 0x65757274;
+              if ($yes || ($value & 0xffffffffff) == 0x65736c6166) {
+                $o.includeInTotal = $yes;
+                $p = $at + ($yes ? 4 : 5);
+                $last = 4;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.includeInTotal = _read3($reader, state);
+                $p = $reader.here;
+                $last = 4;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 4:
+          if ($reader.wordAt($p) == 0x7561666544736922 &&
+              $reader.wordAt($p + 4) == 0x3a22746c75616665) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.wordAt($at);
+              bool $yes = ($value & 0xffffffff) == 0x65757274;
+              if ($yes || ($value & 0xffffffffff) == 0x65736c6166) {
+                $o.isDefault = $yes;
+                $p = $at + ($yes ? 4 : 5);
+                $last = 5;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.isDefault = _read4($reader, state);
+                $p = $reader.here;
+                $last = 5;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.name = _read0($reader, state);
+        case 1:
+          $o.currency = _read1($reader, state);
+        case 2:
+          $o.color = _read2($reader, state);
+        case 3:
+          $o.includeInTotal = _read3($reader, state);
+        case 4:
+          $o.isDefault = _read4($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make(
+      $reader,
+      state,
+      $o.name,
+      $o.currency,
+      $o.color,
+      $o.includeInTotal,
+      $o.isDefault,
+    );
+  }
+
+  static String _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? name;
+    name = state.string($reader.filled(), path, 'name', _messages, trim: true);
+    if (name == null || name is Undefined) $reader.giveUp();
+
+    return name as String;
+  }
+
+  static String _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? currency;
+    currency = state.string(
+      $reader.filled(),
+      path,
+      'currency',
+      _messages,
+      trim: true,
+      textCase: 2,
+    );
+    if (currency == null || currency is Undefined) $reader.giveUp();
+
+    return currency as String;
+  }
+
+  static String _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? color;
+    color = state.string(
+      $reader.filled(),
+      path,
+      'color',
+      _messages,
+      trim: true,
+    );
+    if (color == null || color is Undefined) $reader.giveUp();
+
+    return color as String;
+  }
+
+  static Object? _read3(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? includeInTotal;
+    includeInTotal = state.boolean(
+      $reader.boolean(),
+      path,
+      'includeInTotal',
+      _messages,
+    );
+
+    return includeInTotal;
+  }
+
+  static Object? _read4(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? isDefault;
+    isDefault = state.boolean($reader.boolean(), path, 'isDefault', _messages);
+
+    return isDefault;
+  }
+
+  @pragma('vm:prefer-inline')
+  static CreateAccount? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? name,
+    Object? currency,
+    Object? color,
+    Object? includeInTotal,
+    Object? isDefault,
+  ) {
+    const List<Object> path = <Object>[];
+    if (name == null) $reader.giveUp();
+    if (currency == null) $reader.giveUp();
+    if (color == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
+    if (name is String) {
+      if (!(name.runes.length >= 1 && name.runes.length <= 50)) {
+        state.fail(
+          path,
+          'name',
+          IssueCodes.lengthBetween,
+          DefaultMessages.lengthBetween,
+          name,
+          params: const <String, Object?>{'min': 1, 'max': 50},
+          messages: _messages,
+        );
+      }
+    }
+    if (currency is String) {
+      if (!(_r0.hasMatch(currency))) {
+        state.fail(
+          path,
+          'currency',
+          IssueCodes.regex,
+          DefaultMessages.regex,
+          currency,
+          message: 'Expected a 3-letter currency code',
+          messages: _messages,
+        );
+      }
+    }
+    if (color is String) {
+      if (!(const HexColor().check(
+        color,
+        state.context(path, 'color', color),
+      ))) {
+        state.failRule(const HexColor(), path, 'color', color, _messages);
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return CreateAccount(
+      name: name as String,
+      currency: currency as String,
+      color: color as String,
+      includeInTotal: includeInTotal is Undefined
+          ? null
+          : includeInTotal as bool?,
+      isDefault: isDefault is Undefined ? null : isDefault as bool?,
+    );
+  }
+
+  @override
   CreateAccount fromMap(Map<String, dynamic> map) {
     return CreateAccount(
       name: map['name'] as String,
@@ -203,6 +597,38 @@ class _$CreateAccountDto extends DtoSchema<CreateAccount>
 
 /// Writes the JSON of [CreateAccount], as `toMap()` gives it.
 void $writeCreateAccount(CreateAccount dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a22656d616e227b);
+    writer.word(at + 8, 0x22);
+    at += 9;
+    at = writer.putText(at, dto.name);
+    writer.word(at, 0x6572727563222c22);
+    writer.word(at + 8, 0x223a2279636e);
+    at += 14;
+    at = writer.putText(at, dto.currency);
+    writer.word(at, 0x726f6c6f63222c22);
+    writer.word(at + 8, 0x223a22);
+    at += 11;
+    at = writer.putText(at, dto.color);
+    writer.word(at, 0x756c636e69222c22);
+    writer.word(at + 8, 0x61746f546e496564);
+    writer.word(at + 16, 0x3a226c);
+    at += 19;
+    writer.end(at);
+    writer.boolean(dto.includeInTotal);
+    at = writer.begin();
+    writer.word(at, 0x616665447369222c);
+    writer.word(at + 8, 0x3a22746c75);
+    at += 13;
+    writer.end(at);
+    writer.boolean(dto.isDefault);
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$CreateAccountDto._nameKey);
   writer.string(dto.name);
   writer.run(_$CreateAccountDto._currencyKey);
@@ -216,16 +642,33 @@ void $writeCreateAccount(CreateAccount dto, JsonWriter writer) {
   writer.run(_$CreateAccountDto._end);
 }
 
+/// The values of a [CreateAccount] while its JSON is read.
+final class _$CreateAccountDraft {
+  String? name;
+  String? currency;
+  String? color;
+  Object? includeInTotal = undefined;
+  Object? isDefault = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [UpdateAccount].
 const DtoSchema<UpdateAccount> $UpdateAccountDto = _$UpdateAccountDto();
 
 class _$UpdateAccountDto extends DtoSchema<UpdateAccount>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$UpdateAccountDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
   static final RegExp _r0 = RegExp('^(?:[A-Z]{3})\$');
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'accountId',
+    'name',
+    'currency',
+    'color',
+    'includeInTotal',
+    'isDefault',
+  ]);
   static final JsonRun _accountIdKey = JsonRun('{"accountId":');
   static final JsonRun _nameKey = JsonRun(',"name":');
   static final JsonRun _currencyKey = JsonRun(',"currency":');
@@ -297,6 +740,477 @@ class _$UpdateAccountDto extends DtoSchema<UpdateAccount>
       _messages,
     );
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (name is String) {
+      if (!(name.runes.length >= 1 && name.runes.length <= 50)) {
+        state.fail(
+          path,
+          'name',
+          IssueCodes.lengthBetween,
+          DefaultMessages.lengthBetween,
+          name,
+          params: const <String, Object?>{'min': 1, 'max': 50},
+          messages: _messages,
+        );
+      }
+    }
+    if (currency is String) {
+      if (!(_r0.hasMatch(currency))) {
+        state.fail(
+          path,
+          'currency',
+          IssueCodes.regex,
+          DefaultMessages.regex,
+          currency,
+          message: 'Expected a 3-letter currency code',
+          messages: _messages,
+        );
+      }
+    }
+    if (color is String) {
+      if (!(const HexColor().check(
+        color,
+        state.context(path, 'color', color),
+      ))) {
+        state.failRule(const HexColor(), path, 'color', color, _messages);
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return UpdateAccount(
+      accountId: accountId is Undefined ? null : accountId as int?,
+      name: name is Undefined ? null : name as String?,
+      currency: currency is Undefined ? null : currency as String?,
+      color: color is Undefined ? null : color as String?,
+      includeInTotal: includeInTotal is Undefined
+          ? null
+          : includeInTotal as bool?,
+      isDefault: isDefault is Undefined ? null : isDefault as bool?,
+    );
+  }
+
+  @override
+  UpdateAccount? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? accountId = undefined;
+    Object? name = undefined;
+    Object? currency = undefined;
+    Object? color = undefined;
+    Object? includeInTotal = undefined;
+    Object? isDefault = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 5) == 0x203a226449746e75) {
+          $p += 13;
+        } else if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+          $p += 12;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              accountId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              accountId = _read0($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 1;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x3a22656d616e222c) {
+          $p += 8;
+        } else if ($reader.wordAt($p) == 0x22656d616e22202c &&
+            $reader.wordAt($p + 2) == 0x203a22656d616e22) {
+          $p += 10;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          name = _read1($reader, state);
+          $p = $reader.here;
+          $last = 2;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x6e6572727563222c &&
+            $reader.wordAt($p + 4) == 0x3a2279636e657272) {
+          $p += 12;
+        } else if ($reader.wordAt($p) == 0x657272756322202c &&
+            $reader.wordAt($p + 6) == 0x203a2279636e6572) {
+          $p += 14;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          currency = _read2($reader, state);
+          $p = $reader.here;
+          $last = 3;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x22726f6c6f63222c &&
+            $reader.wordAt($p + 1) == 0x3a22726f6c6f6322) {
+          $p += 9;
+        } else if ($reader.wordAt($p) == 0x726f6c6f6322202c &&
+            $reader.wordAt($p + 3) == 0x203a22726f6c6f63) {
+          $p += 11;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          color = _read3($reader, state);
+          $p = $reader.here;
+          $last = 4;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x64756c636e69222c &&
+            $reader.wordAt($p + 8) == 0x6c61746f546e4965 &&
+            $reader.wordAt($p + 10) == 0x3a226c61746f546e) {
+          $p += 18;
+        } else if ($reader.wordAt($p) == 0x756c636e6922202c &&
+            $reader.wordAt($p + 8) == 0x61746f546e496564 &&
+            $reader.wordAt($p + 12) == 0x203a226c61746f54) {
+          $p += 20;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.wordAt($p);
+            bool $yes = ($value & 0xffffffff) == 0x65757274;
+            if ($yes || ($value & 0xffffffffff) == 0x65736c6166) {
+              includeInTotal = $yes;
+              $p = $p + ($yes ? 4 : 5);
+            } else {
+              $reader.here = $p;
+              includeInTotal = _read4($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 5;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x616665447369222c &&
+            $reader.wordAt($p + 5) == 0x3a22746c75616665) {
+          $p += 13;
+        } else if ($reader.wordAt($p) == 0x666544736922202c &&
+            $reader.wordAt($p + 7) == 0x203a22746c756166) {
+          $p += 15;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.wordAt($p);
+            bool $yes = ($value & 0xffffffff) == 0x65757274;
+            if ($yes || ($value & 0xffffffffff) == 0x65736c6166) {
+              isDefault = $yes;
+              $p = $p + ($yes ? 4 : 5);
+            } else {
+              $reader.here = $p;
+              isDefault = _read5($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 6;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make(
+        $reader,
+        state,
+        accountId,
+        name,
+        currency,
+        color,
+        includeInTotal,
+        isDefault,
+      );
+    }
+    return _readRest(
+      $reader,
+      state,
+      $last,
+      $p,
+      accountId,
+      name,
+      currency,
+      color,
+      includeInTotal,
+      isDefault,
+    );
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static UpdateAccount? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? accountId,
+    Object? name,
+    Object? currency,
+    Object? color,
+    Object? includeInTotal,
+    Object? isDefault,
+  ) {
+    _$UpdateAccountDraft $o = _$UpdateAccountDraft()
+      ..accountId = accountId
+      ..name = name
+      ..currency = currency
+      ..color = color
+      ..includeInTotal = includeInTotal
+      ..isDefault = isDefault;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.accountId = _read0($reader, state);
+                $p = $reader.here;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a22656d616e22) {
+            int $at = $reader.spaceAt($p + 7);
+            $reader.here = $at;
+            $o.name = _read1($reader, state);
+            $p = $reader.here;
+            $last = 2;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x636e657272756322 &&
+              $reader.wordAt($p + 3) == 0x3a2279636e657272) {
+            int $at = $reader.spaceAt($p + 11);
+            $reader.here = $at;
+            $o.currency = _read2($reader, state);
+            $p = $reader.here;
+            $last = 3;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 3:
+          if ($reader.wordAt($p) == 0x3a22726f6c6f6322) {
+            int $at = $reader.spaceAt($p + 8);
+            $reader.here = $at;
+            $o.color = _read3($reader, state);
+            $p = $reader.here;
+            $last = 4;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 4:
+          if ($reader.wordAt($p) == 0x6564756c636e6922 &&
+              $reader.wordAt($p + 8) == 0x226c61746f546e49 &&
+              $reader.wordAt($p + 9) == 0x3a226c61746f546e) {
+            int $at = $reader.spaceAt($p + 17);
+            {
+              int $value = $reader.wordAt($at);
+              bool $yes = ($value & 0xffffffff) == 0x65757274;
+              if ($yes || ($value & 0xffffffffff) == 0x65736c6166) {
+                $o.includeInTotal = $yes;
+                $p = $at + ($yes ? 4 : 5);
+                $last = 5;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.includeInTotal = _read4($reader, state);
+                $p = $reader.here;
+                $last = 5;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 5:
+          if ($reader.wordAt($p) == 0x7561666544736922 &&
+              $reader.wordAt($p + 4) == 0x3a22746c75616665) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.wordAt($at);
+              bool $yes = ($value & 0xffffffff) == 0x65757274;
+              if ($yes || ($value & 0xffffffffff) == 0x65736c6166) {
+                $o.isDefault = $yes;
+                $p = $at + ($yes ? 4 : 5);
+                $last = 6;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.isDefault = _read5($reader, state);
+                $p = $reader.here;
+                $last = 6;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.accountId = _read0($reader, state);
+        case 1:
+          $o.name = _read1($reader, state);
+        case 2:
+          $o.currency = _read2($reader, state);
+        case 3:
+          $o.color = _read3($reader, state);
+        case 4:
+          $o.includeInTotal = _read4($reader, state);
+        case 5:
+          $o.isDefault = _read5($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make(
+      $reader,
+      state,
+      $o.accountId,
+      $o.name,
+      $o.currency,
+      $o.color,
+      $o.includeInTotal,
+      $o.isDefault,
+    );
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+
+    return accountId;
+  }
+
+  static Object? _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? name;
+    name = state.string($reader.filled(), path, 'name', _messages, trim: true);
+
+    return name;
+  }
+
+  static Object? _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? currency;
+    currency = state.string(
+      $reader.filled(),
+      path,
+      'currency',
+      _messages,
+      trim: true,
+      textCase: 2,
+    );
+
+    return currency;
+  }
+
+  static Object? _read3(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? color;
+    color = state.string(
+      $reader.filled(),
+      path,
+      'color',
+      _messages,
+      trim: true,
+    );
+
+    return color;
+  }
+
+  static Object? _read4(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? includeInTotal;
+    includeInTotal = state.boolean(
+      $reader.boolean(),
+      path,
+      'includeInTotal',
+      _messages,
+    );
+
+    return includeInTotal;
+  }
+
+  static Object? _read5(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? isDefault;
+    isDefault = state.boolean($reader.boolean(), path, 'isDefault', _messages);
+
+    return isDefault;
+  }
+
+  @pragma('vm:prefer-inline')
+  static UpdateAccount? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? accountId,
+    Object? name,
+    Object? currency,
+    Object? color,
+    Object? includeInTotal,
+    Object? isDefault,
+  ) {
+    const List<Object> path = <Object>[];
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (accountId is int) {
       if (!(accountId > 0)) {
         state.fail(
@@ -436,6 +1350,49 @@ class _$UpdateAccountDto extends DtoSchema<UpdateAccount>
 
 /// Writes the JSON of [UpdateAccount], as `toMap()` gives it.
 void $writeUpdateAccount(UpdateAccount dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x6e756f636361227b);
+    writer.word(at + 8, 0x3a22644974);
+    at += 13;
+    writer.end(at);
+    writer.integer(dto.accountId);
+    at = writer.begin();
+    writer.word(at, 0x3a22656d616e222c);
+    at += 8;
+    writer.end(at);
+    writer.string(dto.name);
+    at = writer.begin();
+    writer.word(at, 0x6e6572727563222c);
+    writer.word(at + 8, 0x3a227963);
+    at += 12;
+    writer.end(at);
+    writer.string(dto.currency);
+    at = writer.begin();
+    writer.word(at, 0x22726f6c6f63222c);
+    writer.word(at + 8, 0x3a);
+    at += 9;
+    writer.end(at);
+    writer.string(dto.color);
+    at = writer.begin();
+    writer.word(at, 0x64756c636e69222c);
+    writer.word(at + 8, 0x6c61746f546e4965);
+    writer.word(at + 16, 0x3a22);
+    at += 18;
+    writer.end(at);
+    writer.boolean(dto.includeInTotal);
+    at = writer.begin();
+    writer.word(at, 0x616665447369222c);
+    writer.word(at + 8, 0x3a22746c75);
+    at += 13;
+    writer.end(at);
+    writer.boolean(dto.isDefault);
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$UpdateAccountDto._accountIdKey);
   writer.integer(dto.accountId);
   writer.run(_$UpdateAccountDto._nameKey);
@@ -451,15 +1408,31 @@ void $writeUpdateAccount(UpdateAccount dto, JsonWriter writer) {
   writer.run(_$UpdateAccountDto._end);
 }
 
+/// The values of a [UpdateAccount] while its JSON is read.
+final class _$UpdateAccountDraft {
+  Object? accountId = undefined;
+  Object? name = undefined;
+  Object? currency = undefined;
+  Object? color = undefined;
+  Object? includeInTotal = undefined;
+  Object? isDefault = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [CreateEntry].
 const DtoSchema<CreateEntry> $CreateEntryDto = _$CreateEntryDto();
 
 class _$CreateEntryDto extends DtoSchema<CreateEntry>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$CreateEntryDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'accountId',
+    'amount',
+    'occurredOn',
+    'note',
+  ]);
   static final JsonRun _accountIdKey = JsonRun('{"accountId":');
   static final JsonRun _amountKey = JsonRun(',"amount":');
   static final JsonRun _occurredOnKey = JsonRun(',"occurredOn":');
@@ -516,6 +1489,331 @@ class _$CreateEntryDto extends DtoSchema<CreateEntry>
       trim: true,
     );
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (amount is num) {
+      if (!(amount >= -10000000)) {
+        state.fail(
+          path,
+          'amount',
+          IssueCodes.min,
+          DefaultMessages.min,
+          amount,
+          params: const <String, Object?>{'min': -10000000},
+          messages: _messages,
+        );
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
+          'amount',
+          IssueCodes.max,
+          DefaultMessages.max,
+          amount,
+          params: const <String, Object?>{'max': 10000000},
+          messages: _messages,
+        );
+      }
+    }
+    if (occurredOn is String) {
+      if (!(const DateFormatted('Y-m-d')
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
+      }
+    }
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
+          'note',
+          IssueCodes.maxLength,
+          DefaultMessages.maxLength,
+          note,
+          params: const <String, Object?>{'max': 500},
+          messages: _messages,
+        );
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return CreateEntry(
+      accountId: accountId is Undefined ? null : accountId as int?,
+      amount: amount as num,
+      occurredOn: occurredOn as String,
+      note: note is Undefined ? null : note as String?,
+    );
+  }
+
+  @override
+  CreateEntry? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? accountId = undefined;
+    num? amount;
+    String? occurredOn;
+    Object? note = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 5) == 0x203a226449746e75) {
+          $p += 13;
+        } else if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+          $p += 12;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              accountId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              accountId = _read0($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 1;
+        }
+      }
+      if ($reader.wordAt($p) == 0x746e756f6d61222c &&
+          $reader.wordAt($p + 2) == 0x3a22746e756f6d61) {
+        $p += 10;
+      } else if ($reader.wordAt($p) == 0x6e756f6d6122202c &&
+          $reader.wordAt($p + 4) == 0x203a22746e756f6d) {
+        $p += 12;
+      } else {
+        break inOrder;
+      }
+      $reader.here = $p;
+      amount = _read1($reader, state);
+      $p = $reader.here;
+      $last = 2;
+      if ($reader.wordAt($p) == 0x72727563636f222c &&
+          $reader.wordAt($p + 6) == 0x3a226e4f64657272) {
+        $p += 14;
+      } else if ($reader.wordAt($p) == 0x727563636f22202c &&
+          $reader.wordAt($p + 8) == 0x203a226e4f646572) {
+        $p += 16;
+      } else {
+        break inOrder;
+      }
+      if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+        occurredOn = $reader.textAt($p + 1);
+        $p = $reader.to;
+      } else {
+        $reader.here = $p;
+        occurredOn = _read2($reader, state);
+        $p = $reader.here;
+      }
+      $last = 3;
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x3a2265746f6e222c) {
+          $p += 8;
+        } else if ($reader.wordAt($p) == 0x2265746f6e22202c &&
+            $reader.wordAt($p + 2) == 0x203a2265746f6e22) {
+          $p += 10;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          note = _read3($reader, state);
+          $p = $reader.here;
+          $last = 4;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, accountId, amount, occurredOn, note);
+    }
+    return _readRest(
+      $reader,
+      state,
+      $last,
+      $p,
+      accountId,
+      amount,
+      occurredOn,
+      note,
+    );
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static CreateEntry? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? accountId,
+    num? amount,
+    String? occurredOn,
+    Object? note,
+  ) {
+    _$CreateEntryDraft $o = _$CreateEntryDraft()
+      ..accountId = accountId
+      ..amount = amount
+      ..occurredOn = occurredOn
+      ..note = note;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.accountId = _read0($reader, state);
+                $p = $reader.here;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x22746e756f6d6122 &&
+              $reader.wordAt($p + 1) == 0x3a22746e756f6d61) {
+            int $at = $reader.spaceAt($p + 9);
+            $reader.here = $at;
+            $o.amount = _read1($reader, state);
+            $p = $reader.here;
+            $last = 2;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x6572727563636f22 &&
+              $reader.wordAt($p + 5) == 0x3a226e4f64657272) {
+            int $at = $reader.spaceAt($p + 13);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.occurredOn = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 3;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
+        case 3:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a2265746f6e22) {
+            int $at = $reader.spaceAt($p + 7);
+            $reader.here = $at;
+            $o.note = _read3($reader, state);
+            $p = $reader.here;
+            $last = 4;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.accountId = _read0($reader, state);
+        case 1:
+          $o.amount = _read1($reader, state);
+        case 2:
+          $o.occurredOn = _read2($reader, state);
+        case 3:
+          $o.note = _read3($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make(
+      $reader,
+      state,
+      $o.accountId,
+      $o.amount,
+      $o.occurredOn,
+      $o.note,
+    );
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+
+    return accountId;
+  }
+
+  static num _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? amount;
+    amount = state.number($reader.number(), path, 'amount', _messages);
+    if (amount == null || amount is Undefined) $reader.giveUp();
+
+    return amount as num;
+  }
+
+  static String _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? occurredOn;
+    occurredOn = state.string($reader.filled(), path, 'occurredOn', _messages);
+    if (occurredOn == null || occurredOn is Undefined) $reader.giveUp();
+
+    return occurredOn as String;
+  }
+
+  static Object? _read3(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? note;
+    note = state.string($reader.filled(), path, 'note', _messages, trim: true);
+
+    return note;
+  }
+
+  @pragma('vm:prefer-inline')
+  static CreateEntry? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? accountId,
+    Object? amount,
+    Object? occurredOn,
+    Object? note,
+  ) {
+    const List<Object> path = <Object>[];
+    if (amount == null) $reader.giveUp();
+    if (occurredOn == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (accountId is int) {
       if (!(accountId > 0)) {
         state.fail(
@@ -651,6 +1949,35 @@ class _$CreateEntryDto extends DtoSchema<CreateEntry>
 
 /// Writes the JSON of [CreateEntry], as `toMap()` gives it.
 void $writeCreateEntry(CreateEntry dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x6e756f636361227b);
+    writer.word(at + 8, 0x3a22644974);
+    at += 13;
+    writer.end(at);
+    writer.integer(dto.accountId);
+    at = writer.begin();
+    writer.word(at, 0x746e756f6d61222c);
+    writer.word(at + 8, 0x3a22);
+    at += 10;
+    writer.end(at);
+    writer.value(dto.amount);
+    at = writer.begin();
+    writer.word(at, 0x72727563636f222c);
+    writer.word(at + 8, 0x223a226e4f6465);
+    at += 15;
+    at = writer.putText(at, dto.occurredOn);
+    writer.word(at, 0x2265746f6e222c22);
+    writer.word(at + 8, 0x3a);
+    at += 9;
+    writer.end(at);
+    writer.string(dto.note);
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$CreateEntryDto._accountIdKey);
   writer.integer(dto.accountId);
   writer.run(_$CreateEntryDto._amountKey);
@@ -662,14 +1989,31 @@ void $writeCreateEntry(CreateEntry dto, JsonWriter writer) {
   writer.run(_$CreateEntryDto._end);
 }
 
+/// The values of a [CreateEntry] while its JSON is read.
+final class _$CreateEntryDraft {
+  Object? accountId = undefined;
+  num? amount;
+  String? occurredOn;
+  Object? note = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [UpdateEntry].
 const DtoSchema<UpdateEntry> $UpdateEntryDto = _$UpdateEntryDto();
 
 class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$UpdateEntryDto();
 
   static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'accountId',
+    'entryId',
+    'toAccountId',
+    'amount',
+    'occurredOn',
+    'note',
+  ]);
 
   @override
   Type get type => UpdateEntry;
@@ -731,6 +2075,514 @@ class _$UpdateEntryDto extends DtoSchema<UpdateEntry>
       trim: true,
     );
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (entryId is int) {
+      if (!(entryId > 0)) {
+        state.fail(
+          path,
+          'entryId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          entryId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (toAccountId is int) {
+      if (!(toAccountId > 0)) {
+        state.fail(
+          path,
+          'toAccountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          toAccountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (amount is num) {
+      if (!(amount >= -10000000)) {
+        state.fail(
+          path,
+          'amount',
+          IssueCodes.min,
+          DefaultMessages.min,
+          amount,
+          params: const <String, Object?>{'min': -10000000},
+          messages: _messages,
+        );
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
+          'amount',
+          IssueCodes.max,
+          DefaultMessages.max,
+          amount,
+          params: const <String, Object?>{'max': 10000000},
+          messages: _messages,
+        );
+      }
+    }
+    if (occurredOn is String) {
+      if (!(const DateFormatted('Y-m-d')
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
+      }
+    }
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
+          'note',
+          IssueCodes.maxLength,
+          DefaultMessages.maxLength,
+          note,
+          params: const <String, Object?>{'max': 500},
+          messages: _messages,
+        );
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return UpdateEntry(
+      accountId: accountId is Undefined ? null : accountId as int?,
+      entryId: entryId is Undefined ? null : entryId as int?,
+      toAccountId: toAccountId is Undefined ? null : toAccountId as int?,
+      amount: amount is Undefined ? null : amount as num?,
+      occurredOn: occurredOn is Undefined ? null : occurredOn as String?,
+      note: note is Undefined
+          ? const Maybe<String?>.missing()
+          : Maybe<String?>(note as String?),
+    );
+  }
+
+  @override
+  UpdateEntry? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? accountId = undefined;
+    Object? entryId = undefined;
+    Object? toAccountId = undefined;
+    Object? amount = undefined;
+    Object? occurredOn = undefined;
+    Object? note = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 5) == 0x203a226449746e75) {
+          $p += 13;
+        } else if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+          $p += 12;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              accountId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              accountId = _read0($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 1;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x497972746e65222c &&
+            $reader.wordAt($p + 3) == 0x3a2264497972746e) {
+          $p += 11;
+        } else if ($reader.wordAt($p) == 0x7972746e6522202c &&
+            $reader.wordAt($p + 5) == 0x203a226449797274) {
+          $p += 13;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              entryId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              entryId = _read1($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 2;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x6f6363416f74222c &&
+            $reader.wordAt($p + 7) == 0x3a226449746e756f) {
+          $p += 15;
+        } else if ($reader.wordAt($p) == 0x6363416f7422202c &&
+            $reader.wordAt($p + 8) == 0x3a226449746e756f &&
+            $reader.wordAt($p + 9) == 0x203a226449746e75) {
+          $p += 17;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              toAccountId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              toAccountId = _read2($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 3;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x746e756f6d61222c &&
+            $reader.wordAt($p + 2) == 0x3a22746e756f6d61) {
+          $p += 10;
+        } else if ($reader.wordAt($p) == 0x6e756f6d6122202c &&
+            $reader.wordAt($p + 4) == 0x203a22746e756f6d) {
+          $p += 12;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          amount = _read3($reader, state);
+          $p = $reader.here;
+          $last = 4;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x72727563636f222c &&
+            $reader.wordAt($p + 6) == 0x3a226e4f64657272) {
+          $p += 14;
+        } else if ($reader.wordAt($p) == 0x727563636f22202c &&
+            $reader.wordAt($p + 8) == 0x203a226e4f646572) {
+          $p += 16;
+        }
+        if ($p != $key) {
+          if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+            occurredOn = $reader.textAt($p + 1);
+            $p = $reader.to;
+          } else {
+            $reader.here = $p;
+            occurredOn = _read4($reader, state);
+            $p = $reader.here;
+          }
+          $last = 5;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x3a2265746f6e222c) {
+          $p += 8;
+        } else if ($reader.wordAt($p) == 0x2265746f6e22202c &&
+            $reader.wordAt($p + 2) == 0x203a2265746f6e22) {
+          $p += 10;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          note = _read5($reader, state);
+          $p = $reader.here;
+          $last = 6;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make(
+        $reader,
+        state,
+        accountId,
+        entryId,
+        toAccountId,
+        amount,
+        occurredOn,
+        note,
+      );
+    }
+    return _readRest(
+      $reader,
+      state,
+      $last,
+      $p,
+      accountId,
+      entryId,
+      toAccountId,
+      amount,
+      occurredOn,
+      note,
+    );
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static UpdateEntry? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? accountId,
+    Object? entryId,
+    Object? toAccountId,
+    Object? amount,
+    Object? occurredOn,
+    Object? note,
+  ) {
+    _$UpdateEntryDraft $o = _$UpdateEntryDraft()
+      ..accountId = accountId
+      ..entryId = entryId
+      ..toAccountId = toAccountId
+      ..amount = amount
+      ..occurredOn = occurredOn
+      ..note = note;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.accountId = _read0($reader, state);
+                $p = $reader.here;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x64497972746e6522 &&
+              $reader.wordAt($p + 2) == 0x3a2264497972746e) {
+            int $at = $reader.spaceAt($p + 10);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.entryId = $value;
+                $p = $reader.to;
+                $last = 2;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.entryId = _read1($reader, state);
+                $p = $reader.here;
+                $last = 2;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x756f6363416f7422 &&
+              $reader.wordAt($p + 6) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 14);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.toAccountId = $value;
+                $p = $reader.to;
+                $last = 3;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.toAccountId = _read2($reader, state);
+                $p = $reader.here;
+                $last = 3;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 3:
+          if ($reader.wordAt($p) == 0x22746e756f6d6122 &&
+              $reader.wordAt($p + 1) == 0x3a22746e756f6d61) {
+            int $at = $reader.spaceAt($p + 9);
+            $reader.here = $at;
+            $o.amount = _read3($reader, state);
+            $p = $reader.here;
+            $last = 4;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 4:
+          if ($reader.wordAt($p) == 0x6572727563636f22 &&
+              $reader.wordAt($p + 5) == 0x3a226e4f64657272) {
+            int $at = $reader.spaceAt($p + 13);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.occurredOn = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 5;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            } else {
+              $reader.here = $at;
+              $o.occurredOn = _read4($reader, state);
+              $p = $reader.here;
+              $last = 5;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
+        case 5:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a2265746f6e22) {
+            int $at = $reader.spaceAt($p + 7);
+            $reader.here = $at;
+            $o.note = _read5($reader, state);
+            $p = $reader.here;
+            $last = 6;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.accountId = _read0($reader, state);
+        case 1:
+          $o.entryId = _read1($reader, state);
+        case 2:
+          $o.toAccountId = _read2($reader, state);
+        case 3:
+          $o.amount = _read3($reader, state);
+        case 4:
+          $o.occurredOn = _read4($reader, state);
+        case 5:
+          $o.note = _read5($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make(
+      $reader,
+      state,
+      $o.accountId,
+      $o.entryId,
+      $o.toAccountId,
+      $o.amount,
+      $o.occurredOn,
+      $o.note,
+    );
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+
+    return accountId;
+  }
+
+  static Object? _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? entryId;
+    entryId = state.integer($reader.integer(), path, 'entryId', _messages);
+
+    return entryId;
+  }
+
+  static Object? _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? toAccountId;
+    toAccountId = state.integer(
+      $reader.integer(),
+      path,
+      'toAccountId',
+      _messages,
+    );
+
+    return toAccountId;
+  }
+
+  static Object? _read3(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? amount;
+    amount = state.number($reader.number(), path, 'amount', _messages);
+
+    return amount;
+  }
+
+  static Object? _read4(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? occurredOn;
+    occurredOn = state.string($reader.filled(), path, 'occurredOn', _messages);
+
+    return occurredOn;
+  }
+
+  static Object? _read5(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? note;
+    note = state.string($reader.filled(), path, 'note', _messages, trim: true);
+
+    return note;
+  }
+
+  @pragma('vm:prefer-inline')
+  static UpdateEntry? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? accountId,
+    Object? entryId,
+    Object? toAccountId,
+    Object? amount,
+    Object? occurredOn,
+    Object? note,
+  ) {
+    const List<Object> path = <Object>[];
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (accountId is int) {
       if (!(accountId > 0)) {
         state.fail(
@@ -936,15 +2788,26 @@ void $writeUpdateEntry(UpdateEntry dto, JsonWriter writer) {
   writer.endObject();
 }
 
+/// The values of a [UpdateEntry] while its JSON is read.
+final class _$UpdateEntryDraft {
+  Object? accountId = undefined;
+  Object? entryId = undefined;
+  Object? toAccountId = undefined;
+  Object? amount = undefined;
+  Object? occurredOn = undefined;
+  Object? note = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [SetAccountOrder].
 const DtoSchema<SetAccountOrder> $SetAccountOrderDto = _$SetAccountOrderDto();
 
 class _$SetAccountOrderDto extends DtoSchema<SetAccountOrder>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$SetAccountOrderDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>['ids']);
   static final JsonRun _idsKey = JsonRun('{"ids":[');
   static final JsonRun _end = JsonRun(']}');
 
@@ -990,6 +2853,102 @@ class _$SetAccountOrderDto extends DtoSchema<SetAccountOrder>
   }
 
   @override
+  SetAccountOrder? readObject(JsonBodyReader $reader, DtoState state) {
+    List<int>? ids;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if (($reader.wordAt($p) & 0xffffffffffffff) == 0x203a2273646922) {
+        $p += 7;
+      } else if (($reader.wordAt($p) & 0xffffffffffff) == 0x3a2273646922) {
+        $p += 6;
+      } else {
+        break inOrder;
+      }
+      $reader.here = $p;
+      ids = _read0($reader, state);
+      $p = $reader.here;
+      $last = 1;
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, ids);
+    }
+    return _readRest($reader, state, $last, $p, ids);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static SetAccountOrder? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    List<int>? ids,
+  ) {
+    _$SetAccountOrderDraft $o = _$SetAccountOrderDraft()..ids = ids;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if (($reader.wordAt($p) & 0xffffffffffff) == 0x3a2273646922) {
+            int $at = $reader.spaceAt($p + 6);
+            $reader.here = $at;
+            $o.ids = _read0($reader, state);
+            $p = $reader.here;
+            $last = 1;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.ids = _read0($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.ids);
+  }
+
+  static List<int> _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? ids;
+    if ($reader.startList()) {
+      List<int> o0 = <int>[];
+      for (bool k0 = $reader.firstItem(); k0; k0 = $reader.nextItem()) {
+        Object? x0;
+        x0 = state.integer($reader.integer(), path, 0, _messages);
+        if (x0 == null || x0 is Undefined) $reader.giveUp();
+        o0.add(x0 as int);
+      }
+      ids = o0;
+    } else {
+      ids = null;
+    }
+    if (ids == null || ids is Undefined) $reader.giveUp();
+
+    return ids as List<int>;
+  }
+
+  @pragma('vm:prefer-inline')
+  static SetAccountOrder? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? ids,
+  ) {
+    if (ids == null || state.emptyList(ids)) $reader.giveUp();
+    $reader.end();
+    return SetAccountOrder(ids: ids as List<int>);
+  }
+
+  @override
   SetAccountOrder fromMap(Map<String, dynamic> map) {
     return SetAccountOrder(
       ids: <int>[
@@ -1025,6 +2984,27 @@ class _$SetAccountOrderDto extends DtoSchema<SetAccountOrder>
 
 /// Writes the JSON of [SetAccountOrder], as `toMap()` gives it.
 void $writeSetAccountOrder(SetAccountOrder dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x5b3a22736469227b);
+    at += 8;
+    {
+      List<int> ids = dto.ids;
+      for (int i = 0; i < ids.length; i++) {
+        writer.room(at);
+        if (i > 0) {
+          writer.word(at, 0x2c);
+          at += 1;
+        }
+        at = writer.putInt(at, ids[i]);
+      }
+    }
+    writer.room(at);
+    writer.word(at, 0x7d5d);
+    at += 2;
+    writer.end(at);
+    return;
+  }
   writer.run(_$SetAccountOrderDto._idsKey);
   {
     List<int> ids = dto.ids;
@@ -1036,14 +3016,28 @@ void $writeSetAccountOrder(SetAccountOrder dto, JsonWriter writer) {
   writer.run(_$SetAccountOrderDto._end);
 }
 
+/// The values of a [SetAccountOrder] while its JSON is read.
+final class _$SetAccountOrderDraft {
+  List<int>? ids;
+}
+
 /// The checks, the converter and the JSON Schema of [Transfer].
 const DtoSchema<Transfer> $TransferDto = _$TransferDto();
 
-class _$TransferDto extends DtoSchema<Transfer> implements JsonObjectWriter {
+class _$TransferDto extends DtoSchema<Transfer>
+    implements JsonObjectWriter, JsonObjectReader {
   const _$TransferDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'fromAccountId',
+    'toAccountId',
+    'amount',
+    'toAmount',
+    'occurredOn',
+    'note',
+  ]);
   static final JsonRun _fromAccountIdKey = JsonRun('{"fromAccountId":');
   static final JsonRun _toAccountIdKey = JsonRun(',"toAccountId":');
   static final JsonRun _amountKey = JsonRun(',"amount":');
@@ -1120,6 +3114,479 @@ class _$TransferDto extends DtoSchema<Transfer> implements JsonObjectWriter {
       trim: true,
     );
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (fromAccountId is int) {
+      if (!(fromAccountId > 0)) {
+        state.fail(
+          path,
+          'fromAccountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          fromAccountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (toAccountId is int) {
+      if (!(toAccountId > 0)) {
+        state.fail(
+          path,
+          'toAccountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          toAccountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (amount is num) {
+      if (!(amount >= 0.01)) {
+        state.fail(
+          path,
+          'amount',
+          IssueCodes.min,
+          DefaultMessages.min,
+          amount,
+          params: const <String, Object?>{'min': 0.01},
+          messages: _messages,
+        );
+      } else if (!(amount <= 10000000)) {
+        state.fail(
+          path,
+          'amount',
+          IssueCodes.max,
+          DefaultMessages.max,
+          amount,
+          params: const <String, Object?>{'max': 10000000},
+          messages: _messages,
+        );
+      }
+    }
+    if (toAmount is num) {
+      if (!(toAmount >= 0.01)) {
+        state.fail(
+          path,
+          'toAmount',
+          IssueCodes.min,
+          DefaultMessages.min,
+          toAmount,
+          params: const <String, Object?>{'min': 0.01},
+          messages: _messages,
+        );
+      } else if (!(toAmount <= 10000000)) {
+        state.fail(
+          path,
+          'toAmount',
+          IssueCodes.max,
+          DefaultMessages.max,
+          toAmount,
+          params: const <String, Object?>{'max': 10000000},
+          messages: _messages,
+        );
+      }
+    }
+    if (occurredOn is String) {
+      if (!(const DateFormatted('Y-m-d')
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
+      }
+    }
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
+          'note',
+          IssueCodes.maxLength,
+          DefaultMessages.maxLength,
+          note,
+          params: const <String, Object?>{'max': 500},
+          messages: _messages,
+        );
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return Transfer(
+      fromAccountId: fromAccountId as int,
+      toAccountId: toAccountId as int,
+      amount: amount as num,
+      toAmount: toAmount is Undefined ? null : toAmount as num?,
+      occurredOn: occurredOn as String,
+      note: note is Undefined ? null : note as String?,
+    );
+  }
+
+  @override
+  Transfer? readObject(JsonBodyReader $reader, DtoState state) {
+    int? fromAccountId;
+    int? toAccountId;
+    num? amount;
+    Object? toAmount = undefined;
+    String? occurredOn;
+    Object? note = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.wordAt($p) == 0x6363416d6f726622 &&
+          $reader.wordAt($p + 8) == 0x3a226449746e756f &&
+          $reader.wordAt($p + 9) == 0x203a226449746e75) {
+        $p += 17;
+      } else if ($reader.wordAt($p) == 0x6363416d6f726622 &&
+          $reader.wordAt($p + 8) == 0x3a226449746e756f) {
+        $p += 16;
+      } else {
+        break inOrder;
+      }
+      {
+        int $value = $reader.integerAt($p);
+        if ($reader.to != 0) {
+          fromAccountId = $value;
+          $p = $reader.to;
+        } else {
+          $reader.here = $p;
+          fromAccountId = _read0($reader, state);
+          $p = $reader.here;
+        }
+      }
+      $last = 1;
+      if ($reader.wordAt($p) == 0x6f6363416f74222c &&
+          $reader.wordAt($p + 7) == 0x3a226449746e756f) {
+        $p += 15;
+      } else if ($reader.wordAt($p) == 0x6363416f7422202c &&
+          $reader.wordAt($p + 8) == 0x3a226449746e756f &&
+          $reader.wordAt($p + 9) == 0x203a226449746e75) {
+        $p += 17;
+      } else {
+        break inOrder;
+      }
+      {
+        int $value = $reader.integerAt($p);
+        if ($reader.to != 0) {
+          toAccountId = $value;
+          $p = $reader.to;
+        } else {
+          $reader.here = $p;
+          toAccountId = _read1($reader, state);
+          $p = $reader.here;
+        }
+      }
+      $last = 2;
+      if ($reader.wordAt($p) == 0x746e756f6d61222c &&
+          $reader.wordAt($p + 2) == 0x3a22746e756f6d61) {
+        $p += 10;
+      } else if ($reader.wordAt($p) == 0x6e756f6d6122202c &&
+          $reader.wordAt($p + 4) == 0x203a22746e756f6d) {
+        $p += 12;
+      } else {
+        break inOrder;
+      }
+      $reader.here = $p;
+      amount = _read2($reader, state);
+      $p = $reader.here;
+      $last = 3;
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x756f6d416f74222c &&
+            $reader.wordAt($p + 4) == 0x3a22746e756f6d41) {
+          $p += 12;
+        } else if ($reader.wordAt($p) == 0x6f6d416f7422202c &&
+            $reader.wordAt($p + 6) == 0x203a22746e756f6d) {
+          $p += 14;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          toAmount = _read3($reader, state);
+          $p = $reader.here;
+          $last = 4;
+        }
+      }
+      if ($reader.wordAt($p) == 0x72727563636f222c &&
+          $reader.wordAt($p + 6) == 0x3a226e4f64657272) {
+        $p += 14;
+      } else if ($reader.wordAt($p) == 0x727563636f22202c &&
+          $reader.wordAt($p + 8) == 0x203a226e4f646572) {
+        $p += 16;
+      } else {
+        break inOrder;
+      }
+      if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+        occurredOn = $reader.textAt($p + 1);
+        $p = $reader.to;
+      } else {
+        $reader.here = $p;
+        occurredOn = _read4($reader, state);
+        $p = $reader.here;
+      }
+      $last = 5;
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x3a2265746f6e222c) {
+          $p += 8;
+        } else if ($reader.wordAt($p) == 0x2265746f6e22202c &&
+            $reader.wordAt($p + 2) == 0x203a2265746f6e22) {
+          $p += 10;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          note = _read5($reader, state);
+          $p = $reader.here;
+          $last = 6;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make(
+        $reader,
+        state,
+        fromAccountId,
+        toAccountId,
+        amount,
+        toAmount,
+        occurredOn,
+        note,
+      );
+    }
+    return _readRest(
+      $reader,
+      state,
+      $last,
+      $p,
+      fromAccountId,
+      toAccountId,
+      amount,
+      toAmount,
+      occurredOn,
+      note,
+    );
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static Transfer? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    int? fromAccountId,
+    int? toAccountId,
+    num? amount,
+    Object? toAmount,
+    String? occurredOn,
+    Object? note,
+  ) {
+    _$TransferDraft $o = _$TransferDraft()
+      ..fromAccountId = fromAccountId
+      ..toAccountId = toAccountId
+      ..amount = amount
+      ..toAmount = toAmount
+      ..occurredOn = occurredOn
+      ..note = note;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x6363416d6f726622 &&
+              $reader.wordAt($p + 8) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 16);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.fromAccountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x756f6363416f7422 &&
+              $reader.wordAt($p + 6) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 14);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.toAccountId = $value;
+                $p = $reader.to;
+                $last = 2;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x22746e756f6d6122 &&
+              $reader.wordAt($p + 1) == 0x3a22746e756f6d61) {
+            int $at = $reader.spaceAt($p + 9);
+            $reader.here = $at;
+            $o.amount = _read2($reader, state);
+            $p = $reader.here;
+            $last = 3;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 3:
+          if ($reader.wordAt($p) == 0x6e756f6d416f7422 &&
+              $reader.wordAt($p + 3) == 0x3a22746e756f6d41) {
+            int $at = $reader.spaceAt($p + 11);
+            $reader.here = $at;
+            $o.toAmount = _read3($reader, state);
+            $p = $reader.here;
+            $last = 4;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 4:
+          if ($reader.wordAt($p) == 0x6572727563636f22 &&
+              $reader.wordAt($p + 5) == 0x3a226e4f64657272) {
+            int $at = $reader.spaceAt($p + 13);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.occurredOn = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 5;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
+        case 5:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a2265746f6e22) {
+            int $at = $reader.spaceAt($p + 7);
+            $reader.here = $at;
+            $o.note = _read5($reader, state);
+            $p = $reader.here;
+            $last = 6;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.fromAccountId = _read0($reader, state);
+        case 1:
+          $o.toAccountId = _read1($reader, state);
+        case 2:
+          $o.amount = _read2($reader, state);
+        case 3:
+          $o.toAmount = _read3($reader, state);
+        case 4:
+          $o.occurredOn = _read4($reader, state);
+        case 5:
+          $o.note = _read5($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make(
+      $reader,
+      state,
+      $o.fromAccountId,
+      $o.toAccountId,
+      $o.amount,
+      $o.toAmount,
+      $o.occurredOn,
+      $o.note,
+    );
+  }
+
+  static int _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? fromAccountId;
+    fromAccountId = state.integer(
+      $reader.integer(),
+      path,
+      'fromAccountId',
+      _messages,
+    );
+    if (fromAccountId == null || fromAccountId is Undefined) $reader.giveUp();
+
+    return fromAccountId as int;
+  }
+
+  static int _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? toAccountId;
+    toAccountId = state.integer(
+      $reader.integer(),
+      path,
+      'toAccountId',
+      _messages,
+    );
+    if (toAccountId == null || toAccountId is Undefined) $reader.giveUp();
+
+    return toAccountId as int;
+  }
+
+  static num _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? amount;
+    amount = state.number($reader.number(), path, 'amount', _messages);
+    if (amount == null || amount is Undefined) $reader.giveUp();
+
+    return amount as num;
+  }
+
+  static Object? _read3(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? toAmount;
+    toAmount = state.number($reader.number(), path, 'toAmount', _messages);
+
+    return toAmount;
+  }
+
+  static String _read4(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? occurredOn;
+    occurredOn = state.string($reader.filled(), path, 'occurredOn', _messages);
+    if (occurredOn == null || occurredOn is Undefined) $reader.giveUp();
+
+    return occurredOn as String;
+  }
+
+  static Object? _read5(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? note;
+    note = state.string($reader.filled(), path, 'note', _messages, trim: true);
+
+    return note;
+  }
+
+  @pragma('vm:prefer-inline')
+  static Transfer? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? fromAccountId,
+    Object? toAccountId,
+    Object? amount,
+    Object? toAmount,
+    Object? occurredOn,
+    Object? note,
+  ) {
+    const List<Object> path = <Object>[];
+    if (fromAccountId == null) $reader.giveUp();
+    if (toAccountId == null) $reader.giveUp();
+    if (amount == null) $reader.giveUp();
+    if (occurredOn == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (fromAccountId is int) {
       if (!(fromAccountId > 0)) {
         state.fail(
@@ -1312,6 +3779,44 @@ class _$TransferDto extends DtoSchema<Transfer> implements JsonObjectWriter {
 
 /// Writes the JSON of [Transfer], as `toMap()` gives it.
 void $writeTransfer(Transfer dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x63416d6f7266227b);
+    writer.word(at + 8, 0x226449746e756f63);
+    writer.word(at + 16, 0x3a);
+    at += 17;
+    at = writer.putInt(at, dto.fromAccountId);
+    writer.word(at, 0x6f6363416f74222c);
+    writer.word(at + 8, 0x3a226449746e75);
+    at += 15;
+    at = writer.putInt(at, dto.toAccountId);
+    writer.word(at, 0x746e756f6d61222c);
+    writer.word(at + 8, 0x3a22);
+    at += 10;
+    writer.end(at);
+    writer.value(dto.amount);
+    at = writer.begin();
+    writer.word(at, 0x756f6d416f74222c);
+    writer.word(at + 8, 0x3a22746e);
+    at += 12;
+    writer.end(at);
+    writer.value(dto.toAmount);
+    at = writer.begin();
+    writer.word(at, 0x72727563636f222c);
+    writer.word(at + 8, 0x223a226e4f6465);
+    at += 15;
+    at = writer.putText(at, dto.occurredOn);
+    writer.word(at, 0x2265746f6e222c22);
+    writer.word(at + 8, 0x3a);
+    at += 9;
+    writer.end(at);
+    writer.string(dto.note);
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$TransferDto._fromAccountIdKey);
   writer.integer(dto.fromAccountId);
   writer.run(_$TransferDto._toAccountIdKey);
@@ -1327,15 +3832,31 @@ void $writeTransfer(Transfer dto, JsonWriter writer) {
   writer.run(_$TransferDto._end);
 }
 
+/// The values of a [Transfer] while its JSON is read.
+final class _$TransferDraft {
+  int? fromAccountId;
+  int? toAccountId;
+  num? amount;
+  Object? toAmount = undefined;
+  String? occurredOn;
+  Object? note = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [AdjustBalance].
 const DtoSchema<AdjustBalance> $AdjustBalanceDto = _$AdjustBalanceDto();
 
 class _$AdjustBalanceDto extends DtoSchema<AdjustBalance>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$AdjustBalanceDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'accountId',
+    'balance',
+    'occurredOn',
+    'note',
+  ]);
   static final JsonRun _accountIdKey = JsonRun('{"accountId":');
   static final JsonRun _balanceKey = JsonRun(',"balance":');
   static final JsonRun _occurredOnKey = JsonRun(',"occurredOn":');
@@ -1392,6 +3913,331 @@ class _$AdjustBalanceDto extends DtoSchema<AdjustBalance>
       trim: true,
     );
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (balance is num) {
+      if (!(balance >= -10000000)) {
+        state.fail(
+          path,
+          'balance',
+          IssueCodes.min,
+          DefaultMessages.min,
+          balance,
+          params: const <String, Object?>{'min': -10000000},
+          messages: _messages,
+        );
+      } else if (!(balance <= 10000000)) {
+        state.fail(
+          path,
+          'balance',
+          IssueCodes.max,
+          DefaultMessages.max,
+          balance,
+          params: const <String, Object?>{'max': 10000000},
+          messages: _messages,
+        );
+      }
+    }
+    if (occurredOn is String) {
+      if (!(const DateFormatted('Y-m-d')
+          .check(occurredOn, state.context(path, 'occurredOn', occurredOn)))) {
+        state.failRule(
+          const DateFormatted('Y-m-d'),
+          path,
+          'occurredOn',
+          occurredOn,
+          _messages,
+        );
+      }
+    }
+    if (note is String) {
+      if (!(note.runes.length <= 500)) {
+        state.fail(
+          path,
+          'note',
+          IssueCodes.maxLength,
+          DefaultMessages.maxLength,
+          note,
+          params: const <String, Object?>{'max': 500},
+          messages: _messages,
+        );
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return AdjustBalance(
+      accountId: accountId is Undefined ? null : accountId as int?,
+      balance: balance as num,
+      occurredOn: occurredOn as String,
+      note: note is Undefined ? null : note as String?,
+    );
+  }
+
+  @override
+  AdjustBalance? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? accountId = undefined;
+    num? balance;
+    String? occurredOn;
+    Object? note = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 5) == 0x203a226449746e75) {
+          $p += 13;
+        } else if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+          $p += 12;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              accountId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              accountId = _read0($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 1;
+        }
+      }
+      if ($reader.wordAt($p) == 0x636e616c6162222c &&
+          $reader.wordAt($p + 3) == 0x3a2265636e616c61) {
+        $p += 11;
+      } else if ($reader.wordAt($p) == 0x6e616c616222202c &&
+          $reader.wordAt($p + 5) == 0x203a2265636e616c) {
+        $p += 13;
+      } else {
+        break inOrder;
+      }
+      $reader.here = $p;
+      balance = _read1($reader, state);
+      $p = $reader.here;
+      $last = 2;
+      if ($reader.wordAt($p) == 0x72727563636f222c &&
+          $reader.wordAt($p + 6) == 0x3a226e4f64657272) {
+        $p += 14;
+      } else if ($reader.wordAt($p) == 0x727563636f22202c &&
+          $reader.wordAt($p + 8) == 0x203a226e4f646572) {
+        $p += 16;
+      } else {
+        break inOrder;
+      }
+      if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+        occurredOn = $reader.textAt($p + 1);
+        $p = $reader.to;
+      } else {
+        $reader.here = $p;
+        occurredOn = _read2($reader, state);
+        $p = $reader.here;
+      }
+      $last = 3;
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x3a2265746f6e222c) {
+          $p += 8;
+        } else if ($reader.wordAt($p) == 0x2265746f6e22202c &&
+            $reader.wordAt($p + 2) == 0x203a2265746f6e22) {
+          $p += 10;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          note = _read3($reader, state);
+          $p = $reader.here;
+          $last = 4;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, accountId, balance, occurredOn, note);
+    }
+    return _readRest(
+      $reader,
+      state,
+      $last,
+      $p,
+      accountId,
+      balance,
+      occurredOn,
+      note,
+    );
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static AdjustBalance? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? accountId,
+    num? balance,
+    String? occurredOn,
+    Object? note,
+  ) {
+    _$AdjustBalanceDraft $o = _$AdjustBalanceDraft()
+      ..accountId = accountId
+      ..balance = balance
+      ..occurredOn = occurredOn
+      ..note = note;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.accountId = _read0($reader, state);
+                $p = $reader.here;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x65636e616c616222 &&
+              $reader.wordAt($p + 2) == 0x3a2265636e616c61) {
+            int $at = $reader.spaceAt($p + 10);
+            $reader.here = $at;
+            $o.balance = _read1($reader, state);
+            $p = $reader.here;
+            $last = 2;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x6572727563636f22 &&
+              $reader.wordAt($p + 5) == 0x3a226e4f64657272) {
+            int $at = $reader.spaceAt($p + 13);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.occurredOn = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 3;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
+        case 3:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a2265746f6e22) {
+            int $at = $reader.spaceAt($p + 7);
+            $reader.here = $at;
+            $o.note = _read3($reader, state);
+            $p = $reader.here;
+            $last = 4;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.accountId = _read0($reader, state);
+        case 1:
+          $o.balance = _read1($reader, state);
+        case 2:
+          $o.occurredOn = _read2($reader, state);
+        case 3:
+          $o.note = _read3($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make(
+      $reader,
+      state,
+      $o.accountId,
+      $o.balance,
+      $o.occurredOn,
+      $o.note,
+    );
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+
+    return accountId;
+  }
+
+  static num _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? balance;
+    balance = state.number($reader.number(), path, 'balance', _messages);
+    if (balance == null || balance is Undefined) $reader.giveUp();
+
+    return balance as num;
+  }
+
+  static String _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? occurredOn;
+    occurredOn = state.string($reader.filled(), path, 'occurredOn', _messages);
+    if (occurredOn == null || occurredOn is Undefined) $reader.giveUp();
+
+    return occurredOn as String;
+  }
+
+  static Object? _read3(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? note;
+    note = state.string($reader.filled(), path, 'note', _messages, trim: true);
+
+    return note;
+  }
+
+  @pragma('vm:prefer-inline')
+  static AdjustBalance? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? accountId,
+    Object? balance,
+    Object? occurredOn,
+    Object? note,
+  ) {
+    const List<Object> path = <Object>[];
+    if (balance == null) $reader.giveUp();
+    if (occurredOn == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (accountId is int) {
       if (!(accountId > 0)) {
         state.fail(
@@ -1527,6 +4373,35 @@ class _$AdjustBalanceDto extends DtoSchema<AdjustBalance>
 
 /// Writes the JSON of [AdjustBalance], as `toMap()` gives it.
 void $writeAdjustBalance(AdjustBalance dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x6e756f636361227b);
+    writer.word(at + 8, 0x3a22644974);
+    at += 13;
+    writer.end(at);
+    writer.integer(dto.accountId);
+    at = writer.begin();
+    writer.word(at, 0x636e616c6162222c);
+    writer.word(at + 8, 0x3a2265);
+    at += 11;
+    writer.end(at);
+    writer.value(dto.balance);
+    at = writer.begin();
+    writer.word(at, 0x72727563636f222c);
+    writer.word(at + 8, 0x223a226e4f6465);
+    at += 15;
+    at = writer.putText(at, dto.occurredOn);
+    writer.word(at, 0x2265746f6e222c22);
+    writer.word(at + 8, 0x3a);
+    at += 9;
+    writer.end(at);
+    writer.string(dto.note);
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$AdjustBalanceDto._accountIdKey);
   writer.integer(dto.accountId);
   writer.run(_$AdjustBalanceDto._balanceKey);
@@ -1538,15 +4413,28 @@ void $writeAdjustBalance(AdjustBalance dto, JsonWriter writer) {
   writer.run(_$AdjustBalanceDto._end);
 }
 
+/// The values of a [AdjustBalance] while its JSON is read.
+final class _$AdjustBalanceDraft {
+  Object? accountId = undefined;
+  num? balance;
+  String? occurredOn;
+  Object? note = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [SetDefaultAccount].
 const DtoSchema<SetDefaultAccount> $SetDefaultAccountDto =
     _$SetDefaultAccountDto();
 
 class _$SetDefaultAccountDto extends DtoSchema<SetDefaultAccount>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$SetDefaultAccountDto();
 
   static const Map<String, String> _messages = <String, String>{};
+
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'groupId',
+    'accountId',
+  ]);
 
   @override
   Type get type => SetDefaultAccount;
@@ -1582,6 +4470,213 @@ class _$SetDefaultAccountDto extends DtoSchema<SetDefaultAccount>
       _messages,
     );
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (groupId is int) {
+      if (!(groupId > 0)) {
+        state.fail(
+          path,
+          'groupId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          groupId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return SetDefaultAccount(
+      groupId: groupId is Undefined ? null : groupId as int?,
+      accountId: accountId is Undefined
+          ? const Maybe<int?>.missing()
+          : Maybe<int?>(accountId as int?),
+    );
+  }
+
+  @override
+  SetDefaultAccount? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? groupId = undefined;
+    Object? accountId = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x644970756f726722 &&
+            $reader.wordAt($p + 3) == 0x203a22644970756f) {
+          $p += 11;
+        } else if ($reader.wordAt($p) == 0x644970756f726722 &&
+            $reader.wordAt($p + 2) == 0x3a22644970756f72) {
+          $p += 10;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              groupId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              groupId = _read0($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 1;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x6e756f636361222c &&
+            $reader.wordAt($p + 5) == 0x3a226449746e756f) {
+          $p += 13;
+        } else if ($reader.wordAt($p) == 0x756f63636122202c &&
+            $reader.wordAt($p + 7) == 0x203a226449746e75) {
+          $p += 15;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              accountId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              accountId = _read1($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 2;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, groupId, accountId);
+    }
+    return _readRest($reader, state, $last, $p, groupId, accountId);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static SetDefaultAccount? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? groupId,
+    Object? accountId,
+  ) {
+    _$SetDefaultAccountDraft $o = _$SetDefaultAccountDraft()
+      ..groupId = groupId
+      ..accountId = accountId;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x644970756f726722 &&
+              $reader.wordAt($p + 2) == 0x3a22644970756f72) {
+            int $at = $reader.spaceAt($p + 10);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.groupId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.groupId = _read0($reader, state);
+                $p = $reader.here;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 2;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.accountId = _read1($reader, state);
+                $p = $reader.here;
+                $last = 2;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.groupId = _read0($reader, state);
+        case 1:
+          $o.accountId = _read1($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.groupId, $o.accountId);
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? groupId;
+    groupId = state.integer($reader.integer(), path, 'groupId', _messages);
+
+    return groupId;
+  }
+
+  static Object? _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+
+    return accountId;
+  }
+
+  @pragma('vm:prefer-inline')
+  static SetDefaultAccount? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? groupId,
+    Object? accountId,
+  ) {
+    const List<Object> path = <Object>[];
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (groupId is int) {
       if (!(groupId > 0)) {
         state.fail(
@@ -1687,14 +4782,26 @@ void $writeSetDefaultAccount(SetDefaultAccount dto, JsonWriter writer) {
   writer.endObject();
 }
 
+/// The values of a [SetDefaultAccount] while its JSON is read.
+final class _$SetDefaultAccountDraft {
+  Object? groupId = undefined;
+  Object? accountId = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [PageQuery].
 const DtoSchema<PageQuery> $PageQueryDto = _$PageQueryDto();
 
-class _$PageQueryDto extends DtoSchema<PageQuery> implements JsonObjectWriter {
+class _$PageQueryDto extends DtoSchema<PageQuery>
+    implements JsonObjectWriter, JsonObjectReader {
   const _$PageQueryDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'accountId',
+    'limit',
+    'offset',
+  ]);
   static final JsonRun _accountIdKey = JsonRun('{"accountId":');
   static final JsonRun _limitKey = JsonRun(',"limit":');
   static final JsonRun _offsetKey = JsonRun(',"offset":');
@@ -1746,6 +4853,235 @@ class _$PageQueryDto extends DtoSchema<PageQuery> implements JsonObjectWriter {
     if (offset == null) state.required(path, 'offset', _messages);
     if (state.dropIssuesAfter(offsetIssuesBefore)) offset = undefined;
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    int limitIssuesBeforeRules = state.issues.length;
+    if (limit is num) {
+      if (!(!const <num>{0}.contains(limit))) {
+        state.fail(
+          path,
+          'limit',
+          IssueCodes.notIn,
+          DefaultMessages.notIn,
+          limit,
+          messages: _messages,
+        );
+      }
+    }
+    if (state.dropIssuesAfter(limitIssuesBeforeRules)) limit = undefined;
+    if (state.issues.length != issuesBefore) return null;
+    return PageQuery(
+      accountId: accountId is Undefined ? null : accountId as int?,
+      limit: limit is Undefined ? null : limit as num?,
+      offset: offset is Undefined ? 0 : offset as num,
+    );
+  }
+
+  @override
+  PageQuery? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? accountId = undefined;
+    Object? limit = undefined;
+    Object? offset = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 5) == 0x203a226449746e75) {
+          $p += 13;
+        } else if ($reader.wordAt($p) == 0x746e756f63636122 &&
+            $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+          $p += 12;
+        }
+        if ($p != $key) {
+          {
+            int $value = $reader.integerAt($p);
+            if ($reader.to != 0) {
+              accountId = $value;
+              $p = $reader.to;
+            } else {
+              $reader.here = $p;
+              accountId = _read0($reader, state);
+              $p = $reader.here;
+            }
+          }
+          $last = 1;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x2274696d696c222c &&
+            $reader.wordAt($p + 1) == 0x3a2274696d696c22) {
+          $p += 9;
+        } else if ($reader.wordAt($p) == 0x74696d696c22202c &&
+            $reader.wordAt($p + 3) == 0x203a2274696d696c) {
+          $p += 11;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          limit = _read1($reader, state);
+          $p = $reader.here;
+          $last = 2;
+        }
+      }
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x74657366666f222c &&
+            $reader.wordAt($p + 2) == 0x3a2274657366666f) {
+          $p += 10;
+        } else if ($reader.wordAt($p) == 0x657366666f22202c &&
+            $reader.wordAt($p + 4) == 0x203a227465736666) {
+          $p += 12;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          offset = _read2($reader, state);
+          $p = $reader.here;
+          $last = 3;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, accountId, limit, offset);
+    }
+    return _readRest($reader, state, $last, $p, accountId, limit, offset);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static PageQuery? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? accountId,
+    Object? limit,
+    Object? offset,
+  ) {
+    _$PageQueryDraft $o = _$PageQueryDraft()
+      ..accountId = accountId
+      ..limit = limit
+      ..offset = offset;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              } else {
+                $reader.here = $at;
+                $o.accountId = _read0($reader, state);
+                $p = $reader.here;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x3a2274696d696c22) {
+            int $at = $reader.spaceAt($p + 8);
+            $reader.here = $at;
+            $o.limit = _read1($reader, state);
+            $p = $reader.here;
+            $last = 2;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+        case 2:
+          if ($reader.wordAt($p) == 0x2274657366666f22 &&
+              $reader.wordAt($p + 1) == 0x3a2274657366666f) {
+            int $at = $reader.spaceAt($p + 9);
+            $reader.here = $at;
+            $o.offset = _read2($reader, state);
+            $p = $reader.here;
+            $last = 3;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.accountId = _read0($reader, state);
+        case 1:
+          $o.limit = _read1($reader, state);
+        case 2:
+          $o.offset = _read2($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.accountId, $o.limit, $o.offset);
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+
+    return accountId;
+  }
+
+  static Object? _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? limit;
+    limit = state.number($reader.number(), path, 'limit', _messages);
+
+    return limit;
+  }
+
+  static Object? _read2(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? offset;
+    offset = state.number($reader.number(), path, 'offset', _messages);
+
+    return offset;
+  }
+
+  @pragma('vm:prefer-inline')
+  static PageQuery? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? accountId,
+    Object? limit,
+    Object? offset,
+  ) {
+    const List<Object> path = <Object>[];
+    if (offset == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (accountId is int) {
       if (!(accountId > 0)) {
         state.fail(
@@ -1836,6 +5172,31 @@ class _$PageQueryDto extends DtoSchema<PageQuery> implements JsonObjectWriter {
 
 /// Writes the JSON of [PageQuery], as `toMap()` gives it.
 void $writePageQuery(PageQuery dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x6e756f636361227b);
+    writer.word(at + 8, 0x3a22644974);
+    at += 13;
+    writer.end(at);
+    writer.integer(dto.accountId);
+    at = writer.begin();
+    writer.word(at, 0x2274696d696c222c);
+    writer.word(at + 8, 0x3a);
+    at += 9;
+    writer.end(at);
+    writer.value(dto.limit);
+    at = writer.begin();
+    writer.word(at, 0x74657366666f222c);
+    writer.word(at + 8, 0x3a22);
+    at += 10;
+    writer.end(at);
+    writer.value(dto.offset);
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$PageQueryDto._accountIdKey);
   writer.integer(dto.accountId);
   writer.run(_$PageQueryDto._limitKey);
@@ -1845,15 +5206,23 @@ void $writePageQuery(PageQuery dto, JsonWriter writer) {
   writer.run(_$PageQueryDto._end);
 }
 
+/// The values of a [PageQuery] while its JSON is read.
+final class _$PageQueryDraft {
+  Object? accountId = undefined;
+  Object? limit = undefined;
+  Object? offset = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [HistoryQuery].
 const DtoSchema<HistoryQuery> $HistoryQueryDto = _$HistoryQueryDto();
 
 class _$HistoryQueryDto extends DtoSchema<HistoryQuery>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$HistoryQueryDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>['days']);
   static final JsonRun _daysKey = JsonRun('{"days":');
   static final JsonRun _end = JsonRun('}');
 
@@ -1887,6 +5256,114 @@ class _$HistoryQueryDto extends DtoSchema<HistoryQuery>
     if (days == null) state.required(path, 'days', _messages);
     if (state.dropIssuesAfter(daysIssuesBefore)) days = undefined;
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    int daysIssuesBeforeRules = state.issues.length;
+    if (days is num) {
+      if (!(!const <num>{0}.contains(days))) {
+        state.fail(
+          path,
+          'days',
+          IssueCodes.notIn,
+          DefaultMessages.notIn,
+          days,
+          messages: _messages,
+        );
+      }
+    }
+    if (state.dropIssuesAfter(daysIssuesBeforeRules)) days = undefined;
+    if (state.issues.length != issuesBefore) return null;
+    return HistoryQuery(
+      days: days is Undefined ? balanceHistoryDefaultDays : days as num,
+    );
+  }
+
+  @override
+  HistoryQuery? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? days = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x203a227379616422) {
+          $p += 8;
+        } else if (($reader.wordAt($p) & 0xffffffffffffff) ==
+            0x3a227379616422) {
+          $p += 7;
+        }
+        if ($p != $key) {
+          $reader.here = $p;
+          days = _read0($reader, state);
+          $p = $reader.here;
+          $last = 1;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, days);
+    }
+    return _readRest($reader, state, $last, $p, days);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static HistoryQuery? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? days,
+  ) {
+    _$HistoryQueryDraft $o = _$HistoryQueryDraft()..days = days;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a227379616422) {
+            int $at = $reader.spaceAt($p + 7);
+            $reader.here = $at;
+            $o.days = _read0($reader, state);
+            $p = $reader.here;
+            $last = 1;
+            $p = $reader.nextAt($p);
+            if ($p == 0) break loop;
+            continue loop;
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.days = _read0($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.days);
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? days;
+    days = state.number($reader.number(), path, 'days', _messages);
+
+    return days;
+  }
+
+  @pragma('vm:prefer-inline')
+  static HistoryQuery? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? days,
+  ) {
+    const List<Object> path = <Object>[];
+    if (days == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
     int daysIssuesBeforeRules = state.issues.length;
     if (days is num) {
       if (!(!const <num>{0}.contains(days))) {
@@ -1946,20 +5423,38 @@ class _$HistoryQueryDto extends DtoSchema<HistoryQuery>
 
 /// Writes the JSON of [HistoryQuery], as `toMap()` gives it.
 void $writeHistoryQuery(HistoryQuery dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a2273796164227b);
+    at += 8;
+    writer.end(at);
+    writer.value(dto.days);
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$HistoryQueryDto._daysKey);
   writer.value(dto.days);
   writer.run(_$HistoryQueryDto._end);
+}
+
+/// The values of a [HistoryQuery] while its JSON is read.
+final class _$HistoryQueryDraft {
+  Object? days = undefined;
 }
 
 /// The checks, the converter and the JSON Schema of [TotalQuery].
 const DtoSchema<TotalQuery> $TotalQueryDto = _$TotalQueryDto();
 
 class _$TotalQueryDto extends DtoSchema<TotalQuery>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$TotalQueryDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>['currency']);
   static final JsonRun _currencyKey = JsonRun('{"currency":');
   static final JsonRun _end = JsonRun('}');
 
@@ -1992,6 +5487,108 @@ class _$TotalQueryDto extends DtoSchema<TotalQuery>
     if (currency == null) state.required(path, 'currency', _messages);
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
     if (state.issues.length != issuesBefore) return null;
+    return TotalQuery(
+      currency: currency is Undefined
+          ? defaultTotalCurrency
+          : currency as String,
+    );
+  }
+
+  @override
+  TotalQuery? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? currency = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x636e657272756322 &&
+            $reader.wordAt($p + 4) == 0x203a2279636e6572) {
+          $p += 12;
+        } else if ($reader.wordAt($p) == 0x636e657272756322 &&
+            $reader.wordAt($p + 3) == 0x3a2279636e657272) {
+          $p += 11;
+        }
+        if ($p != $key) {
+          if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+            currency = $reader.textAt($p + 1);
+            $p = $reader.to;
+          } else {
+            $reader.here = $p;
+            currency = _read0($reader, state);
+            $p = $reader.here;
+          }
+          $last = 1;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, currency);
+    }
+    return _readRest($reader, state, $last, $p, currency);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static TotalQuery? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? currency,
+  ) {
+    _$TotalQueryDraft $o = _$TotalQueryDraft()..currency = currency;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x636e657272756322 &&
+              $reader.wordAt($p + 3) == 0x3a2279636e657272) {
+            int $at = $reader.spaceAt($p + 11);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.currency = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 1;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.currency = _read0($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.currency);
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? currency;
+    currency = state.string($reader.string(), path, 'currency', _messages);
+
+    return currency;
+  }
+
+  @pragma('vm:prefer-inline')
+  static TotalQuery? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? currency,
+  ) {
+    if (currency == null) $reader.giveUp();
+    $reader.end();
     return TotalQuery(
       currency: currency is Undefined
           ? defaultTotalCurrency
@@ -2035,19 +5632,37 @@ class _$TotalQueryDto extends DtoSchema<TotalQuery>
 
 /// Writes the JSON of [TotalQuery], as `toMap()` gives it.
 void $writeTotalQuery(TotalQuery dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x6e6572727563227b);
+    writer.word(at + 8, 0x223a227963);
+    at += 13;
+    at = writer.putText(at, dto.currency);
+    writer.word(at, 0x7d22);
+    at += 2;
+    writer.end(at);
+    return;
+  }
   writer.run(_$TotalQueryDto._currencyKey);
   writer.string(dto.currency);
   writer.run(_$TotalQueryDto._end);
 }
 
+/// The values of a [TotalQuery] while its JSON is read.
+final class _$TotalQueryDraft {
+  Object? currency = undefined;
+}
+
 /// The checks, the converter and the JSON Schema of [FxQuery].
 const DtoSchema<FxQuery> $FxQueryDto = _$FxQueryDto();
 
-class _$FxQueryDto extends DtoSchema<FxQuery> implements JsonObjectWriter {
+class _$FxQueryDto extends DtoSchema<FxQuery>
+    implements JsonObjectWriter, JsonObjectReader {
   const _$FxQueryDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>['base']);
   static final JsonRun _baseKey = JsonRun('{"base":');
   static final JsonRun _end = JsonRun('}');
 
@@ -2080,6 +5695,98 @@ class _$FxQueryDto extends DtoSchema<FxQuery> implements JsonObjectWriter {
     if (base == null) state.required(path, 'base', _messages);
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
     if (state.issues.length != issuesBefore) return null;
+    return FxQuery(base: base is Undefined ? defaultFxBase : base as String);
+  }
+
+  @override
+  FxQuery? readObject(JsonBodyReader $reader, DtoState state) {
+    Object? base = undefined;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.byteAt($p) == 0x2c) $reader.giveUp();
+      {
+        int $key = $p;
+        if ($reader.wordAt($p) == 0x203a226573616222) {
+          $p += 8;
+        } else if (($reader.wordAt($p) & 0xffffffffffffff) ==
+            0x3a226573616222) {
+          $p += 7;
+        }
+        if ($p != $key) {
+          if ($reader.byteAt($p) == 0x22 && $reader.byteAt($p + 1) != 0x22) {
+            base = $reader.textAt($p + 1);
+            $p = $reader.to;
+          } else {
+            $reader.here = $p;
+            base = _read0($reader, state);
+            $p = $reader.here;
+          }
+          $last = 1;
+        }
+      }
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, base);
+    }
+    return _readRest($reader, state, $last, $p, base);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static FxQuery? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    Object? base,
+  ) {
+    _$FxQueryDraft $o = _$FxQueryDraft()..base = base;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if (($reader.wordAt($p) & 0xffffffffffffff) == 0x3a226573616222) {
+            int $at = $reader.spaceAt($p + 7);
+            if ($reader.byteAt($at) == 0x22 &&
+                $reader.byteAt($at + 1) != 0x22) {
+              $o.base = $reader.textAt($at + 1);
+              $p = $reader.to;
+              $last = 1;
+              $p = $reader.nextAt($p);
+              if ($p == 0) break loop;
+              continue loop;
+            }
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.base = _read0($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.base);
+  }
+
+  static Object? _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? base;
+    base = state.string($reader.string(), path, 'base', _messages);
+
+    return base;
+  }
+
+  @pragma('vm:prefer-inline')
+  static FxQuery? _make(JsonBodyReader $reader, DtoState state, Object? base) {
+    if (base == null) $reader.giveUp();
+    $reader.end();
     return FxQuery(base: base is Undefined ? defaultFxBase : base as String);
   }
 
@@ -2117,20 +5824,37 @@ class _$FxQueryDto extends DtoSchema<FxQuery> implements JsonObjectWriter {
 
 /// Writes the JSON of [FxQuery], as `toMap()` gives it.
 void $writeFxQuery(FxQuery dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a2265736162227b);
+    writer.word(at + 8, 0x22);
+    at += 9;
+    at = writer.putText(at, dto.base);
+    writer.word(at, 0x7d22);
+    at += 2;
+    writer.end(at);
+    return;
+  }
   writer.run(_$FxQueryDto._baseKey);
   writer.string(dto.base);
   writer.run(_$FxQueryDto._end);
+}
+
+/// The values of a [FxQuery] while its JSON is read.
+final class _$FxQueryDraft {
+  Object? base = undefined;
 }
 
 /// The checks, the converter and the JSON Schema of [AccountRef].
 const DtoSchema<AccountRef> $AccountRefDto = _$AccountRefDto();
 
 class _$AccountRefDto extends DtoSchema<AccountRef>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$AccountRefDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>['accountId']);
   static final JsonRun _accountIdKey = JsonRun('{"accountId":');
   static final JsonRun _end = JsonRun('}');
 
@@ -2160,6 +5884,122 @@ class _$AccountRefDto extends DtoSchema<AccountRef>
     if (accountId == null || accountId is Undefined)
       state.required(path, 'accountId', _messages);
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return AccountRef(accountId: accountId as int);
+  }
+
+  @override
+  AccountRef? readObject(JsonBodyReader $reader, DtoState state) {
+    int? accountId;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.wordAt($p) == 0x746e756f63636122 &&
+          $reader.wordAt($p + 5) == 0x203a226449746e75) {
+        $p += 13;
+      } else if ($reader.wordAt($p) == 0x746e756f63636122 &&
+          $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+        $p += 12;
+      } else {
+        break inOrder;
+      }
+      {
+        int $value = $reader.integerAt($p);
+        if ($reader.to != 0) {
+          accountId = $value;
+          $p = $reader.to;
+        } else {
+          $reader.here = $p;
+          accountId = _read0($reader, state);
+          $p = $reader.here;
+        }
+      }
+      $last = 1;
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, accountId);
+    }
+    return _readRest($reader, state, $last, $p, accountId);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static AccountRef? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    int? accountId,
+  ) {
+    _$AccountRefDraft $o = _$AccountRefDraft()..accountId = accountId;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.accountId = _read0($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.accountId);
+  }
+
+  static int _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+    if (accountId == null || accountId is Undefined) $reader.giveUp();
+
+    return accountId as int;
+  }
+
+  @pragma('vm:prefer-inline')
+  static AccountRef? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? accountId,
+  ) {
+    const List<Object> path = <Object>[];
+    if (accountId == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (accountId is int) {
       if (!(accountId > 0)) {
         state.fail(
@@ -2210,9 +6050,25 @@ class _$AccountRefDto extends DtoSchema<AccountRef>
 
 /// Writes the JSON of [AccountRef], as `toMap()` gives it.
 void $writeAccountRef(AccountRef dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x6e756f636361227b);
+    writer.word(at + 8, 0x3a22644974);
+    at += 13;
+    at = writer.putInt(at, dto.accountId);
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$AccountRefDto._accountIdKey);
   writer.integer(dto.accountId);
   writer.run(_$AccountRefDto._end);
+}
+
+/// The values of a [AccountRef] while its JSON is read.
+final class _$AccountRefDraft {
+  int? accountId;
 }
 
 /// The checks, the converter and the JSON Schema of [AccountMemberRef].
@@ -2220,11 +6076,15 @@ const DtoSchema<AccountMemberRef> $AccountMemberRefDto =
     _$AccountMemberRefDto();
 
 class _$AccountMemberRefDto extends DtoSchema<AccountMemberRef>
-    implements JsonObjectWriter {
+    implements JsonObjectWriter, JsonObjectReader {
   const _$AccountMemberRefDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'accountId',
+    'memberId',
+  ]);
   static final JsonRun _accountIdKey = JsonRun('{"accountId":');
   static final JsonRun _memberIdKey = JsonRun(',"memberId":');
   static final JsonRun _end = JsonRun('}');
@@ -2264,6 +6124,192 @@ class _$AccountMemberRefDto extends DtoSchema<AccountMemberRef>
     if (memberId == null || memberId is Undefined)
       state.required(path, 'memberId', _messages);
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (memberId is int) {
+      if (!(memberId > 0)) {
+        state.fail(
+          path,
+          'memberId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          memberId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return AccountMemberRef(
+      accountId: accountId as int,
+      memberId: memberId as int,
+    );
+  }
+
+  @override
+  AccountMemberRef? readObject(JsonBodyReader $reader, DtoState state) {
+    int? accountId;
+    int? memberId;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.wordAt($p) == 0x746e756f63636122 &&
+          $reader.wordAt($p + 5) == 0x203a226449746e75) {
+        $p += 13;
+      } else if ($reader.wordAt($p) == 0x746e756f63636122 &&
+          $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+        $p += 12;
+      } else {
+        break inOrder;
+      }
+      {
+        int $value = $reader.integerAt($p);
+        if ($reader.to != 0) {
+          accountId = $value;
+          $p = $reader.to;
+        } else {
+          $reader.here = $p;
+          accountId = _read0($reader, state);
+          $p = $reader.here;
+        }
+      }
+      $last = 1;
+      if ($reader.wordAt($p) == 0x7265626d656d222c &&
+          $reader.wordAt($p + 4) == 0x3a2264497265626d) {
+        $p += 12;
+      } else if ($reader.wordAt($p) == 0x65626d656d22202c &&
+          $reader.wordAt($p + 6) == 0x203a226449726562) {
+        $p += 14;
+      } else {
+        break inOrder;
+      }
+      {
+        int $value = $reader.integerAt($p);
+        if ($reader.to != 0) {
+          memberId = $value;
+          $p = $reader.to;
+        } else {
+          $reader.here = $p;
+          memberId = _read1($reader, state);
+          $p = $reader.here;
+        }
+      }
+      $last = 2;
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, accountId, memberId);
+    }
+    return _readRest($reader, state, $last, $p, accountId, memberId);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static AccountMemberRef? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    int? accountId,
+    int? memberId,
+  ) {
+    _$AccountMemberRefDraft $o = _$AccountMemberRefDraft()
+      ..accountId = accountId
+      ..memberId = memberId;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x497265626d656d22 &&
+              $reader.wordAt($p + 3) == 0x3a2264497265626d) {
+            int $at = $reader.spaceAt($p + 11);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.memberId = $value;
+                $p = $reader.to;
+                $last = 2;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.accountId = _read0($reader, state);
+        case 1:
+          $o.memberId = _read1($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.accountId, $o.memberId);
+  }
+
+  static int _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+    if (accountId == null || accountId is Undefined) $reader.giveUp();
+
+    return accountId as int;
+  }
+
+  static int _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? memberId;
+    memberId = state.integer($reader.integer(), path, 'memberId', _messages);
+    if (memberId == null || memberId is Undefined) $reader.giveUp();
+
+    return memberId as int;
+  }
+
+  @pragma('vm:prefer-inline')
+  static AccountMemberRef? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? accountId,
+    Object? memberId,
+  ) {
+    const List<Object> path = <Object>[];
+    if (accountId == null) $reader.giveUp();
+    if (memberId == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (accountId is int) {
       if (!(accountId > 0)) {
         state.fail(
@@ -2341,6 +6387,21 @@ class _$AccountMemberRefDto extends DtoSchema<AccountMemberRef>
 
 /// Writes the JSON of [AccountMemberRef], as `toMap()` gives it.
 void $writeAccountMemberRef(AccountMemberRef dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x6e756f636361227b);
+    writer.word(at + 8, 0x3a22644974);
+    at += 13;
+    at = writer.putInt(at, dto.accountId);
+    writer.word(at, 0x7265626d656d222c);
+    writer.word(at + 8, 0x3a226449);
+    at += 12;
+    at = writer.putInt(at, dto.memberId);
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$AccountMemberRefDto._accountIdKey);
   writer.integer(dto.accountId);
   writer.run(_$AccountMemberRefDto._memberIdKey);
@@ -2348,14 +6409,25 @@ void $writeAccountMemberRef(AccountMemberRef dto, JsonWriter writer) {
   writer.run(_$AccountMemberRefDto._end);
 }
 
+/// The values of a [AccountMemberRef] while its JSON is read.
+final class _$AccountMemberRefDraft {
+  int? accountId;
+  int? memberId;
+}
+
 /// The checks, the converter and the JSON Schema of [EntryRef].
 const DtoSchema<EntryRef> $EntryRefDto = _$EntryRefDto();
 
-class _$EntryRefDto extends DtoSchema<EntryRef> implements JsonObjectWriter {
+class _$EntryRefDto extends DtoSchema<EntryRef>
+    implements JsonObjectWriter, JsonObjectReader {
   const _$EntryRefDto();
 
   static const Map<String, String> _messages = <String, String>{};
 
+  static final JsonKeys _jsonKeys = JsonKeys(const <String>[
+    'accountId',
+    'entryId',
+  ]);
   static final JsonRun _accountIdKey = JsonRun('{"accountId":');
   static final JsonRun _entryIdKey = JsonRun(',"entryId":');
   static final JsonRun _end = JsonRun('}');
@@ -2395,6 +6467,189 @@ class _$EntryRefDto extends DtoSchema<EntryRef> implements JsonObjectWriter {
     if (entryId == null || entryId is Undefined)
       state.required(path, 'entryId', _messages);
     if (state.issues.length != issuesBefore && !state.allErrors) return null;
+    if (accountId is int) {
+      if (!(accountId > 0)) {
+        state.fail(
+          path,
+          'accountId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          accountId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (entryId is int) {
+      if (!(entryId > 0)) {
+        state.fail(
+          path,
+          'entryId',
+          IssueCodes.greaterThan,
+          DefaultMessages.greaterThan,
+          entryId,
+          params: const <String, Object?>{'min': 0},
+          messages: _messages,
+        );
+      }
+    }
+    if (state.issues.length != issuesBefore) return null;
+    return EntryRef(accountId: accountId as int, entryId: entryId as int);
+  }
+
+  @override
+  EntryRef? readObject(JsonBodyReader $reader, DtoState state) {
+    int? accountId;
+    int? entryId;
+    int $p = $reader.here;
+    int $last = 0;
+    inOrder:
+    {
+      if ($reader.wordAt($p) == 0x746e756f63636122 &&
+          $reader.wordAt($p + 5) == 0x203a226449746e75) {
+        $p += 13;
+      } else if ($reader.wordAt($p) == 0x746e756f63636122 &&
+          $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+        $p += 12;
+      } else {
+        break inOrder;
+      }
+      {
+        int $value = $reader.integerAt($p);
+        if ($reader.to != 0) {
+          accountId = $value;
+          $p = $reader.to;
+        } else {
+          $reader.here = $p;
+          accountId = _read0($reader, state);
+          $p = $reader.here;
+        }
+      }
+      $last = 1;
+      if ($reader.wordAt($p) == 0x497972746e65222c &&
+          $reader.wordAt($p + 3) == 0x3a2264497972746e) {
+        $p += 11;
+      } else if ($reader.wordAt($p) == 0x7972746e6522202c &&
+          $reader.wordAt($p + 5) == 0x203a226449797274) {
+        $p += 13;
+      } else {
+        break inOrder;
+      }
+      {
+        int $value = $reader.integerAt($p);
+        if ($reader.to != 0) {
+          entryId = $value;
+          $p = $reader.to;
+        } else {
+          $reader.here = $p;
+          entryId = _read1($reader, state);
+          $p = $reader.here;
+        }
+      }
+      $last = 2;
+      if ($reader.byteAt($p) != 0x7d) break inOrder;
+      $reader.here = $p + 1;
+      return _make($reader, state, accountId, entryId);
+    }
+    return _readRest($reader, state, $last, $p, accountId, entryId);
+  }
+
+  /// Reads the other keys, in any order. [$last] is the index
+  /// of the key before [$p] plus 1.
+  static EntryRef? _readRest(
+    JsonBodyReader $reader,
+    DtoState state,
+    int $last,
+    int $p,
+    int? accountId,
+    int? entryId,
+  ) {
+    _$EntryRefDraft $o = _$EntryRefDraft()
+      ..accountId = accountId
+      ..entryId = entryId;
+    JsonKeys $keys = _jsonKeys;
+    $p = $last == 0 ? $reader.firstAt($p) : $reader.nextAt($p);
+    loop:
+    while ($p != 0) {
+      switch ($keys.after($last)) {
+        case 0:
+          if ($reader.wordAt($p) == 0x746e756f63636122 &&
+              $reader.wordAt($p + 4) == 0x3a226449746e756f) {
+            int $at = $reader.spaceAt($p + 12);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.accountId = $value;
+                $p = $reader.to;
+                $last = 1;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+        case 1:
+          if ($reader.wordAt($p) == 0x64497972746e6522 &&
+              $reader.wordAt($p + 2) == 0x3a2264497972746e) {
+            int $at = $reader.spaceAt($p + 10);
+            {
+              int $value = $reader.integerAt($at);
+              if ($reader.to != 0) {
+                $o.entryId = $value;
+                $p = $reader.to;
+                $last = 2;
+                $p = $reader.nextAt($p);
+                if ($p == 0) break loop;
+                continue loop;
+              }
+            }
+          }
+      }
+      int $key = $reader.otherKey($keys, $last, $p);
+      switch ($key) {
+        case 0:
+          $o.accountId = _read0($reader, state);
+        case 1:
+          $o.entryId = _read1($reader, state);
+        default:
+          $reader.skip();
+      }
+      if ($key >= 0) $last = $key + 1;
+      $p = $reader.nextAt($reader.here);
+    }
+    return _make($reader, state, $o.accountId, $o.entryId);
+  }
+
+  static int _read0(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? accountId;
+    accountId = state.integer($reader.integer(), path, 'accountId', _messages);
+    if (accountId == null || accountId is Undefined) $reader.giveUp();
+
+    return accountId as int;
+  }
+
+  static int _read1(JsonBodyReader $reader, DtoState state) {
+    const List<Object> path = <Object>[];
+    Object? entryId;
+    entryId = state.integer($reader.integer(), path, 'entryId', _messages);
+    if (entryId == null || entryId is Undefined) $reader.giveUp();
+
+    return entryId as int;
+  }
+
+  @pragma('vm:prefer-inline')
+  static EntryRef? _make(
+    JsonBodyReader $reader,
+    DtoState state,
+    Object? accountId,
+    Object? entryId,
+  ) {
+    const List<Object> path = <Object>[];
+    if (accountId == null) $reader.giveUp();
+    if (entryId == null) $reader.giveUp();
+    $reader.end();
+    int issuesBefore = state.issues.length;
     if (accountId is int) {
       if (!(accountId > 0)) {
         state.fail(
@@ -2469,9 +6724,30 @@ class _$EntryRefDto extends DtoSchema<EntryRef> implements JsonObjectWriter {
 
 /// Writes the JSON of [EntryRef], as `toMap()` gives it.
 void $writeEntryRef(EntryRef dto, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x6e756f636361227b);
+    writer.word(at + 8, 0x3a22644974);
+    at += 13;
+    at = writer.putInt(at, dto.accountId);
+    writer.word(at, 0x497972746e65222c);
+    writer.word(at + 8, 0x3a2264);
+    at += 11;
+    at = writer.putInt(at, dto.entryId);
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$EntryRefDto._accountIdKey);
   writer.integer(dto.accountId);
   writer.run(_$EntryRefDto._entryIdKey);
   writer.integer(dto.entryId);
   writer.run(_$EntryRefDto._end);
+}
+
+/// The values of a [EntryRef] while its JSON is read.
+final class _$EntryRefDraft {
+  int? accountId;
+  int? entryId;
 }

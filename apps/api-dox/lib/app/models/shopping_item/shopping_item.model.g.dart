@@ -9,7 +9,7 @@ part of 'shopping_item.model.dart';
 // ignore_for_file: always_specify_types
 
 class ShoppingItemGenerator extends Model<ShoppingItem>
-    implements JsonWritable {
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -60,7 +60,11 @@ class ShoppingItemGenerator extends Model<ShoppingItem>
   ShoppingItem fromMap(Map<String, dynamic> m) => ShoppingItem()
     ..id = m['id'] as int?
     ..groupId = m['group_id'] as int
-    ..name = m['name'] as String
+    ..name = switch (m['name']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..doneAt = _doneAtCast.get(m['done_at'])
     ..createdByUserId = m['created_by_user_id'] as int?
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
@@ -112,6 +116,9 @@ class ShoppingItemGenerator extends Model<ShoppingItem>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{'name': String};
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     ShoppingItem instance = this as ShoppingItem;
     switch (column) {
@@ -124,6 +131,7 @@ class ShoppingItemGenerator extends Model<ShoppingItem>
         instance.groupId = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.name = value;
         return true;
@@ -201,5 +209,32 @@ class ShoppingItemGenerator extends Model<ShoppingItem>
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != ShoppingItem || hide.contains(key)) {
+      return missing;
+    }
+    ShoppingItem instance = this as ShoppingItem;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'group_id':
+        return instance.groupId;
+      case 'name':
+        return instance.name;
+      case 'done_at':
+        return _doneAtCast.set(instance.doneAt);
+      case 'created_by_user_id':
+        return instance.createdByUserId;
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }
