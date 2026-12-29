@@ -33,7 +33,10 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       description: 'A script that sets `window.__APP_CONFIG__` (the Firebase web config). No token needed.',
       tags: <String>['System'],
       responses: <int, ResponseDoc>{
-        200: ResponseDoc(description: 'Successful response'),
+        200: ResponseDoc(
+          description: 'Successful response',
+          schema: <String, dynamic>{'type': 'string'},
+        ),
       },
     ),
     OpenApiOperation(
@@ -46,7 +49,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -60,7 +67,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -84,7 +95,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -99,7 +114,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -138,7 +157,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -154,7 +177,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -169,7 +196,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -216,7 +247,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -230,7 +265,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -245,7 +284,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -276,7 +319,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -292,7 +339,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -307,7 +358,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -321,7 +376,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -349,7 +408,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -367,7 +430,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -383,7 +450,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -438,7 +509,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -478,7 +553,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -506,7 +585,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -524,7 +607,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -540,7 +627,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -556,7 +647,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -572,7 +667,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -598,7 +697,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -617,7 +720,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -661,7 +768,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -692,7 +803,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -734,7 +849,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -760,7 +879,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -789,7 +912,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -805,7 +932,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -821,7 +952,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -837,7 +972,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -852,7 +991,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -868,7 +1011,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -895,7 +1042,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -924,7 +1075,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -939,7 +1094,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -953,7 +1112,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -994,7 +1157,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -1025,7 +1192,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),
@@ -1051,7 +1222,11 @@ const OpenApiRegistry openApiRegistry = OpenApiRegistry(
       responses: <int, ResponseDoc>{
         200: ResponseDoc(
           description: 'Successful response',
-          schema: <String, dynamic>{'type': 'object'},
+          schema: <String, dynamic>{
+            'type': 'object',
+            'properties': <String, dynamic>{'data': <String, dynamic>{}},
+            'required': <dynamic>['data'],
+          },
         ),
       },
     ),

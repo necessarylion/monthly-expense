@@ -59,6 +59,55 @@ void $writeAccountSerializer(AccountSerializer serializer, JsonWriter writer) {
 
 /// Writes the map of `convert()` of [AccountSerializer].
 void $writeAccountSerializer$item(Account m, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a226469227b);
+    at += 6;
+    writer.end(at);
+    writer.value(m.id);
+    at = writer.begin();
+    writer.word(at, 0x644972657375222c);
+    writer.word(at + 8, 0x3a22);
+    at += 10;
+    at = writer.putInt(at, m.userId);
+    writer.word(at, 0x3a22656d616e222c);
+    writer.word(at + 8, 0x22);
+    at += 9;
+    at = writer.putText(at, m.name);
+    writer.word(at, 0x6572727563222c22);
+    writer.word(at + 8, 0x223a2279636e);
+    at += 14;
+    at = writer.putText(at, m.currency);
+    writer.word(at, 0x726f6c6f63222c22);
+    writer.word(at + 8, 0x223a22);
+    at += 11;
+    at = writer.putText(at, m.color);
+    writer.word(at, 0x756c636e69222c22);
+    writer.word(at + 8, 0x61746f546e496564);
+    writer.word(at + 16, 0x3a226c);
+    at += 19;
+    {
+      bool $v = m.includeInTotal;
+      writer.word(at, $v ? 0x65757274 : 0x65736c6166);
+      at += $v ? 4 : 5;
+    }
+    writer.word(at, 0x657461657263222c);
+    writer.word(at + 8, 0x3a22744164);
+    at += 13;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.createdAtText));
+    at = writer.begin();
+    writer.word(at, 0x657461647075222c);
+    writer.word(at + 8, 0x3a22744164);
+    at += 13;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.updatedAtText));
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$AccountSerializerWriter._idKey);
   writer.value(m.id);
   writer.run(_$AccountSerializerWriter._userIdKey);

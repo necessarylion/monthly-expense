@@ -1,7 +1,6 @@
 ---
 name: dox-cache-guide
 description: How to cache data in a Dox app with Cache() (dox_core) or a CacheManager (dox_cache). Use it when you cache query results, add a cache store (file, memory, Redis), use remember, flexible, tags or cache locks, or replace the cache in tests.
-user-invocable: false
 ---
 
 # Dox cache guide
@@ -9,10 +8,7 @@ user-invocable: false
 `dox_cache` is the cache behind `Cache()` in Dox. `dox_core` exports it,
 so a Dox app uses `Cache()` from `package:dox_core/dox_core.dart` and installs nothing more.
 
-Full docs:
-
-- https://dartondox.dev/latest/digging-deeper/cache/
-- https://dartondox.dev/latest/packages/cache/
+Full docs: https://dartondox.dev/latest/digging-deeper/cache/
 
 Do not invent methods. The lists below are the real API.
 
@@ -27,6 +23,7 @@ Do not invent methods. The lists below are the real API.
 
 Dox runs one isolate per CPU core. Each isolate has its own `memory` store.
 A value you put in one isolate is missing in the others. Use `redis` when all isolates and servers must see it.
+Use the `memory` store for local development and tests only. In production, use `file` on one server, or use `redis`.
 
 ## Set up
 
@@ -79,9 +76,9 @@ Store options:
 | Driver | Options |
 | --- | --- |
 | every driver | `driver`, `prefix` |
-| `file` | `path` (default `storage/cache`) |
+| `file` | `path` (default `storage/cache`), `fsync` (default `true`: sync each write to the disk; `false` is faster), `prune_every` (remove expired files once every this many writes; default `0`: at most once an hour) |
 | `memory` | `max_size`: the most items. When full, the least recently used item is removed. |
-| `redis` | `host` (default `127.0.0.1`), `port` (default `6379`), `username`, `password`, `db`, `tls`, `pool_size` (default 10), `max_value_bytes` |
+| `redis` | `host` (default `127.0.0.1`), `port` (default `6379`), `username`, `password`, `db`, `tls`, `pool_size` (default 10), `max_value_bytes`. Or `'options': RedisOptions(...)` for every ioredis option, like `commandTimeout`. Do not set `options` together with `host`, `port`, `username`, `password`, `db`, `tls` or `pool_size`. |
 
 ## Values are JSON
 
@@ -209,7 +206,7 @@ await manager.store('file').get('a');        // a named store
 
 The `CacheStore` methods have the same names as `Cache()`: `get`, `getRaw`, `put`, `add`, `has`,
 `forget`, `flush`, `many`, `putMany`, `increment`, `decrement`, `forever`, `remember`,
-`rememberForever`, `flexible`, `touch`. In a Dox app, `Cache().repository` is the `CacheStore`
+`rememberForever`, `flexible`, `touch`, `pull`. In a Dox app, `Cache().repository` is the `CacheStore`
 and `Dox().cache` is the `CacheManager`.
 
 ## Encrypt values

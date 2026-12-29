@@ -22,7 +22,6 @@ dox add orm --driver=sqlite   # or postgres, mysql
 ```
 
 It adds `dox_orm` and `dox_migration`, the database config, the ORM provider, `bin/migrate.dart`, `db/migration/` and the `DB_*` keys. It never overwrites a file. Do not write these files by hand.
-The first run can download or build the unused native drivers once. After it, `pubspec.yaml` skips them.
 
 ## Make a model
 
@@ -76,6 +75,9 @@ Rules:
 - The column name is the field name in snake_case. `@Column(name: 'body')` sets another name.
 - Field types: `String?`, `int?`, `double?`, `bool?`, `DateTime?`,
   `Map<String, dynamic>?` or `List<dynamic>?` (JSON), an enum (saved as its name).
+- A stored value that the enum does not have: a nullable enum field reads it as null and logs a warning.
+  A field that is not nullable throws a `StateError`. To get a fallback value, set `unknown`:
+  `@Column(cast: EnumCast(Status.values, unknown: Status.other))`.
 - Never edit `*.model.g.dart`.
 
 ### Model options
@@ -97,6 +99,9 @@ All options go in `@DoxModel(...)`:
 - `save()` is not checked. Fields you set in code are always saved.
 - Put secret columns (like `password`) in `hidden`.
 - Only for trusted data (never `req.body`): `forceCreate(map)`, `forceUpdate(map)`, `forceFill(map)`.
+- `visibleFields` is the opposite of `hidden`: `toJson()` keeps only these fields.
+  `List<String> get visibleFields => const <String>['id', 'name'];`
+- For one model only: `user.makeHidden(<String>['email'])` and `user.makeVisible(<String>['email'])`.
 
 ## Save, update, delete
 
@@ -210,6 +215,34 @@ await for (Post post in Post().orderBy('id').cursor(chunkSize: 500)) {
 In a transaction on Postgres or MySQL, `cursor()` can not `preload()` relations and other queries
 of that transaction wait until it ends: use `lazy()` there.
 
+### Vector search (Postgres with pgvector)
+
+The migration makes the column and the index (see the migration guide). The model reads it with `VectorCast`:
+
+```dart
+@Column(cast: VectorCast())
+List<double>? embedding;
+```
+
+Find the rows that are most similar to a vector:
+
+```dart
+List<Doc> docs = await Doc()
+    .selectVectorDistance('embedding', query) // docs.first.originalMap['distance']
+    .whereVectorDistance('embedding', query, max: 0.4)
+    .orderByVectorDistance('embedding', query)
+    .limit(5)
+    .get();
+```
+
+- Always add `limit()`. Without it, Postgres does not use the index.
+- The default distance is `VectorDistance.cosine`. Give the same distance to the index and to each query.
+- An HNSW index is approximate. With a large `limit()` or `offset()`, or with `where` conditions, it can return fewer rows than the rows that match. If this occurs, increase `hnsw.max_scan_tuples` (the default is 20000) and `hnsw.scan_mem_multiplier` (the default is 1) in Postgres. With pgvector 0.8, also set `hnsw.iterative_scan` to `strict_order`.
+- For the same reason, a high page of `paginate()` can be empty. `chunk()` and `lazy()` throw a `StateError` with a vector order. Do not use them with `orderBy('distance')`.
+- With `distinct()`, use `selectVectorDistance()` and `orderBy('distance')`.
+- The ORM does not make embeddings. Get them from your embedding API.
+- `QueryBuilder.table()` gives the raw bytes of the column. Read them with `const VectorCast().get(row['embedding'])`.
+
 ## Relations
 
 Add a relation field, then run `dart run build_runner build`.
@@ -274,6 +307,16 @@ List<User> idle = await User().whereDoesntHave('posts').get();
 ```
 
 - `eager: true` on the annotation loads the relation on every query.
+- Write through a relation. The foreign key is set for you:
+
+```dart
+Post post = await user.createRelated<Post>('posts', <String, dynamic>{'title': 'Hi'});
+await user.saveRelated('posts', Post()..title = 'Hi');
+await user.saveManyRelated('posts', <Post>[first, second]);
+await post.associate('user', user).save(); // @BelongsTo: sets user_id
+await post.dissociate('user').save();      // sets user_id to null
+```
+
 - A through relation reads the far rows through a model in the middle.
   A country has many posts through its users:
 
@@ -354,6 +397,7 @@ Check new query code against these rules:
 - **Do not load a whole table.** `all()` and `get()` read every row into memory. Use `paginate()` for one page. Use `chunkById()`, `lazy()` or `cursor()` to work on all rows.
 - **Keep a transaction short.** It holds one connection until it ends. Call an outside API (payment, mail, HTTP) before or after the transaction, not inside it.
 - **Independent queries can run together,** outside a transaction: `await (User().count(), Order().count()).wait`.
+- **Models in a JSON response are fast.** The generated model has a `writeJson()` method. After an upgrade, run `dart run build_runner build` again. A row with `makeHidden`, `makeVisible`, `visibleFields`, a `with...()` aggregate or a `pivot` key uses `toJson()`.
 
 Strict mode warns about the first two in development. It is off by default and costs
 nothing when off. The app template turns it on in `lib/config/database.dart`:
@@ -461,10 +505,12 @@ The connections are in `lib/config/database.dart`. `DB_CONNECTION` in `.env` pic
 `DatabaseConfig`, so the app reads it from `.env` too, the same as `dox migrate`.
 `lib/providers/orm_provider.dart` starts the ORM in every isolate with
 `SqlQueryBuilder.initializeWithDatabaseConfig(databaseConfig)`.
+For Postgres and MySQL, all isolates of the process share one pool.
 
 ### Pool settings (Postgres and MySQL)
 
-Put them in `extra` of the `ConnectionConfig`. A `Duration`, or an int of seconds.
+Put them in `extra` of the `ConnectionConfig`. A time is a `Duration`, or an int of seconds.
+`maxConnectionCount` is the total for all isolates of the process, not for each isolate.
 
 ```dart
 extra: <String, dynamic>{
@@ -511,37 +557,26 @@ SQLite does not support it: the query runs to its end.
 
 ## Switch from SQLite to Postgres or MySQL
 
-A new app uses SQLite. The end of `pubspec.yaml` skips the download of the two other drivers:
+A new app uses SQLite. The Postgres and MySQL drivers are Dart code in `dox_orm`.
+They have no build step of their own and no setting in `pubspec.yaml`. TLS uses the
+TLS library of `dox_io`. The build hook of `dox_io` gets that library.
 
-```yaml
-hooks:
-  user_defines:
-    dox_postgres_native:
-      skip: true
-    dox_mysql_native:
-      skip: true
-```
+1. Set `DB_CONNECTION=postgres` or `DB_CONNECTION=mysql` in `.env`.
+2. Set the other `DB_*` keys in `.env`.
+3. Start the app again.
 
-For Postgres:
+An old app can have `dox_postgres_native` or `dox_mysql_native` lines with `skip: true`
+under `hooks:` in `pubspec.yaml`. These lines have no effect. Remove them.
 
-1. In `pubspec.yaml`, remove both `dox_postgres_native` lines: the name line and the `skip: true` line under it.
-   Keep the MySQL skip.
-2. Set `DB_CONNECTION=postgres` and the other `DB_*` keys in `.env`.
-3. Run `dart pub get`, then start the app again.
+The drivers work on Linux, macOS and Windows.
+To build the app for a release, use `dart build cli` (or `dox build`). `dart compile exe` does not build it.
 
-For MySQL, do the same with `dox_mysql_native`.
-
-A driver that is still skipped stops the app with an error: the native library is not in the build.
-The fix is step 1.
-
-When the app never opens SQLite, you may also add `sqlite3: source: system`.
+When the app never opens SQLite, you can add `sqlite3: source: system`.
 Then the build does not download SQLite:
 
 ```yaml
 hooks:
   user_defines:
-    dox_mysql_native:
-      skip: true
     sqlite3:
       source: system
 ```
@@ -550,7 +585,7 @@ Do not add it when the app opens SQLite. A system without `libsqlite3` (like the
 Docker image) then fails at runtime.
 In a pub workspace, the `user_defines` block goes in the root `pubspec.yaml`.
 
-Docs: https://dartondox.dev/latest/database/#skip-unused-drivers
+Docs: https://dartondox.dev/latest/database/
 
 ## Before you finish
 

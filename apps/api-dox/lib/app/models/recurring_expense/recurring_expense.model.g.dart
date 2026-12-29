@@ -9,7 +9,7 @@ part of 'recurring_expense.model.dart';
 // ignore_for_file: always_specify_types
 
 class RecurringExpenseGenerator extends Model<RecurringExpense>
-    implements JsonWritable {
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -68,7 +68,12 @@ class RecurringExpenseGenerator extends Model<RecurringExpense>
     ..categoryId = m['category_id'] as int?
     ..accountId = m['account_id'] as int?
     ..amountCents = m['amount_cents'] as int
-    ..note = m['note'] as String?
+    ..note = switch (m['note']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..dayOfMonth = m['day_of_month'] as int
     ..nextOn = _nextOnCast.get(m['next_on']) as String
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
@@ -132,6 +137,9 @@ class RecurringExpenseGenerator extends Model<RecurringExpense>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{'note': String};
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     RecurringExpense instance = this as RecurringExpense;
     switch (column) {
@@ -160,6 +168,7 @@ class RecurringExpenseGenerator extends Model<RecurringExpense>
         instance.amountCents = value;
         return true;
       case 'note':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.note = value;
         return true;
@@ -257,5 +266,40 @@ class RecurringExpenseGenerator extends Model<RecurringExpense>
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != RecurringExpense || hide.contains(key)) {
+      return missing;
+    }
+    RecurringExpense instance = this as RecurringExpense;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'group_id':
+        return instance.groupId;
+      case 'created_by_user_id':
+        return instance.createdByUserId;
+      case 'category_id':
+        return instance.categoryId;
+      case 'account_id':
+        return instance.accountId;
+      case 'amount_cents':
+        return instance.amountCents;
+      case 'note':
+        return instance.note;
+      case 'day_of_month':
+        return instance.dayOfMonth;
+      case 'next_on':
+        return _nextOnCast.set(instance.nextOn);
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

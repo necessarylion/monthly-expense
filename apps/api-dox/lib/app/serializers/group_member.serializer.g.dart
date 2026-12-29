@@ -63,6 +63,53 @@ void $writeGroupMemberSerializer(
 
 /// Writes the map of `convert()` of [GroupMemberSerializer].
 void $writeGroupMemberSerializer$item(GroupMember m, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a226469227b);
+    at += 6;
+    writer.end(at);
+    writer.value(m.id);
+    at = writer.begin();
+    writer.word(at, 0x4970756f7267222c);
+    writer.word(at + 8, 0x3a2264);
+    at += 11;
+    at = writer.putInt(at, m.groupId);
+    writer.word(at, 0x644972657375222c);
+    writer.word(at + 8, 0x3a22);
+    at += 10;
+    writer.end(at);
+    writer.integer(m.userId);
+    at = writer.begin();
+    writer.word(at, 0x226c69616d65222c);
+    writer.word(at + 8, 0x223a);
+    at += 10;
+    at = writer.putText(at, m.email);
+    writer.word(at, 0x7469766e69222c22);
+    writer.word(at + 8, 0x7265735579426465);
+    writer.word(at + 16, 0x3a226449);
+    at += 20;
+    writer.end(at);
+    writer.integer(m.invitedByUserId);
+    at = writer.begin();
+    writer.word(at, 0x64656e696f6a222c);
+    writer.word(at + 8, 0x3a227441);
+    at += 12;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.joinedAt));
+    at = writer.begin();
+    writer.word(at, 0x6e69646e6570222c);
+    writer.word(at + 8, 0x3a2267);
+    at += 11;
+    {
+      bool $v = m.userId == null;
+      writer.word(at, $v ? 0x65757274 : 0x65736c6166);
+      at += $v ? 4 : 5;
+    }
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$GroupMemberSerializerWriter._idKey);
   writer.value(m.id);
   writer.run(_$GroupMemberSerializerWriter._groupIdKey);

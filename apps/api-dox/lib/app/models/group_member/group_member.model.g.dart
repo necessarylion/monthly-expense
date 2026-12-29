@@ -8,7 +8,8 @@ part of 'group_member.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class GroupMemberGenerator extends Model<GroupMember> implements JsonWritable {
+class GroupMemberGenerator extends Model<GroupMember>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -62,7 +63,11 @@ class GroupMemberGenerator extends Model<GroupMember> implements JsonWritable {
     ..id = m['id'] as int?
     ..groupId = m['group_id'] as int
     ..userId = m['user_id'] as int?
-    ..email = m['email'] as String
+    ..email = switch (m['email']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..invitedByUserId = m['invited_by_user_id'] as int?
     ..joinedAt = _joinedAtCast.get(m['joined_at'])
     ..defaultAccountId = m['default_account_id'] as int?
@@ -121,6 +126,11 @@ class GroupMemberGenerator extends Model<GroupMember> implements JsonWritable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'email': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     GroupMember instance = this as GroupMember;
     switch (column) {
@@ -137,6 +147,7 @@ class GroupMemberGenerator extends Model<GroupMember> implements JsonWritable {
         instance.userId = value;
         return true;
       case 'email':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.email = value;
         return true;
@@ -228,5 +239,36 @@ class GroupMemberGenerator extends Model<GroupMember> implements JsonWritable {
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != GroupMember || hide.contains(key)) {
+      return missing;
+    }
+    GroupMember instance = this as GroupMember;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'group_id':
+        return instance.groupId;
+      case 'user_id':
+        return instance.userId;
+      case 'email':
+        return instance.email;
+      case 'invited_by_user_id':
+        return instance.invitedByUserId;
+      case 'joined_at':
+        return _joinedAtCast.set(instance.joinedAt);
+      case 'default_account_id':
+        return instance.defaultAccountId;
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

@@ -59,6 +59,57 @@ void $writeGroupSerializer(GroupSerializer serializer, JsonWriter writer) {
 
 /// Writes the map of `convert()` of [GroupSerializer].
 void $writeGroupSerializer$item(Group m, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a226469227b);
+    at += 6;
+    writer.end(at);
+    writer.value(m.id);
+    at = writer.begin();
+    writer.word(at, 0x3a22656d616e222c);
+    writer.word(at + 8, 0x22);
+    at += 9;
+    at = writer.putText(at, m.name);
+    writer.word(at, 0x6572727563222c22);
+    writer.word(at + 8, 0x223a2279636e);
+    at += 14;
+    at = writer.putText(at, m.currency);
+    writer.word(at, 0x7461657263222c22);
+    writer.word(at + 8, 0x7265735579426465);
+    writer.word(at + 16, 0x3a226449);
+    at += 20;
+    writer.end(at);
+    writer.integer(m.createdByUserId);
+    at = writer.begin();
+    writer.word(at, 0x4574696c7073222c);
+    writer.word(at + 8, 0x3a2264656c62616e);
+    at += 16;
+    {
+      bool $v = m.splitEnabled ?? false;
+      writer.word(at, $v ? 0x65757274 : 0x65736c6166);
+      at += $v ? 4 : 5;
+    }
+    writer.word(at, 0x3a22646e696b222c);
+    writer.word(at + 8, 0x22);
+    at += 9;
+    at = writer.putText(at, m.isTrip ? 'trip' : 'monthly');
+    writer.word(at, 0x5370697274222c22);
+    writer.word(at + 8, 0x3a2274726174);
+    at += 14;
+    writer.end(at);
+    writer.string(m.tripStart);
+    at = writer.begin();
+    writer.word(at, 0x614470697274222c);
+    writer.word(at + 8, 0x3a227379);
+    at += 12;
+    writer.end(at);
+    writer.integer(m.tripDays);
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$GroupSerializerWriter._idKey);
   writer.value(m.id);
   writer.run(_$GroupSerializerWriter._nameKey);

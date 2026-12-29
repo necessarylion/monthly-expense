@@ -9,7 +9,7 @@ part of 'account_entry.model.dart';
 // ignore_for_file: always_specify_types
 
 class AccountEntryGenerator extends Model<AccountEntry>
-    implements JsonWritable {
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -64,7 +64,12 @@ class AccountEntryGenerator extends Model<AccountEntry>
     ..expenseId = m['expense_id'] as int?
     ..amountCents = m['amount_cents'] as int
     ..occurredOn = _occurredOnCast.get(m['occurred_on']) as String
-    ..note = m['note'] as String?
+    ..note = switch (m['note']) {
+      String v => v,
+      null => null,
+      num v => '$v',
+      Object? v => v as String?,
+    }
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
   @override
@@ -117,6 +122,9 @@ class AccountEntryGenerator extends Model<AccountEntry>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{'note': String};
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     AccountEntry instance = this as AccountEntry;
     switch (column) {
@@ -141,6 +149,7 @@ class AccountEntryGenerator extends Model<AccountEntry>
         instance.occurredOn = value;
         return true;
       case 'note':
+        if (value is num) value = '$value';
         if (value is! String?) return false;
         instance.note = value;
         return true;
@@ -215,5 +224,34 @@ class AccountEntryGenerator extends Model<AccountEntry>
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != AccountEntry || hide.contains(key)) {
+      return missing;
+    }
+    AccountEntry instance = this as AccountEntry;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'account_id':
+        return instance.accountId;
+      case 'expense_id':
+        return instance.expenseId;
+      case 'amount_cents':
+        return instance.amountCents;
+      case 'occurred_on':
+        return _occurredOnCast.set(instance.occurredOn);
+      case 'note':
+        return instance.note;
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

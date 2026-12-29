@@ -1,7 +1,6 @@
 ---
 name: dox-scheduler-guide
 description: Use when you add or change a scheduled task, set a cron or time frequency, run the scheduler (work, run, list, test), or avoid double runs across servers in a Dox (Dart) app.
-user-invocable: false
 ---
 
 # Dox scheduler
@@ -74,6 +73,14 @@ With `app: appConfig`, the runner starts your providers (like the database) firs
 | `inProcess` | Run the schedule inside the server. Default `false`. |
 | `store` | Name of the cache store for the locks. `null` uses the default store. |
 | `timezone` | Default zone for all tasks, like `'Asia/Yangon'`. `null` means UTC. |
+| `flags` | Opt-in behaviors (`SchedulerFlags`). All off by default. |
+
+```dart
+// log the scheduler lines through the app Logger, with the tag [scheduler]
+ScheduleConfig scheduleConfig = const ScheduleConfig(
+  flags: SchedulerFlags(loggerLines: true),
+);
+```
 
 ## Recipes
 

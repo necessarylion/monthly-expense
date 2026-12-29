@@ -9,7 +9,7 @@ part of 'account_member.model.dart';
 // ignore_for_file: always_specify_types
 
 class AccountMemberGenerator extends Model<AccountMember>
-    implements JsonWritable {
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -62,7 +62,11 @@ class AccountMemberGenerator extends Model<AccountMember>
     ..id = m['id'] as int?
     ..accountId = m['account_id'] as int
     ..userId = m['user_id'] as int?
-    ..email = m['email'] as String
+    ..email = switch (m['email']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..invitedByUserId = m['invited_by_user_id'] as int?
     ..joinedAt = _joinedAtCast.get(m['joined_at'])
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
@@ -117,6 +121,11 @@ class AccountMemberGenerator extends Model<AccountMember>
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'email': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     AccountMember instance = this as AccountMember;
     switch (column) {
@@ -133,6 +142,7 @@ class AccountMemberGenerator extends Model<AccountMember>
         instance.userId = value;
         return true;
       case 'email':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.email = value;
         return true;
@@ -215,5 +225,34 @@ class AccountMemberGenerator extends Model<AccountMember>
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != AccountMember || hide.contains(key)) {
+      return missing;
+    }
+    AccountMember instance = this as AccountMember;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'account_id':
+        return instance.accountId;
+      case 'user_id':
+        return instance.userId;
+      case 'email':
+        return instance.email;
+      case 'invited_by_user_id':
+        return instance.invitedByUserId;
+      case 'joined_at':
+        return _joinedAtCast.set(instance.joinedAt);
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

@@ -63,6 +63,53 @@ void $writeShoppingItemSerializer(
 
 /// Writes the map of `convert()` of [ShoppingItemSerializer].
 void $writeShoppingItemSerializer$item(ShoppingItem m, JsonWriter writer) {
+  if (writer is JsonBlockWriter) {
+    int at = writer.begin();
+    writer.word(at, 0x3a226469227b);
+    at += 6;
+    writer.end(at);
+    writer.value(m.id);
+    at = writer.begin();
+    writer.word(at, 0x4970756f7267222c);
+    writer.word(at + 8, 0x3a2264);
+    at += 11;
+    at = writer.putInt(at, m.groupId);
+    writer.word(at, 0x3a22656d616e222c);
+    writer.word(at + 8, 0x22);
+    at += 9;
+    at = writer.putText(at, m.name);
+    writer.word(at, 0x22656e6f64222c22);
+    writer.word(at + 8, 0x3a);
+    at += 9;
+    {
+      bool $v = m.doneAt != null;
+      writer.word(at, $v ? 0x65757274 : 0x65736c6166);
+      at += $v ? 4 : 5;
+    }
+    writer.word(at, 0x7441656e6f64222c);
+    writer.word(at + 8, 0x3a22);
+    at += 10;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.doneAt));
+    at = writer.begin();
+    writer.word(at, 0x657461657263222c);
+    writer.word(at + 8, 0x4972657355794264);
+    writer.word(at + 16, 0x3a2264);
+    at += 19;
+    writer.end(at);
+    writer.integer(m.createdByUserId);
+    at = writer.begin();
+    writer.word(at, 0x657461657263222c);
+    writer.word(at + 8, 0x3a22744164);
+    at += 13;
+    writer.end(at);
+    writer.string(DateUtil.toIso(m.createdAtText));
+    at = writer.begin();
+    writer.word(at, 0x7d);
+    at += 1;
+    writer.end(at);
+    return;
+  }
   writer.run(_$ShoppingItemSerializerWriter._idKey);
   writer.value(m.id);
   writer.run(_$ShoppingItemSerializerWriter._groupIdKey);

@@ -8,7 +8,8 @@ part of 'account.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class AccountGenerator extends Model<Account> implements JsonWritable {
+class AccountGenerator extends Model<Account>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -60,9 +61,21 @@ class AccountGenerator extends Model<Account> implements JsonWritable {
   Account fromMap(Map<String, dynamic> m) => Account()
     ..id = m['id'] as int?
     ..userId = m['user_id'] as int
-    ..name = m['name'] as String
-    ..currency = m['currency'] as String
-    ..color = m['color'] as String
+    ..name = switch (m['name']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..currency = switch (m['currency']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..color = switch (m['color']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..includeInTotal = _includeInTotalCast.get(m['include_in_total']) as bool
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String
     ..updatedAtText = _updatedAtTextCast.get(m['updated_at']) as String;
@@ -116,6 +129,13 @@ class AccountGenerator extends Model<Account> implements JsonWritable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'name': String,
+    'currency': String,
+    'color': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Account instance = this as Account;
     switch (column) {
@@ -128,14 +148,17 @@ class AccountGenerator extends Model<Account> implements JsonWritable {
         instance.userId = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.name = value;
         return true;
       case 'currency':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.currency = value;
         return true;
       case 'color':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.color = value;
         return true;
@@ -214,5 +237,34 @@ class AccountGenerator extends Model<Account> implements JsonWritable {
       w.value(_updatedAtTextCast.set(instance.updatedAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Account || hide.contains(key)) {
+      return missing;
+    }
+    Account instance = this as Account;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'user_id':
+        return instance.userId;
+      case 'name':
+        return instance.name;
+      case 'currency':
+        return instance.currency;
+      case 'color':
+        return instance.color;
+      case 'include_in_total':
+        return _includeInTotalCast.set(instance.includeInTotal);
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+      case 'updated_at':
+        return _updatedAtTextCast.set(instance.updatedAtText);
+    }
+    return missing;
   }
 }

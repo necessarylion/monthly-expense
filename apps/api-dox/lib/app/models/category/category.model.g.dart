@@ -8,7 +8,8 @@ part of 'category.model.dart';
 
 // ignore_for_file: always_specify_types
 
-class CategoryGenerator extends Model<Category> implements JsonWritable {
+class CategoryGenerator extends Model<Category>
+    implements JsonWritable, JsonReadable {
   @override
   String get primaryKey => 'id';
 
@@ -58,10 +59,26 @@ class CategoryGenerator extends Model<Category> implements JsonWritable {
   Category fromMap(Map<String, dynamic> m) => Category()
     ..id = m['id'] as int?
     ..groupId = m['group_id'] as int
-    ..name = m['name'] as String
-    ..slug = m['slug'] as String
-    ..iconKey = m['icon_key'] as String
-    ..color = m['color'] as String
+    ..name = switch (m['name']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..slug = switch (m['slug']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..iconKey = switch (m['icon_key']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
+    ..color = switch (m['color']) {
+      String v => v,
+      num v => '$v',
+      Object? v => v as String,
+    }
     ..budgetCents = m['budget_cents'] as int?
     ..createdAtText = _createdAtTextCast.get(m['created_at']) as String;
   @override
@@ -114,6 +131,14 @@ class CategoryGenerator extends Model<Category> implements JsonWritable {
   }
 
   @override
+  Map<String, Type> get $decimalColumns => const <String, Type>{
+    'name': String,
+    'slug': String,
+    'icon_key': String,
+    'color': String,
+  };
+
+  @override
   bool setColumnValue(String column, dynamic value) {
     Category instance = this as Category;
     switch (column) {
@@ -126,18 +151,22 @@ class CategoryGenerator extends Model<Category> implements JsonWritable {
         instance.groupId = value;
         return true;
       case 'name':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.name = value;
         return true;
       case 'slug':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.slug = value;
         return true;
       case 'icon_key':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.iconKey = value;
         return true;
       case 'color':
+        if (value is num) value = '$value';
         if (value is! String) return false;
         instance.color = value;
         return true;
@@ -212,5 +241,34 @@ class CategoryGenerator extends Model<Category> implements JsonWritable {
       w.value(_createdAtTextCast.set(instance.createdAtText));
     }
     w.endObject();
+  }
+
+  @override
+  Object? readJson(String key, Object? missing) {
+    List<String>? hide = $jsonHidden;
+    // a class that extends the model can have its own toJson()
+    if (hide == null || runtimeType != Category || hide.contains(key)) {
+      return missing;
+    }
+    Category instance = this as Category;
+    switch (key) {
+      case 'id':
+        return instance.id;
+      case 'group_id':
+        return instance.groupId;
+      case 'name':
+        return instance.name;
+      case 'slug':
+        return instance.slug;
+      case 'icon_key':
+        return instance.iconKey;
+      case 'color':
+        return instance.color;
+      case 'budget_cents':
+        return instance.budgetCents;
+      case 'created_at':
+        return _createdAtTextCast.set(instance.createdAtText);
+    }
+    return missing;
   }
 }

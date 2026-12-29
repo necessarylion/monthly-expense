@@ -21,7 +21,7 @@ dox migrate
 
 It writes `lib/config/auth.dart` (an `api` guard), `lib/providers/auth_provider.dart` and the access tokens migration. It never overwrites a file. Without the ORM it stops and tells you to run `dox add orm` first.
 
-## Setup
+## Install by hand
 
 A new app does not have it. Add it:
 
@@ -139,6 +139,7 @@ Route.get('/login', <dynamic>[GuestMiddleware(redirectTo: '/dashboard'), (PageCo
 
 - `AuthMiddleware()`: answers `401` for a guest. With `redirectTo`, it redirects instead.
 - `AuthMiddleware(optional: true)`: guests go through. `req.auth` is null for a guest. `redirectTo` is not used.
+- `AuthMiddleware(guard: 'api').asOptional()`: a copy with the same guards and `optional: true`.
 - `AuthMiddleware(guard: 'api')` or `guards: <String>['web', 'api']`: tries each guard in order.
 - `GuestMiddleware(redirectTo: '/dashboard')`: only guests. A logged-in user is redirected, or gets `403` with no `redirectTo`.
 - After `AuthMiddleware`, `req.auth?.user<User>()` is the user and `req.auth?.id()` is the id.
@@ -159,6 +160,7 @@ await Auth().forgetUser(id);       // drop the user from userCacheTtl
 ```
 
 - With revocation off, these three throw `StateError`.
+- `await Auth.forgetCachedUser(user)`: takes the user model, for every guard with the same users table. It does not throw. With revocation off, it reaches only this isolate.
 - Give auth its own cache store and never flush it. Use `redis` for many isolates or servers.
 - `JwtAuthDriver(minimalPayload: true)` puts only the user id in the token. The default token holds the user JSON, and anyone can read it.
 - After an `APP_KEY` change, put the old key in `AppConfig.previousKeys` so old tokens still work until they expire.
@@ -260,16 +262,19 @@ class PostPolicy extends Policy<User, Post> {
 
   @override
   Map<String, Function> get abilities => <String, Function>{
-    'create': create,
-    'update': update,
+    Ability.create: create,
+    Ability.update: update,
   };
 }
 
 Gate.policy<Post>(PostPolicy());
-await Gate.allows(user, 'create', Post); // no model: pass the type
+await Gate.allows(user, Ability.update, post);
+await Gate.allows(user, Ability.create, Post); // no model: pass the type
 ```
 
-In a controller: `await req.authorize('update', post);`, `req.can(...)`, `req.cannot(...)`.
+`Ability` has the usual names as constants: `viewAny`, `view`, `create`, `update` and `delete`. A custom ability is a plain string.
+
+In a controller: `await req.authorize(Ability.update, post);`, `req.can(...)`, `req.cannot(...)`.
 On a route, put `Can` after `AuthMiddleware`:
 
 ```dart
@@ -281,7 +286,11 @@ Route.put('/posts/{post}', <dynamic>[AuthMiddleware(), Can('update', param: 'pos
 - `param` uses the value of `Route.bind` for that route param.
 - A check may return `GateResponse.deny('Why')` to set the 403 message.
 - `Gate.before((User user, String ability) => user.isAdmin ? true : null)` decides first. Also `Gate.after`, `Gate.any`, `Gate.all`.
+- `Gate.fallback((User user, String ability) => ...)`: asked only for an ability that no gate and no policy (of any model) has, after every `Gate.before` gave null. True allows. Never for a guest. `dox_permission` uses it (see the `dox-permission-guide` skill).
 - A guest is denied, unless the user type is nullable: `(User? user, Post post)`.
+- `Gate.hasAbility<Post>(Ability.view)`: true when the policy of `Post` has the ability.
+- `Gate.policyOf<Post>()`: the policy of `Post`, or null.
+- `Gate.isDefined('update-post')`: true for an ability added with `Gate.define`.
 - Register gates and policies in a `DoxProvider` `setup()`. They are kept per isolate.
 
 ### 10. Auth flags (opt-in behavior)
@@ -292,7 +301,20 @@ AuthConfig(defaultGuard: 'web', guards: guards, flags: const AuthFlags(forbidGue
 
 - `forbidGuest`: a guest gets `403`, not `401`, from `req.authorize()` and `Can`.
 - `jsonNoRedirect`: JSON and XHR clients get `401`, not a redirect, from `AuthMiddleware(redirectTo: ...)`.
+- `endSessionsOnPasswordChange`: a password change ends the session logins of the user.
 - `AuthFlags.all()` turns on every flag.
+
+With `endSessionsOnPasswordChange` on (session guard only):
+
+```dart
+// log out all other sessions. A wrong password throws UnAuthorizedException
+await Auth().logoutOtherDevices(req, password);
+
+// after your own password change: keep this session logged in
+user.password = await Hash.makeAsync(newPassword);
+await user.save();
+Auth().updateSessionPasswordHash(req, user);
+```
 
 ## Gotchas
 
