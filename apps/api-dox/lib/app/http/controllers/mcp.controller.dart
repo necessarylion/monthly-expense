@@ -1,6 +1,7 @@
 import 'package:api_dox/app/mcp/mcp_tool_registry.dart';
 import 'package:api_dox/app/models/models.dart';
 import 'package:api_dox/app/services/mcp_oauth.service.dart';
+import 'package:api_dox/config/settings.dart';
 import 'package:dox_core/dox_core.dart';
 import 'package:dox_mcp/dox_mcp.dart';
 
@@ -19,6 +20,9 @@ class McpController {
         tools: registry.tools,
         // remembers ids ended with DELETE, so they stop working
         sessions: SignedMcpSessions(ended: Cache().store('file')),
+        // browsers: only the app's own pages. Clients with no Origin
+        // header (Claude, CLI tools) are not affected.
+        allowedOrigins: <String>[settings.appUrl, ...settings.frontendUrls],
         onToolError: _logToolError,
       );
 

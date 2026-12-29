@@ -13,6 +13,8 @@ SocketIoConfig socketIoConfig = SocketIoConfig(
   options: ServerOptions(
     transports: const <String>['websocket'],
     allowedOrigins: <String>[settings.appUrl, ...settings.frontendUrls],
+    // per isolate; a new handshake over the limit gets 503
+    maxSessions: 1000,
   ),
   namespaces: <NamespaceHandler>[LiveNamespace()],
 );
