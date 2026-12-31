@@ -49,6 +49,14 @@ RUN mkdir -p /out/app/storage /out/tmp \
   && cp -r build/bin /out/app/ \
   && chown -R 1000:1000 /out/app/storage
 
+# The dartc binary stops a thread with pthread_exit, and glibc loads
+# libgcc_s.so.1 for that. /runtime/ of the Dart image does not have it:
+# without it the server aborts ("libgcc_s.so.1 must be installed").
+RUN lib="$(ldconfig -p | awk '/libgcc_s\.so\.1/ {print $NF; exit}')" \
+  && test -n "$lib" \
+  && mkdir -p "/out$(dirname "$lib")" \
+  && cp -L "$lib" "/out$lib"
+
 # curl, wget and /bin/sh for the health check of the host (like Coolify).
 # Which tool Coolify uses depends on its version, so both are here.
 # The final image is `FROM scratch`, so their shared libraries (from `ldd`)
