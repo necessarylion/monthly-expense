@@ -84,13 +84,20 @@ jobs:
           key: dart-hooks-${{ github.job }}-${{ hashFiles('apps/api-dox/pubspec.lock') }}
           restore-keys: dart-hooks-${{ github.job }}-
       - run: dart pub get
+      # The Docker image compiles with dartc, so this check does too.
+      # Keep the version the same as DARTC_VERSION in the Dockerfile.
+      - name: Install dartc
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/medz/dartc/main/install.sh | sh -s -- v0.9.5
+          echo "$HOME/.dartc/bin" >> "$GITHUB_PATH"
+      - run: dart run build_runner build --delete-conflicting-outputs
       # The build hooks download SQLite from GitHub, which sometimes
       # answers 504: try 3 times.
-      - name: dart build cli
+      - name: dartc build
         run: |
           for i in 1 2 3; do
-            dart build cli --target bin/server.dart --output build && exit 0
-            echo "dart build failed, retry $i in 15s"
+            dartc build bin/server.dart -o build/bin/server && exit 0
+            echo "dartc build failed, retry $i in 15s"
             sleep 15
           done
           exit 1
@@ -101,7 +108,7 @@ jobs:
           cd /tmp/run
           APP_ENV=production APP_KEY=ci-only-key-0123456789abcdef!!!! PORT=3399 \
             DB_PATH=storage/db.sqlite3 APP_TOTAL_ISOLATE=2 \
-            "$GITHUB_WORKSPACE/apps/api-dox/build/bundle/bin/server" &
+            "$GITHUB_WORKSPACE/apps/api-dox/build/bin/server" &
           for i in $(seq 1 30); do
             curl -fsS localhost:3399/healthz && exit 0
             sleep 1

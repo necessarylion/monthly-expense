@@ -5,6 +5,7 @@
 
 ARG BUN_VERSION=1.4
 ARG DART_VERSION=3.14
+ARG DARTC_VERSION=v0.9.5
 
 FROM oven/bun:${BUN_VERSION}-debian AS web-builder
 
@@ -17,26 +18,35 @@ RUN bun run build
 
 
 FROM dart:${DART_VERSION} AS api-builder
+ARG DARTC_VERSION
+
+# The dartc archive is .tar.xz. The script checks its SHA-256.
+RUN apt-get update && apt-get install -y --no-install-recommends curl xz-utils \
+  && curl -fsSL https://raw.githubusercontent.com/medz/dartc/main/install.sh \
+     | sh -s -- "${DARTC_VERSION}"
+ENV PATH="/root/.dartc/bin:${PATH}"
 
 WORKDIR /app/api
 COPY apps/api-dox/pubspec.* ./
 RUN dart pub get
 
 COPY apps/api-dox/ ./
-# `dox build` runs build_runner, then `dart build cli`. Its build hooks
-# download from GitHub, which sometimes answers 504: try 3 times.
+# build_runner needs the Dart SDK. dartc (https://github.com/medz/dartc)
+# compiles the server. Its build hooks download from GitHub, which
+# sometimes answers 504: try 3 times.
 RUN dart pub get --offline \
-  && dart pub global activate dox \
+  && dart run build_runner build --delete-conflicting-outputs \
   && for i in 1 2 3; do \
-       /root/.pub-cache/bin/dox build && break; \
+       dartc build bin/server.dart -o build/bin/server && break; \
        [ "$i" = 3 ] && exit 1; \
-       echo "dox build failed, retry $i in 15s"; sleep 15; \
+       echo "dartc build failed, retry $i in 15s"; sleep 15; \
      done
 
 # /tmp: big uploads are streamed to a temp file. storage: the file cache.
+# build/bin holds the server and its lib/ folder; they stay together.
 RUN mkdir -p /out/app/storage /out/tmp \
   && chmod 1777 /out/tmp \
-  && cp -r build/bundle/bin build/bundle/lib /out/app/ \
+  && cp -r build/bin /out/app/ \
   && chown -R 1000:1000 /out/app/storage
 
 # curl, wget and /bin/sh for the health check of the host (like Coolify).
