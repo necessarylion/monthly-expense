@@ -14,6 +14,7 @@ dart analyze --fatal-infos
 dart format lib test bin db
 dart run build_runner build       # after adding an @Inject class or an env key
 dox build                         # AOT bundle in build/bundle (bin/server + lib/*.so)
+dartc build bin/server.dart -o build/bin/server   # the Docker image and CI use this (dartc 0.9.5)
 dart run bin/migrate.dart status  # migrations only (the server also runs them on start)
 ```
 

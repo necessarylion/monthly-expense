@@ -186,8 +186,11 @@ Read this before changing code. It captures the non-obvious bits.
 
 ## CI / Docker
 
-- One image, multi-stage: builds the SPA → AOT-compiles the API (`dart build cli`)
-  → a `FROM scratch` runtime with the binary, its `lib/*.so` and `public/`.
+- One image, multi-stage: builds the SPA → runs `build_runner` with the Dart
+  SDK → compiles the API with dartc (`dartc build`, version in `DARTC_VERSION`
+  of the `Dockerfile`; keep the CI `build` job on the same version)
+  → a `FROM scratch` runtime with the binary, its `bin/lib/` and `public/`.
+  Development and tests stay on the Dart SDK.
   glibc and the CA certificates come from `/runtime/` of the Dart image.
   The image adds only `curl`, `wget` and `/bin/sh`, for the Coolify health
   check. It has no `tini` (Dox handles SIGTERM).

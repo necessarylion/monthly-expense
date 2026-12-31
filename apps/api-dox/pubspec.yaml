@@ -6,7 +6,7 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
-  dox_core: ^3.3.1
+  dox_core: ^3.3.2
   dox_orm: ^3.3.0
   dox_auth: ^3.3.0
   dox_migration: ^3.3.0
